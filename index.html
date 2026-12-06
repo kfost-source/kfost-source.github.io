@@ -594,12 +594,20 @@
         }
         
         .card-logo {
-            width: 52px;
-            height: 52px;
+            width: 56px;
+            height: 56px;
             border-radius: 8px;
             background-color: #2c2c2c;
             flex-shrink: 0;
             border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .card-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         
         .card-text-content {
@@ -766,6 +774,15 @@
             line-height: 1.7;
         }
 
+        .footer .footer-credit {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .footer .footer-credit a {
+            color: var(--accent-color);
+        }
+
         .footer .copyright {
             font-family: var(--font-mono);
             font-size: 0.72rem;
@@ -812,12 +829,12 @@
 
         @media (max-width: 480px) {
             .card-logo {
-                width: 44px;
-                height: 44px;
+                width: 48px;
+                height: 48px;
             }
 
             .card-main-info {
-                gap: 0.9rem;
+                gap: 1rem;
             }
 
             .card h3 {
@@ -877,16 +894,16 @@
                 <div class="card">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/coca-cola-logo.png" alt="The Coca-Cola Company Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/swire-coca-cola-logo.jpg" alt="Swire Coca-Cola Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Maintenance Mechanic Technician</h3>
-                            <p class="company">Coca-Cola (Aerotek Contractor) · Full-time</p>
+                            <p class="company">Swire Coca-Cola, USA (Aerotek Contractor) · Full-time</p>
                             <p class="date">Nov 2026 · 1 mos <br> Wilsonville, Oregon, United States</p>
                         </div>
                     </div>
                     <div class="details">
-                        <p>Maintained a high-speed, fully automated production line for bottling and canning Coca-Cola products.</p><br>
+                        <p>Maintained a high-speed, fully automated production line for bottling and canning Coca-Cola products at Swire Coca-Cola's Wilsonville plant.</p><br>
                         <ul>
                             <li>Maintained a high-speed filler with 130+ fill valves.</li>
                             <li>Supported a fully automated metal can line running at 2,000 cans per minute.</li>
@@ -898,7 +915,7 @@
                 <div class="card">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/ice-cream-logo.jpg" alt="Oregon Ice Cream Co. Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/ice-cream-logo.jpg" alt="Oregon Ice Cream Co. Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Manufacturing Maintenance Technician</h3>
@@ -923,7 +940,7 @@
                 <div class="card">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/ninkasi-logo.jpg" alt="Ninkasi Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/ninkasi-logo.jpg" alt="Ninkasi Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Packaging Maintenance Technician</h3>
@@ -947,7 +964,7 @@
                 <div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/gth-logo.jpg" alt="George T. Hall Company Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/gth-logo.jpg" alt="George T. Hall Company Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Control Panel Technician</h3>
@@ -970,7 +987,7 @@
                 <div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/tesla-logo.jpg" alt="Tesla Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/tesla-logo.jpg" alt="Tesla Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Equipment Maintenance Technician</h3>
@@ -1000,7 +1017,7 @@
                 <div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/hp-logo.jpg" alt="HP Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/hp-logo.jpg" alt="HP Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Repair and Maintenance Technician</h3>
@@ -1025,7 +1042,7 @@
                 <div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/eg-logo.jpg" alt="Enriched Gravity, ABN. Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/eg-logo.jpg" alt="Enriched Gravity, ABN. Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Automation Systems Technician</h3>
@@ -1064,7 +1081,7 @@
                 <div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/tesla-logo.jpg" alt="Tesla Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/tesla-logo.jpg" alt="Tesla Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Equipment Maintenance Technician</h3>
@@ -1095,7 +1112,7 @@
 				<div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/eg-logo.jpg" alt="Enriched Gravity, ABN Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/eg-logo.jpg" alt="Enriched Gravity, ABN Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Automation Systems Technician</h3>
@@ -1121,7 +1138,7 @@
 				<div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/tesla-logo.jpg" alt="Tesla Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/tesla-logo.jpg" alt="Tesla Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Equipment Maintenance Technician</h3>
@@ -1154,7 +1171,7 @@
 				<div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/ac-logo.jpg" alt="AC Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/ac-logo.jpg" alt="AC Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Automation Technician Intern</h3>
@@ -1189,7 +1206,7 @@
                 <div class="card">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/lbcc-logo.jpg" alt="LBCC Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/lbcc-logo.jpg" alt="LBCC Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Associate of Applied Science, <br> Industrial Automation Technology</h3>
@@ -1224,7 +1241,7 @@
                 <div class="card">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/dosing.png" alt="Dosing Unit Image" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/dosing.png" alt="Dosing Unit Image">
 						</div>
                         <div class="card-text-content">
                             <h3>Automatic Dosing Unit</h3>
@@ -1245,7 +1262,7 @@
                 <div class="card"> 
                     <div class="card-main-info">
                         <div class="card-logo">
-                            <img src="images/bearing.png" alt="Dosing Unit Image" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                            <img src="images/bearing.png" alt="Dosing Unit Image">
                         </div>
                         <div class="card-text-content">
                              <h3>Bearing Supply & Placement Machine</h3>
@@ -1262,7 +1279,7 @@
                 <div class="card">
                     <div class="card-main-info">
                         <div class="card-logo">
-                            <img src="images/transfer.png" alt="Transfer" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                            <img src="images/transfer.png" alt="Transfer">
                         </div>
                         <div class="card-text-content">
                             <h3>Automated Parts Transfer System</h3>
@@ -1280,7 +1297,7 @@
 				<div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-                            <img src="images/bike.png" alt="Transfer" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                            <img src="images/bike.png" alt="Transfer">
                         </div>
                         <div class="card-text-content">
                             <h3>Aluminum Mountain Bike Frame</h3>
@@ -1297,7 +1314,7 @@
                 <div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-							<img src="images/optical.png" alt="Bincoscope Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+							<img src="images/optical.png" alt="Bincoscope Logo">
 						</div>
                         <div class="card-text-content">
                             <h3>Portable Meter-class Binoculars</h3>
@@ -1317,7 +1334,7 @@
 				<div class="card hidden">
                     <div class="card-main-info">
                         <div class="card-logo">
-                            <img src="images/telescope.png" alt="Telescope image" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                            <img src="images/telescope.png" alt="Telescope image">
                         </div>
                         <div class="card-text-content">
                             <h3>Truss-style Newtonian Telescope</h3>
@@ -1356,6 +1373,7 @@
 	
     <footer class="footer">
         <p class="footer-tools">Tools I Use: Onshape for 3D CAD, Graebert Ares Commander for 2D CAD, various IDE's for microcontroller programming. Thank you for visiting my site.</p>
+        <p class="footer-credit">Designed and built with the help of <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, Anthropic's AI assistant.</p>
         <p class="copyright">&copy; 2026 by Kurt J. Foster</p>
     </footer>
 
