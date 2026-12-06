@@ -389,9 +389,80 @@
         }
 
         .hero .subtitle {
-            font-size: 1.1rem;
-            max-width: 550px;
-            margin: 1.5rem 0;
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: var(--secondary-text-color);
+            max-width: 600px;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .hero .subtitle strong {
+            color: var(--primary-text-color);
+            font-weight: 600;
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            margin: 0;
+        }
+
+        .hero-name .accent {
+            color: var(--accent-color);
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            max-width: 600px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+        }
+
+        .contact-icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--accent-color-dim);
+            color: var(--accent-color);
+        }
+
+        .contact-label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary-text-color);
+        }
+
+        .contact-link {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: var(--primary-text-color);
+            word-break: break-all;
+            border-bottom: 1px solid var(--accent-color-dim);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .contact-note {
+            margin: 0.2rem 0 0;
+            font-size: 0.85rem;
+            color: var(--secondary-text-color);
         }
         
         .hero-buttons {
@@ -768,13 +839,16 @@
     </nav>
 	
     <header class="hero container">
-        <div class="profile">
-            <h1 class="name" style="font-size: 36px;">Kurt Foster</h1>
-        </div>
-        <div class="subtitle">
-            <p><b style="color:rgb(208, 208, 208);">Currently pursuing college studies in Oregon.</b></p><br>
-            <p>If you'd like to contact me use: <b>kfost.com-dev@protonmail.com</b>, I check it about once a week, apologies in advance if I don't respond very quickly.</p><br>
-
+        <p class="hero-eyebrow"><span class="dot"></span>Engineering student &middot; Oregon</p>
+        <h1 class="hero-name">Kurt Foster<span class="accent">.</span></h1>
+        <p class="subtitle">Pursuing an <strong>engineering emphasis</strong> at <strong>Linn-Benton Community College</strong>, and designing open-source hardware projects along the way.</p>
+        <div class="contact-card">
+            <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+            <div>
+                <span class="contact-label">Contact me</span>
+                <a id="contact-email" class="contact-link" href="#">Enable JavaScript to see my email</a>
+                <p class="contact-note">I check it about once a week, so replies may take a little while.</p>
+            </div>
         </div>
         <div class="hero-buttons">
             <a href="#work" class="btn">WORK HISTORY</a>
@@ -782,6 +856,18 @@
 			<a href="#projects" class="btn">PROJECTS</a>
         </div>
     </header>
+    <script>
+        // Email is stored reversed and XOR-encoded so it never appears as plain text in the page source.
+        (function () {
+            var d = [55,124,68,66,54,122,70,1,52,124,83,3,40,99,103,26,63,119,10,1,53,112,9,24,41,124,65,7];
+            var k = [0x5A,0x13,0x27,0x6C], s = '';
+            for (var i = 0; i < d.length; i++) s += String.fromCharCode(d[i] ^ k[i % 4]);
+            s = s.split('').reverse().join('');
+            var a = document.getElementById('contact-email');
+            a.href = 'mai' + 'lto:' + s;
+            a.textContent = s;
+        })();
+    </script>
 
     <main>
         <section id="work" class="container">
