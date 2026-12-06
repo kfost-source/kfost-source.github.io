@@ -636,6 +636,11 @@
             margin-bottom: 1rem;
         }
 
+        /* Last line in the card header (date or status) sits on the card's own padding, so top and bottom spacing match */
+        .card-text-content > :last-child {
+            margin-bottom: 0;
+        }
+
         .status {
             display: inline-flex;
             align-items: center;
