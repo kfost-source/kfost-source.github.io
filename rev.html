@@ -35,7 +35,9 @@
 
         *, *::before, *::after { box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 1.5rem); }
+
+        .doc-card:target { border-color: var(--accent-color); box-shadow: 0 0 0 3px var(--accent-color-dim); }
 
         body {
             margin: 0;
@@ -386,7 +388,7 @@
     <main class="container">
         <section class="docs" aria-label="Documents">
 
-            <article class="doc-card">
+            <article class="doc-card" id="binoculars">
                 <div class="doc-cover">
                     <span class="doc-type">How-to manual</span>
                     <img src="images/optical.png" alt="Portable Meter-class Binoculars">
@@ -412,7 +414,7 @@
                 </dl>
             </article>
 
-            <article class="doc-card">
+            <article class="doc-card" id="dosing-unit">
                 <div class="doc-cover">
                     <span class="doc-type">Electrical</span>
                     <img src="images/dosing.png" alt="Automatic Dosing Unit">
