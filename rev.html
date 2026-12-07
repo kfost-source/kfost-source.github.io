@@ -32,6 +32,82 @@
             --radius: 10px;
             --container-padding: 2rem;
         }
+        /* ---------- Light theme (dark is the default) ---------- */
+        :root {
+            color-scheme: dark;
+            --nav-bg: rgba(10, 13, 14, 0.78);
+            --link-hover: #ffffff;
+            --muted-text-color: #5c6366;
+            --header-fade: rgba(10, 13, 14, 0.35);
+        }
+
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --bg-color: #f5f7f7;
+            --bg-color-raised: #eceff0;
+            --card-color: #ffffff;
+            --card-color-hover: #fafbfb;
+            --border-color: #dde3e4;
+            --border-color-strong: #c5ced0;
+            --primary-text-color: #111719;
+            --secondary-text-color: #566164;
+            --muted-text-color: #7a8487;
+            --accent-color: #0d9488;
+            --accent-color-dim: rgba(13, 148, 136, 0.12);
+            --status-progress: #2563eb;
+            --status-done: #059669;
+            --status-early: #b45309;
+            --status-soon: #6b7280;
+            --nav-bg: rgba(245, 247, 247, 0.85);
+            --link-hover: #111719;
+            --header-fade: rgba(245, 247, 247, 0.35);
+        }
+
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* ---------- Theme toggle ---------- */
+        .theme-toggle {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--secondary-text-color);
+            cursor: pointer;
+            transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            background-color: var(--accent-color-dim);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+
+        .theme-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Dark mode shows the sun (switch to light); light mode shows the moon */
+        .theme-toggle .icon-moon,
+        :root[data-theme="light"] .theme-toggle .icon-sun {
+            display: none;
+        }
+
+        :root[data-theme="light"] .theme-toggle .icon-moon {
+            display: block;
+        }
+
 
         *, *::before, *::after { box-sizing: border-box; }
 
@@ -72,7 +148,7 @@
             height: var(--nav-height);
             display: flex;
             align-items: center;
-            background: rgba(10, 13, 14, 0.78);
+            background: var(--nav-bg);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
@@ -115,6 +191,12 @@
 
         .nav-back:hover { color: var(--accent-color); }
 
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
         /* ---------- Header ---------- */
         .page-header {
             position: relative;
@@ -131,7 +213,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(10, 13, 14, 0.35), var(--bg-color) 95%);
+            background: linear-gradient(to bottom, var(--header-fade), var(--bg-color) 95%);
             pointer-events: none;
         }
 
@@ -230,7 +312,7 @@
             letter-spacing: 0.5px;
             text-transform: uppercase;
             color: var(--accent-color);
-            background: rgba(10, 13, 14, 0.8);
+            background: var(--nav-bg);
             border: 1px solid var(--accent-color-dim);
             padding: 0.2rem 0.55rem;
             border-radius: 999px;
@@ -368,12 +450,19 @@
             html { scroll-behavior: auto; }
         }
     </style>
+    <script src="theme.js"></script>
 </head>
 <body>
     <nav class="site-nav">
         <div class="container">
             <a href="index.html" class="nav-brand">Kurt Foster<span class="nav-brand-tag">// kfost.com</span></a>
-            <a href="index.html#projects" class="nav-back"><i class="fa-solid fa-arrow-left"></i> Projects</a>
+            <div class="nav-right">
+                <a href="index.html#projects" class="nav-back"><i class="fa-solid fa-arrow-left"></i> Projects</a>
+                <button type="button" class="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
         </div>
     </nav>
 
