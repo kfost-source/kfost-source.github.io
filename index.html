@@ -723,6 +723,68 @@
             color: var(--secondary-text-color);
         }
         
+        .work-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+            margin-top: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            color: var(--primary-text-color);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .work-toggle:hover {
+            border-color: var(--accent-color);
+            background: var(--card-color-hover);
+        }
+
+        .work-toggle-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .work-toggle-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .work-toggle-meta {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--secondary-text-color);
+        }
+
+        .work-toggle-icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border-color-strong);
+            border-radius: 50%;
+            font-family: var(--font-mono);
+            color: var(--accent-color);
+            transition: transform 0.25s ease;
+        }
+
+        .work-toggle[aria-expanded="true"] .work-toggle-icon {
+            transform: rotate(135deg);
+        }
+
+        .work-body:not([hidden]) {
+            animation: fadeIn 0.35s ease;
+        }
+
         .view-more-container {
             text-align: center;
             margin-top: 2rem;
@@ -873,9 +935,9 @@
             </div>
         </div>
         <div class="hero-buttons">
-            <a href="#work" class="btn">WORK HISTORY</a>
-			<a href="#education" class="btn">EDUCATION</a>
+            <a href="#education" class="btn">EDUCATION</a>
 			<a href="#projects" class="btn">PROJECTS</a>
+			<a href="#work" class="btn">WORK HISTORY</a>
         </div>
     </header>
     <script>
@@ -892,9 +954,186 @@
     </script>
 
     <main>
+        <section id="education" class="container">
+            <h2>Education</h2>
+			<p>My Completed Education</p>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-main-info">
+                        <div class="card-logo">
+							<img src="images/lbcc-logo.jpg" alt="LBCC Logo">
+						</div>
+                        <div class="card-text-content">
+                            <h3>Associate of Applied Science, <br> Industrial Automation Technology</h3>
+                            <p class="company">Linn-Benton Community College</p>
+                            <p class="date">2016 - 2018 · 2 yrs <br> Albany, Oregon, United States</p>
+                        </div>
+                    </div>
+                    <div class="details">
+						<p><u>Grade</u>: 3.94/4.00</p><br>
+                        <p><u>Accreditation</u>: <i>Northwest Commission on Colleges and Universities</i></p><br>
+						<p>Learned the fundamentals of Programmable Logic Controllers, industrial maintenance, electrical troubleshooting, hydraulic/pneumatic assembly and testing, process-control/instrumentation, and electromechanical assembly and testing. Covered low and high voltage electrical systems.</p><br>
+						<p><u>Capstone project</u>: Two wafer handling robot arms (donated by HP Inc.) were integrated into a production line scenario utilizing two Arduino UNO's and an Allen-Bradley ControlLogix 5000 Series PLC. Required C++ and Ladder Logic program design, electrical prototyping and testing, and some circuit analysis.</p><br>
+						<p><u>Electives</u>:</p>
+						<ul>
+						  <li>Computer Science Orientation</li>
+						  <li>Microcontrollers in Research and Design</li>
+						  <li>Engineering Orientation</li>
+						  <li>Preparatory Chemistry</li>
+						  <li>Introduction to AutoCAD</li>
+						</ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+		
+		<br><br><br>
+
+        <section id="projects" class="container">
+            <h2>Projects</h2>
+            <p>My projects showcase electro-mechanical designs with 100+ pages of documentation, schematics, and CAD files, including an assembly with 700+ parts. All projects are open-source under the MIT License for unrestricted use.</p>
+            <div class="card-grid" id="project-grid">
+                <div class="card">
+                    <div class="card-main-info">
+                        <div class="card-logo">
+							<img src="images/dosing.png" alt="Dosing Unit Image">
+						</div>
+                        <div class="card-text-content">
+                            <h3>Automatic Dosing Unit</h3>
+                            <p class="company">Open Source Project</p>
+                            <p class="status status-progress"><span class="status-dot"></span>Assembly & Testing Phase</p>
+                        </div>
+                    </div>
+                    <div class="details">
+                        <p>A fully open-source, open-hardware project with the slated goal of becoming a UL-compliant device for automated gravity-fed dosing. Applications for this project include; nutrient dosing for a hydropnics/aquaponics, continuous culture feeding in bioreactors or fermenters, microfluidic experiments, controlled reagent delivery, and wastewater chemical treatment.<br><br>
+                        <p>Project is currently in a build-out and long term testing phase. The goal with this phase is placing various components under stressful environmental conditions in order to improve reliability. Since this project incorporates hundreds of components, and I did all the design, building, and testing myself, there is a high probability of individual component failure. Isolating these failures now is main intended goal of this phase.</p><br>
+                        <p><u>Links for more information</u>:</p>
+                        <p><a href="https://cad.onshape.com/documents/14566fd902a0be0d8c1e67b7/w/0ff7ca55352d42e768777c6e/e/b31f96b639cae0abea585bb0?renderMode=0&leftPanel=false&uiState=67afa1f73da8d76be352a58f" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Contains 700+ parts in main assembly)</p>
+                        <p><a href="docs/automatic-dosing-unit-v2.0.pdf" target="_blank">electrical.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Machine-tool grade wiring schematic)</p>
+                        <p>mechanical.pdf (coming soon)</p>
+                        <p><a href="rev.html#dosing-unit" target="_blank">revisions <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (All document versions)</p>
+                    </div>
+                </div>
+                <div class="card"> 
+                    <div class="card-main-info">
+                        <div class="card-logo">
+                            <img src="images/bearing.png" alt="Dosing Unit Image">
+                        </div>
+                        <div class="card-text-content">
+                             <h3>Bearing Supply & Placement Machine</h3>
+                            <p class="company">Academic Project</p>
+                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
+                        </div>
+                    </div>
+                    <div class="details">
+                        <p>Operation of the machine is for rejecting short-width bearings and accepting a tall-width bearings. The tall bearing would then be picked up and placed into a bearing housing on a conveyor line. The system uses 5 electrically actuated directional control valves to power 5 pneumatic cylinders and requires 12 sensors for operation.</p><br>
+                        <p><u>Links for more information</u>:</p>
+                        <p><a href="docs/bearing-supply.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-main-info">
+                        <div class="card-logo">
+                            <img src="images/transfer.png" alt="Transfer">
+                        </div>
+                        <div class="card-text-content">
+                            <h3>Automated Parts Transfer System</h3>
+                            <p class="company">Academic Project</p>
+                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
+                        </div>
+                    </div>
+                    <div class="details">
+                        <p>During my second year as a Mechatronics student at Linn Benton Community College, I developed and assembled a prototype version of an automated process that involved communication between two Arduino's and a Programmable Logic Controller. Utilized two dual-axis (rotational and linear acting) wafer handling machines which were used as robot arms.</p><br>
+                        <p><u>Links for more information</u>:</p>
+                        <p><a href="docs/parts-transfer.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
+                    </div>
+                </div>
+
+				<div class="card hidden">
+                    <div class="card-main-info">
+                        <div class="card-logo">
+                            <img src="images/bike.png" alt="Transfer">
+                        </div>
+                        <div class="card-text-content">
+                            <h3>Aluminum Mountain Bike Frame</h3>
+                            <p class="company">Academic Project</p>
+                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
+                        </div>
+                    </div>
+                    <div class="details">
+                        <p>I designed, built and tested a fully functional 6061 Aluminum Mountain Bicycle Frame. Some of the challenges included: learning to TIG weld aluminum, reverse engineering of bicycle frame components, project scope and aesthetics.</p><br>
+                        <p><u>Links for more information</u>:</p>
+                        <p><a href="docs/mountain-bike.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
+                    </div>
+                </div>
+                <div class="card hidden">
+                    <div class="card-main-info">
+                        <div class="card-logo">
+							<img src="images/optical.png" alt="Bincoscope Logo">
+						</div>
+                        <div class="card-text-content">
+                            <h3>Portable Meter-class Binoculars</h3>
+                            <p class="company">Open Source Project</p>
+                            <p class="status status-early"><span class="status-dot"></span>Early Design Phase</p>
+                        </div>
+                    </div>
+                    <div class="details">
+                        <p>A fully open-source, open-hardware telescope project which is currently in the early design phase. First milestone is testing a scaled down model to verify the optical system is feasible. Please follow <a href="https://phydemo.app/ray-optics/simulator/#XQAAAALaCwAAAAAAAABFKcrGU8hqLFnplfssnTFrXtfVEiB24SmQ11hBHLnxmyapBp_cRg2rdIQs4cQZDY5GKRoRGMnC7GkNQnTvkCPwpSMISaL-OzcRBF-A18dm0AzBkYN819RCi1_Xw--2OhoC0JqbNzBBEEDMngn8zTuNtvIKKkPw3Jl0cXmK01zZrkKHsG5S7Ffvri8DK3wiq9uRsDuiih6KuFkqfWDDRVclsdi9GTZHo7zaO9IXjn42qFVn_iYzAzsUTMXfPpPvUwVLpw5hm2Ulb6prTwyMFydNKqlauc79EMU6WYWuwO2TDMmDDQbt5VXxXyK66m5mUBEYCRBaygybno8rQiAx_aX1CEN6QiWvdnRjOta3cmUQf-TzG8T426LqEuoglFkwQtkeCG2JDa14nPfO6_xrWrg9v0uAc_VRycdKmlowPW1R4hgwyFR_BsJe5JW3P3OtmBrE6AKexNgc6TXlZpRiqASOYjxKANFHUjOZo4G0w3p1ElOy5iMSdQQk_u-VqxYtinIsYqk3wWrn67iQC8_s52WQISIJSts0LjCnNE8RqqN3qkfg7KPt30dCJMaviPzLuJTgFy5X_42SsChlx9K2Xbi8wJ4DWRaG3DXGAGNddnEoSJLJN8JWZqk6qJxMtqEIV9KEM5G0-uHuGK0LaH_N45WxnXVxlF8zjJcrOYNWAw1RY5giC48uhTebCZfLZR0zeI_1z_TTqKhfIQjI_TGA6i5qNOM39HA-8SwtfZEx80OBNLWVvI-b9nrpWnUepM_I6ScCMZbhhPWoCTKnVMXKyZ29hEh6XMY-pikkinqD8AXRxfOkj5CG4nIy4p5z8THUhwDaDzRNGB34wI6LKymtnqieEMAHT3THEV7KGfMNo7PdwbnRhUeznSIL27BI5uFPevCnPl8ekPIztMGBWLAjnGHDiSeF5wPBqZthTs28Vb0pdvJseet-Nl9A4hmJbSOi3VfRfulcdZMHrKbeg-HUsZb1WG_6ke5q_BlamuAFdYOvqVh-ck9J6b-Rs10D_tDX4u6CDL6phcJh5buxDzehB6oX8UE0ZTIOmpiNE4PawydhMs1FdlsEG9UXbGLSw1iVmvt0G6Vb5IWup6Xa7Q5GjaCFQp2CsYjdvf_S-xThQmKDHSF-pV_WHI-qHNwiazdlXfxq0_qg6DUSX1s3E98jx05-OHJi_RosDtaZHtvJUk__r9ztPg" target="_blank">this link</a> to see the intended design, it's my ray-trace example of 0.4 meter binoculars.</p><br>
+						<p><u>Basic principle is</u>: Concave primary mirror, concave secondary mirror, and a Nasmyth style tertiary flat mirror. With a fast focal ratio primary mirror, sub-f/3.0, it allows for minimal obstruction of the light path, plus combining that with a Gregorian secondary mirror in a binocular format allows for the upright image to be displayed for the user at the back end of the telescope. So no matter the size of the binoculars, the user will see a bright up-right image with both eyes open, just like a small hand-held pair of binoculars.</p><br>
+						<p><u>Links for more information</u>:</p>
+                        <p><a href="https://cad.onshape.com/documents/5d92fe101b7e9bf07639868a/w/6050646a7c17f19ee574ff94/e/09aea8e79783908266cad741?renderMode=0&uiState=68a01c25741a8612ebbe3385" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Currently a <i>very</i> work-in-progress)</p>
+                        <p><a href="docs/portable-meter-class-binoculars-v1.0.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Currently a work-in-progress)</p>
+                        <p><a href="rev.html#binoculars" target="_blank">revisions <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (All document versions)</p>
+                    </div>
+                </div>
+				<div class="card hidden">
+                    <div class="card-main-info">
+                        <div class="card-logo">
+                            <img src="images/telescope.png" alt="Telescope image">
+                        </div>
+                        <div class="card-text-content">
+                            <h3>Truss-style Newtonian Telescope</h3>
+                            <p class="company">Open Source Project</p>
+                            <p class="status status-soon"><span class="status-dot"></span>Coming Soon</p>
+                        </div>
+                    </div>
+                    <div class="details">
+                        <p>Hobby project buliding a smaller 8" aperture version of the legendary Obsession Telescopes. Since I was 14-years old when I started this project, I needed some guidance, so I consulted Kreige and Berry's book, <a href="https://web.archive.org/web/20251107025252/https://www.goodreads.com/en/book/show/180768.The_Dobsonian_Telescope" target="_blank">The Dobsonian Telescope</a>.</p><br>
+                        <p>The CAD model I drew up on the PTC OnShape platform is linked below, and it accurately matches the size of the telescope components. This CAD model however is not yet complete, as doing this can be very time consuming. It's currently lacking a primary mirror cell in the CAD model and much of the components of the secondary cage.</p><br>
+                        <p><u>Tools and technologies used</u>:</p>
+                        <ul>
+                            <li>Annealed telescope optical blanks with 1800°F kiln</li>
+                            <li>Reverse engineering of existing plans to fit specific size requirements</li>
+                            <li>Utilized a CNC wood router for side rocker construction</li>
+                            <li>100+ hrs hand grinding the telescope mirror</li>
+                            <li>Extremely stiff frictional bearing mounts for altitude and azimuth axis control</li>
+                            <li>Tight dimensional tolerancing of wood/metal structures</li>
+                            <li>Materials used: plate and borosilicate glass, marine grade plywood, birch plywood, aluminum, and steel</li>
+                            <li>Mechanical skills: trigonometric calculating for truss design, cantilever loading</li>
+                        </ul><br>
+                        <p><u>Links for more information</u>:</p>
+                        <p><a href="https://cad.onshape.com/documents/bb61efcd8cafd93c45bcd32e/w/658a7cc72aebc31515716086/e/ccf98e5e25786474bdabf02e" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Contains 80+ parts in one assembly)</p>
+                        <p>documentation.pdf (coming soon)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="view-more-container">
+                <button class="btn view-more-btn" data-target="project-grid">View More</button>
+            </div>
+        </section>
+		
+		<br><br><br>
+
         <section id="work" class="container">
             <h2>Work History</h2>
-            <p>Detailed Work History</p>
+            <button type="button" class="work-toggle" id="work-toggle" aria-expanded="false" aria-controls="work-body">
+                <span class="work-toggle-text">
+                    <span class="work-toggle-title">Detailed Work History</span>
+                    <span class="work-toggle-meta" id="work-toggle-meta">Click to expand</span>
+                </span>
+                <span class="work-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="work-body" id="work-body" hidden>
             <div class="card-grid" id="work-grid">
                 <div class="card">
                     <div class="card-main-info">
@@ -1200,178 +1439,9 @@
             <div class="view-more-container">
                 <button class="btn view-more-btn" data-target="work-grid">View More</button>
             </div>
-        </section>
-
-		<br><br><br>
-
-        <section id="education" class="container">
-            <h2>Education</h2>
-			<p>My Completed Education</p>
-            <div class="card-grid">
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/lbcc-logo.jpg" alt="LBCC Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Associate of Applied Science, <br> Industrial Automation Technology</h3>
-                            <p class="company">Linn-Benton Community College</p>
-                            <p class="date">2016 - 2018 · 2 yrs <br> Albany, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-						<p><u>Grade</u>: 3.94/4.00</p><br>
-                        <p><u>Accreditation</u>: <i>Northwest Commission on Colleges and Universities</i></p><br>
-						<p>Learned the fundamentals of Programmable Logic Controllers, industrial maintenance, electrical troubleshooting, hydraulic/pneumatic assembly and testing, process-control/instrumentation, and electromechanical assembly and testing. Covered low and high voltage electrical systems.</p><br>
-						<p><u>Capstone project</u>: Two wafer handling robot arms (donated by HP Inc.) were integrated into a production line scenario utilizing two Arduino UNO's and an Allen-Bradley ControlLogix 5000 Series PLC. Required C++ and Ladder Logic program design, electrical prototyping and testing, and some circuit analysis.</p><br>
-						<p><u>Electives</u>:</p>
-						<ul>
-						  <li>Computer Science Orientation</li>
-						  <li>Microcontrollers in Research and Design</li>
-						  <li>Engineering Orientation</li>
-						  <li>Preparatory Chemistry</li>
-						  <li>Introduction to AutoCAD</li>
-						</ul>
-                    </div>
-                </div>
             </div>
         </section>
-		
-		<br><br><br>
 
-        <section id="projects" class="container">
-            <h2>Projects</h2>
-            <p>My projects showcase electro-mechanical designs with 100+ pages of documentation, schematics, and CAD files, including an assembly with 700+ parts. All projects are open-source under the MIT License for unrestricted use.</p>
-            <div class="card-grid" id="project-grid">
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/dosing.png" alt="Dosing Unit Image">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Automatic Dosing Unit</h3>
-                            <p class="company">Open Source Project</p>
-                            <p class="status status-progress"><span class="status-dot"></span>Assembly & Testing Phase</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>A fully open-source, open-hardware project with the slated goal of becoming a UL-compliant device for automated gravity-fed dosing. Applications for this project include; nutrient dosing for a hydropnics/aquaponics, continuous culture feeding in bioreactors or fermenters, microfluidic experiments, controlled reagent delivery, and wastewater chemical treatment.<br><br>
-                        <p>Project is currently in a build-out and long term testing phase. The goal with this phase is placing various components under stressful environmental conditions in order to improve reliability. Since this project incorporates hundreds of components, and I did all the design, building, and testing myself, there is a high probability of individual component failure. Isolating these failures now is main intended goal of this phase.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="https://cad.onshape.com/documents/14566fd902a0be0d8c1e67b7/w/0ff7ca55352d42e768777c6e/e/b31f96b639cae0abea585bb0?renderMode=0&leftPanel=false&uiState=67afa1f73da8d76be352a58f" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Contains 700+ parts in main assembly)</p>
-                        <p><a href="docs/automatic-dosing-unit-v2.0.pdf" target="_blank">electrical.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Machine-tool grade wiring schematic)</p>
-                        <p>mechanical.pdf (coming soon)</p>
-                        <p><a href="rev.html#dosing-unit" target="_blank">revisions <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (All document versions)</p>
-                    </div>
-                </div>
-                <div class="card"> 
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/bearing.png" alt="Dosing Unit Image">
-                        </div>
-                        <div class="card-text-content">
-                             <h3>Bearing Supply & Placement Machine</h3>
-                            <p class="company">Academic Project</p>
-                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Operation of the machine is for rejecting short-width bearings and accepting a tall-width bearings. The tall bearing would then be picked up and placed into a bearing housing on a conveyor line. The system uses 5 electrically actuated directional control valves to power 5 pneumatic cylinders and requires 12 sensors for operation.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="docs/bearing-supply.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/transfer.png" alt="Transfer">
-                        </div>
-                        <div class="card-text-content">
-                            <h3>Automated Parts Transfer System</h3>
-                            <p class="company">Academic Project</p>
-                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>During my second year as a Mechatronics student at Linn Benton Community College, I developed and assembled a prototype version of an automated process that involved communication between two Arduino's and a Programmable Logic Controller. Utilized two dual-axis (rotational and linear acting) wafer handling machines which were used as robot arms.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="docs/parts-transfer.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
-                    </div>
-                </div>
-
-				<div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/bike.png" alt="Transfer">
-                        </div>
-                        <div class="card-text-content">
-                            <h3>Aluminum Mountain Bike Frame</h3>
-                            <p class="company">Academic Project</p>
-                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>I designed, built and tested a fully functional 6061 Aluminum Mountain Bicycle Frame. Some of the challenges included: learning to TIG weld aluminum, reverse engineering of bicycle frame components, project scope and aesthetics.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="docs/mountain-bike.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
-                    </div>
-                </div>
-                <div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/optical.png" alt="Bincoscope Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Portable Meter-class Binoculars</h3>
-                            <p class="company">Open Source Project</p>
-                            <p class="status status-early"><span class="status-dot"></span>Early Design Phase</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>A fully open-source, open-hardware telescope project which is currently in the early design phase. First milestone is testing a scaled down model to verify the optical system is feasible. Please follow <a href="https://phydemo.app/ray-optics/simulator/#XQAAAALaCwAAAAAAAABFKcrGU8hqLFnplfssnTFrXtfVEiB24SmQ11hBHLnxmyapBp_cRg2rdIQs4cQZDY5GKRoRGMnC7GkNQnTvkCPwpSMISaL-OzcRBF-A18dm0AzBkYN819RCi1_Xw--2OhoC0JqbNzBBEEDMngn8zTuNtvIKKkPw3Jl0cXmK01zZrkKHsG5S7Ffvri8DK3wiq9uRsDuiih6KuFkqfWDDRVclsdi9GTZHo7zaO9IXjn42qFVn_iYzAzsUTMXfPpPvUwVLpw5hm2Ulb6prTwyMFydNKqlauc79EMU6WYWuwO2TDMmDDQbt5VXxXyK66m5mUBEYCRBaygybno8rQiAx_aX1CEN6QiWvdnRjOta3cmUQf-TzG8T426LqEuoglFkwQtkeCG2JDa14nPfO6_xrWrg9v0uAc_VRycdKmlowPW1R4hgwyFR_BsJe5JW3P3OtmBrE6AKexNgc6TXlZpRiqASOYjxKANFHUjOZo4G0w3p1ElOy5iMSdQQk_u-VqxYtinIsYqk3wWrn67iQC8_s52WQISIJSts0LjCnNE8RqqN3qkfg7KPt30dCJMaviPzLuJTgFy5X_42SsChlx9K2Xbi8wJ4DWRaG3DXGAGNddnEoSJLJN8JWZqk6qJxMtqEIV9KEM5G0-uHuGK0LaH_N45WxnXVxlF8zjJcrOYNWAw1RY5giC48uhTebCZfLZR0zeI_1z_TTqKhfIQjI_TGA6i5qNOM39HA-8SwtfZEx80OBNLWVvI-b9nrpWnUepM_I6ScCMZbhhPWoCTKnVMXKyZ29hEh6XMY-pikkinqD8AXRxfOkj5CG4nIy4p5z8THUhwDaDzRNGB34wI6LKymtnqieEMAHT3THEV7KGfMNo7PdwbnRhUeznSIL27BI5uFPevCnPl8ekPIztMGBWLAjnGHDiSeF5wPBqZthTs28Vb0pdvJseet-Nl9A4hmJbSOi3VfRfulcdZMHrKbeg-HUsZb1WG_6ke5q_BlamuAFdYOvqVh-ck9J6b-Rs10D_tDX4u6CDL6phcJh5buxDzehB6oX8UE0ZTIOmpiNE4PawydhMs1FdlsEG9UXbGLSw1iVmvt0G6Vb5IWup6Xa7Q5GjaCFQp2CsYjdvf_S-xThQmKDHSF-pV_WHI-qHNwiazdlXfxq0_qg6DUSX1s3E98jx05-OHJi_RosDtaZHtvJUk__r9ztPg" target="_blank">this link</a> to see the intended design, it's my ray-trace example of 0.4 meter binoculars.</p><br>
-						<p><u>Basic principle is</u>: Concave primary mirror, concave secondary mirror, and a Nasmyth style tertiary flat mirror. With a fast focal ratio primary mirror, sub-f/3.0, it allows for minimal obstruction of the light path, plus combining that with a Gregorian secondary mirror in a binocular format allows for the upright image to be displayed for the user at the back end of the telescope. So no matter the size of the binoculars, the user will see a bright up-right image with both eyes open, just like a small hand-held pair of binoculars.</p><br>
-						<p><u>Links for more information</u>:</p>
-                        <p><a href="https://cad.onshape.com/documents/5d92fe101b7e9bf07639868a/w/6050646a7c17f19ee574ff94/e/09aea8e79783908266cad741?renderMode=0&uiState=68a01c25741a8612ebbe3385" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Currently a <i>very</i> work-in-progress)</p>
-                        <p><a href="docs/portable-meter-class-binoculars-v1.0.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Currently a work-in-progress)</p>
-                        <p><a href="rev.html#binoculars" target="_blank">revisions <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (All document versions)</p>
-                    </div>
-                </div>
-				<div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/telescope.png" alt="Telescope image">
-                        </div>
-                        <div class="card-text-content">
-                            <h3>Truss-style Newtonian Telescope</h3>
-                            <p class="company">Open Source Project</p>
-                            <p class="status status-soon"><span class="status-dot"></span>Coming Soon</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Hobby project buliding a smaller 8" aperture version of the legendary Obsession Telescopes. Since I was 14-years old when I started this project, I needed some guidance, so I consulted Kreige and Berry's book, <a href="https://web.archive.org/web/20251107025252/https://www.goodreads.com/en/book/show/180768.The_Dobsonian_Telescope" target="_blank">The Dobsonian Telescope</a>.</p><br>
-                        <p>The CAD model I drew up on the PTC OnShape platform is linked below, and it accurately matches the size of the telescope components. This CAD model however is not yet complete, as doing this can be very time consuming. It's currently lacking a primary mirror cell in the CAD model and much of the components of the secondary cage.</p><br>
-                        <p><u>Tools and technologies used</u>:</p>
-                        <ul>
-                            <li>Annealed telescope optical blanks with 1800°F kiln</li>
-                            <li>Reverse engineering of existing plans to fit specific size requirements</li>
-                            <li>Utilized a CNC wood router for side rocker construction</li>
-                            <li>100+ hrs hand grinding the telescope mirror</li>
-                            <li>Extremely stiff frictional bearing mounts for altitude and azimuth axis control</li>
-                            <li>Tight dimensional tolerancing of wood/metal structures</li>
-                            <li>Materials used: plate and borosilicate glass, marine grade plywood, birch plywood, aluminum, and steel</li>
-                            <li>Mechanical skills: trigonometric calculating for truss design, cantilever loading</li>
-                        </ul><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="https://cad.onshape.com/documents/bb61efcd8cafd93c45bcd32e/w/658a7cc72aebc31515716086/e/ccf98e5e25786474bdabf02e" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Contains 80+ parts in one assembly)</p>
-                        <p>documentation.pdf (coming soon)</p>
-                    </div>
-                </div>
-            </div>
-            <div class="view-more-container">
-                <button class="btn view-more-btn" data-target="project-grid">View More</button>
-            </div>
-        </section>
-		
 		<br><br><br>
 
     </main>
@@ -1433,6 +1503,36 @@
                     this.classList.toggle('expanded');
                 });
             });
+
+            const workToggle = document.getElementById('work-toggle');
+            const workBody = document.getElementById('work-body');
+            const workMeta = document.getElementById('work-toggle-meta');
+            if (workToggle && workBody) {
+                const count = workBody.querySelectorAll('.card').length;
+                const setLabel = open => {
+                    workMeta.textContent = count + ' positions \u00b7 click to ' + (open ? 'collapse' : 'expand');
+                };
+                setLabel(false);
+                workToggle.addEventListener('click', function() {
+                    const open = this.getAttribute('aria-expanded') !== 'true';
+                    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    workBody.hidden = !open;
+                    setLabel(open);
+                    if (!open) {
+                        // Reset to the default 3 positions so reopening starts fresh
+                        workBody.querySelectorAll('.card.hidden').forEach(card => {
+                            card.style.display = '';
+                            card.classList.remove('revealed', 'expanded', 'hiding');
+                        });
+                        workBody.querySelectorAll('.card').forEach(card => card.classList.remove('expanded'));
+                        const moreBtn = workBody.querySelector('.view-more-btn');
+                        if (moreBtn) {
+                            moreBtn.textContent = 'View More';
+                            moreBtn.classList.remove('is-expanded');
+                        }
+                    }
+                });
+            }
 
             const viewMoreButtons = document.querySelectorAll('.view-more-btn');
             viewMoreButtons.forEach(button => {
