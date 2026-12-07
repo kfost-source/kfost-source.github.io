@@ -31,8 +31,6 @@
             --font-display: 'Space Grotesk', 'Inter', sans-serif;
             --font-mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
 
-            --avatar-size: 96px;
-            --avatar-border: 4px;
             --gap: 1rem;
             --nav-height: 68px;
             --radius: 10px;
@@ -495,22 +493,6 @@
             gap: 1.1rem;
         }
 
-        .hero-identity .avatar {
-            width: 76px;
-            height: 76px;
-            flex: none;
-            border-width: 3px;
-            background-color: var(--card-color);
-            box-shadow: 0 0 0 4px var(--accent-color-dim);
-        }
-
-        @media (max-width: 420px) {
-            .hero-identity .avatar {
-                width: 60px;
-                height: 60px;
-            }
-        }
-
         .hero-name .accent {
             color: var(--accent-color);
         }
@@ -580,16 +562,6 @@
             flex-wrap: nowrap;
         }
 
-        .avatar{
-            width: var(--avatar-size);
-            height: var(--avatar-size);
-            border-radius: 50%;
-            border: var(--avatar-border) solid var(--accent-color);
-            object-fit: cover;
-            display: block;
-            background-color: #f3f4f6;
-        }
-
         .name{
             margin: 0;
             font-size: 1.125rem;
@@ -598,13 +570,8 @@
         }
 
         @media (max-width: 420px){
-            :root { --avatar-size: 56px; --avatar-border: 3px; --gap: 0.6rem; }
+            :root { --gap: 0.6rem; }
             .name{ font-size: 1rem; }
-        }
-
-        .avatar:focus{
-            outline: 2px solid rgba(45,212,191,0.25);
-            outline-offset: 3px;
         }
 
         .btn {
@@ -1038,7 +1005,6 @@
     <header class="hero container">
         <p class="hero-eyebrow"><span class="dot"></span>Student &middot; Oregon</p>
         <div class="hero-identity">
-            <img class="avatar" src="images/avatar.svg" alt="Close-up of a circuit board" width="76" height="76">
             <h1 class="hero-name">Kurt Foster<span class="accent">.</span></h1>
         </div>
         <p class="subtitle">Pursuing a <strong>transfer degree</strong> at <strong>Linn-Benton Community College</strong>, and designing open-source hardware projects along the way.</p>
