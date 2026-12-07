@@ -485,6 +485,32 @@
             margin: 0;
         }
 
+        .hero .hero-name {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+        }
+
+        .hero-identity {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .hero-identity .avatar {
+            width: 76px;
+            height: 76px;
+            flex: none;
+            border-width: 3px;
+            background-color: var(--card-color);
+            box-shadow: 0 0 0 4px var(--accent-color-dim);
+        }
+
+        @media (max-width: 420px) {
+            .hero-identity .avatar {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
         .hero-name .accent {
             color: var(--accent-color);
         }
@@ -861,6 +887,10 @@
             animation: fadeIn 0.35s ease;
         }
 
+        .work-body.closing {
+            animation: fadeOut 0.3s ease forwards;
+        }
+
         .view-more-container {
             text-align: center;
             margin-top: 2rem;
@@ -1006,9 +1036,12 @@
     </nav>
 	
     <header class="hero container">
-        <p class="hero-eyebrow"><span class="dot"></span>Engineering student &middot; Oregon</p>
-        <h1 class="hero-name">Kurt Foster<span class="accent">.</span></h1>
-        <p class="subtitle">Pursuing an <strong>engineering emphasis</strong> at <strong>Linn-Benton Community College</strong>, and designing open-source hardware projects along the way.</p>
+        <p class="hero-eyebrow"><span class="dot"></span>Student &middot; Oregon</p>
+        <div class="hero-identity">
+            <img class="avatar" src="images/avatar.svg" alt="Cartoon of Kurt working on electronics at a desk" width="76" height="76">
+            <h1 class="hero-name">Kurt Foster<span class="accent">.</span></h1>
+        </div>
+        <p class="subtitle">Pursuing a <strong>transfer degree</strong> at <strong>Linn-Benton Community College</strong>, and designing open-source hardware projects along the way.</p>
         <div class="contact-card">
             <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
             <div>
@@ -1024,7 +1057,6 @@
         </div>
     </header>
     <script>
-        // Email is stored reversed and XOR-encoded so it never appears as plain text in the page source.
         (function () {
             var d = [55,124,68,66,54,122,70,1,52,124,83,3,40,99,103,26,63,119,10,1,53,112,9,24,41,124,65,7];
             var k = [0x5A,0x13,0x27,0x6C], s = '';
@@ -1531,7 +1563,7 @@
 	
     <footer class="footer">
         <p class="footer-tools">Tools I Use: Onshape for 3D CAD, Graebert Ares Commander for 2D CAD, various IDE's for microcontroller programming. Thank you for visiting my site.</p>
-        <p class="footer-credit">Designed and built with the help of <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, Anthropic's AI assistant.</p>
+        <p class="footer-credit">Designed and built with the help of <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>.</p>
         <p class="copyright">&copy; 2026 by Kurt J. Foster</p>
     </footer>
 
@@ -1596,13 +1628,22 @@
                     workMeta.textContent = count + ' positions \u00b7 click to ' + (open ? 'collapse' : 'expand');
                 };
                 setLabel(false);
+                let closeTimer = null;
                 workToggle.addEventListener('click', function() {
                     const open = this.getAttribute('aria-expanded') !== 'true';
                     this.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    workBody.hidden = !open;
                     setLabel(open);
-                    if (!open) {
-                        // Reset to the default 3 positions so reopening starts fresh
+                    clearTimeout(closeTimer);
+                    if (open) {
+                        workBody.classList.remove('closing');
+                        workBody.hidden = false;
+                        return;
+                    }
+                    // Play the fade-out, then hide and reset to the default 3 positions
+                    workBody.classList.add('closing');
+                    closeTimer = setTimeout(() => {
+                        workBody.hidden = true;
+                        workBody.classList.remove('closing');
                         workBody.querySelectorAll('.card.hidden').forEach(card => {
                             card.style.display = '';
                             card.classList.remove('revealed', 'expanded', 'hiding');
@@ -1613,7 +1654,7 @@
                             moreBtn.textContent = 'View More';
                             moreBtn.classList.remove('is-expanded');
                         }
-                    }
+                    }, 300);
                 });
             }
 
