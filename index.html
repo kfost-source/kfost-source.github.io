@@ -1,1619 +1,681 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurt Foster</title>
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --bg-color: #0a0d0e;
-            --bg-color-raised: #0e1214;
-            --card-color: #14191b;
-            --card-color-hover: #171d1f;
-            --border-color: #262d30;
-            --border-color-strong: #333c40;
-            --primary-text-color: #eef2f2;
-            --secondary-text-color: #92999c;
-            --accent-color: #2DD4BF;
-            --accent-color-dim: rgba(45, 212, 191, 0.14);
-            --status-progress: #60a5fa;
-            --status-done: #34d399;
-            --status-early: #f2b155;
-            --status-soon: #7c8589;
-
-            --font-family: 'Inter', sans-serif;
-            --font-display: 'Space Grotesk', 'Inter', sans-serif;
-            --font-mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
-
-            --gap: 1rem;
-            --nav-height: 68px;
-            --radius: 10px;
-            --container-padding: 2rem;
-        }
-        /* ---------- Light theme (dark is the default) ---------- */
-        :root {
-            color-scheme: dark;
-            --nav-bg: rgba(10, 13, 14, 0.78);
-            --link-hover: #ffffff;
-            --muted-text-color: #5c6366;
-            --header-fade: rgba(10, 13, 14, 0.35);
-        }
-
-        :root[data-theme="light"] {
-            color-scheme: light;
-            --bg-color: #f5f7f7;
-            --bg-color-raised: #eceff0;
-            --card-color: #ffffff;
-            --card-color-hover: #fafbfb;
-            --border-color: #dde3e4;
-            --border-color-strong: #c5ced0;
-            --primary-text-color: #111719;
-            --secondary-text-color: #566164;
-            --muted-text-color: #7a8487;
-            --accent-color: #0d9488;
-            --accent-color-dim: rgba(13, 148, 136, 0.12);
-            --status-progress: #2563eb;
-            --status-done: #059669;
-            --status-early: #b45309;
-            --status-soon: #6b7280;
-            --nav-bg: rgba(245, 247, 247, 0.85);
-            --link-hover: #111719;
-            --header-fade: rgba(245, 247, 247, 0.35);
-        }
-
-        body {
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        /* ---------- Theme toggle ---------- */
-        .theme-toggle {
-            display: grid;
-            place-items: center;
-            width: 36px;
-            height: 36px;
-            padding: 0;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: transparent;
-            color: var(--secondary-text-color);
-            cursor: pointer;
-            transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-        }
-
-        .theme-toggle:hover {
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-            background-color: var(--accent-color-dim);
-        }
-
-        .theme-toggle:focus-visible {
-            outline: 2px solid var(--accent-color);
-            outline-offset: 3px;
-        }
-
-        .theme-toggle svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Dark mode shows the sun (switch to light); light mode shows the moon */
-        .theme-toggle .icon-moon,
-        :root[data-theme="light"] .theme-toggle .icon-sun {
-            display: none;
-        }
-
-        :root[data-theme="light"] .theme-toggle .icon-moon {
-            display: block;
-        }
-
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--primary-text-color);
-            font-family: var(--font-family);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        ::selection {
-            background-color: var(--accent-color-dim);
-            color: var(--primary-text-color);
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 var(--container-padding);
-        }
-
-        section[id] {
-            scroll-margin-top: var(--nav-height);
-        }
-
-        section {
-            padding: 4rem 0 6rem;
-        }
-
-        h1, h2, h3 {
-            font-family: var(--font-display);
-            font-weight: 600;
-            line-height: 1.2;
-        }
-
-        h2 {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--accent-color);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-        }
-
-        h2::before {
-            content: '';
-            width: 22px;
-            height: 1px;
-            background: var(--accent-color);
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        h2::after {
-            content: '';
-            flex: 1 1 auto;
-            height: 1px;
-            background: var(--border-color);
-        }
-
-        p {
-            color: var(--secondary-text-color);
-        }
-        
-        a {
-            color: var(--accent-color);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        a:hover {
-            color: var(--link-hover);
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        .btn:focus-visible {
-            outline: 2px solid var(--accent-color);
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        .site-nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            height: var(--nav-height);
-            display: flex;
-            align-items: center;
-            background: var(--nav-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .site-nav .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: baseline;
-            gap: 0.5rem;
-            font-family: var(--font-display);
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--primary-text-color);
-            text-decoration: none;
-        }
-
-        .nav-brand:hover {
-            color: var(--primary-text-color);
-        }
-
-        .nav-brand .nav-brand-tag {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--accent-color);
-            letter-spacing: 0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            color: var(--secondary-text-color);
-            text-transform: uppercase;
-            position: relative;
-            padding: 0.25rem 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -4px;
-            width: 0;
-            height: 1px;
-            background: var(--accent-color);
-            transition: width 0.25s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-text-color);
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
-        }
-
-        .nav-links a.active {
-            color: var(--accent-color);
-        }
-		
-        .nav-icons {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-left: 1.75rem;
-            padding-left: 1.75rem;
-            border-left: 1px solid var(--border-color);
-        }
-
-        .nav-icons a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            color: var(--secondary-text-color);
-            font-size: 0.95rem;
-            transition: color 0.25s ease, background-color 0.25s ease;
-        }
-
-        .nav-icons a:hover {
-            color: var(--accent-color);
-            background-color: var(--accent-color-dim);
-        }
-
-        @media (max-width: 700px) {
-            .nav-icons {
-                margin-left: 0;
-                padding-left: 0;
-                border-left: none;
-            }
-
-            .nav-toggle {
-                margin-left: 0.75rem;
-            }
-        }
-
-        .nav-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            gap: 5px;
-            width: 40px;
-            height: 40px;
-            background: transparent;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .nav-toggle span {
-            display: block;
-            width: 18px;
-            height: 2px;
-            margin: 0 auto;
-            background: var(--primary-text-color);
-            transition: transform 0.25s ease, opacity 0.25s ease;
-        }
-
-        .site-nav.open .nav-toggle span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
-        .site-nav.open .nav-toggle span:nth-child(2) {
-            opacity: 0;
-        }
-        .site-nav.open .nav-toggle span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        @media (max-width: 700px) {
-            .nav-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: var(--nav-height);
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0;
-                background: var(--bg-color-raised);
-                border-bottom: 1px solid var(--border-color);
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.3s ease;
-            }
-
-            .site-nav.open .nav-links {
-                max-height: 240px;
-            }
-
-            .nav-links a {
-                width: 100%;
-                padding: 1rem var(--container-padding);
-                border-top: 1px solid var(--border-color);
-            }
-
-            .nav-links a::after {
-                display: none;
-            }
-        }
-		
-        .hero {
-            position: relative;
-            min-height: calc(100dvh - var(--nav-height));
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            text-align: left;
-            isolation: isolate;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background-image:
-                linear-gradient(var(--border-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-            background-size: 48px 48px;
-            background-position: center top;
-            -webkit-mask-image: linear-gradient(to bottom, black, black 55%, transparent 92%);
-            mask-image: linear-gradient(to bottom, black, black 55%, transparent 92%);
-            opacity: 0.6;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.25rem, 7vw, 4.5rem);
-            letter-spacing: -0.5px;
-        }
-
-        .hero .subtitle {
-            font-size: 1.15rem;
-            line-height: 1.65;
-            color: var(--secondary-text-color);
-            max-width: 600px;
-            margin: 1.5rem 0 2rem;
-        }
-
-        .hero .subtitle p {
-            margin: 0;
-        }
-
-        .hero .subtitle p + p {
-            margin-top: 0.75rem;
-        }
-
-        .hero .subtitle strong {
-            color: var(--primary-text-color);
-            font-weight: 600;
-        }
-
-        .hero-name {
-            font-family: var(--font-display);
-            font-weight: 700;
-            line-height: 1.02;
-            letter-spacing: -0.03em;
-            margin: 0;
-        }
-
-        .hero .hero-name {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
-        }
-
-        .hero-identity {
-            display: flex;
-            align-items: center;
-            gap: 1.1rem;
-        }
-
-        .hero-name .accent {
-            color: var(--accent-color);
-        }
-
-        .contact-link {
-            font-family: var(--font-mono);
-            font-size: 0.95em;
-            color: var(--primary-text-color);
-            white-space: nowrap;
-            border-bottom: 1px solid var(--accent-color-dim);
-            transition: color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .contact-link:hover {
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .profile{
-            display: inline-flex;
-            align-items: center;
-            gap: var(--gap);
-            flex-wrap: nowrap;
-        }
-
-        .name{
-            margin: 0;
-            font-size: 1.125rem;
-            font-weight: 600;
-            line-height: 1;
-        }
-
-        @media (max-width: 420px){
-            :root { --gap: 0.6rem; }
-            .name{ font-size: 1rem; }
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.4rem;
-            border: 1px solid var(--border-color-strong);
-            border-radius: 8px;
-            background-color: var(--card-color);
-            color: var(--primary-text-color);
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background-color: transparent;
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-            transform: translateY(-1px);
-        }
-
-        .card-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-		
-        .card {
-            position: relative;
-            background-color: var(--card-color);
-            border: 1px solid var(--border-color);
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-        }
-
-        .card:hover {
-            border-color: var(--accent-color);
-            background-color: var(--card-color-hover);
-            box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(45, 212, 191, 0.15);
-            transform: translateY(-2px);
-        }
-
-        .card::after {
-            content: '+';
-            position: absolute;
-            top: 1.4rem;
-            right: 1.5rem;
-            width: 22px;
-            height: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-mono);
-            font-size: 1rem;
-            color: var(--secondary-text-color);
-            border: 1px solid var(--border-color-strong);
-            border-radius: 50%;
-            transition: transform 0.3s ease, color 0.25s ease, border-color 0.25s ease;
-            flex-shrink: 0;
-        }
-
-        .card:hover::after {
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        .card.expanded::after {
-            transform: rotate(135deg);
-        }
-
-        .card-main-info {
-            display: flex;
-            gap: 1.25rem;
-            align-items: flex-start;
-            padding-right: 2rem;
-        }
-        
-        .card-logo {
-            width: 56px;
-            height: 56px;
-            border-radius: 8px;
-            background-color: #2c2c2c;
-            flex-shrink: 0;
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-        }
-
-        .card-logo img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .card-text-content {
-            flex-grow: 1;
-            min-width: 0;
-        }
-
-        .card h3 {
-            font-size: 1.1rem;
-            color: var(--primary-text-color);
-            margin-bottom: 0.3rem;
-        }
-
-        .card .company {
-            color: var(--accent-color);
-            font-weight: 500;
-            font-size: 0.92rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .card .date {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.2px;
-            color: var(--secondary-text-color);
-            margin-bottom: 1rem;
-        }
-
-        /* Last line in the card header (date or status) sits on the card's own padding, so top and bottom spacing match */
-        .card-text-content > :last-child {
-            margin-bottom: 0;
-        }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: var(--secondary-text-color);
-            margin-bottom: 1rem;
-        }
-
-        .status .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow: 0 0 0 3px currentColor;
-            opacity: 0.9;
-        }
-
-        .status-done { color: var(--status-done); }
-        .status-progress { color: var(--status-progress); }
-        .status-early { color: var(--status-early); }
-        .status-soon { color: var(--status-soon); }
-
-        .status .status-dot { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
-
-        .badge-current {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: var(--status-done);
-            border: 1px solid var(--status-done);
-            border-radius: 20px;
-            padding: 0.15rem 0.6rem;
-            margin-left: 0.6rem;
-            vertical-align: middle;
-        }
-
-        .badge-current .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--status-done);
-            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-        
-        .card .details {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: max-height 0.6s ease-out, opacity 0.5s ease-in, margin-top 0.6s ease-out;
-            flex-grow: 1;
-        }
-
-        .card.expanded .details {
-            max-height: 900px;
-            opacity: 1;
-            margin-top: 1.5rem;
-        }
-
-        .card .details ul {
-            list-style-position: inside;
-            padding-left: 5px;
-        }
-
-        .card .details li {
-            margin-bottom: 0.5rem;
-            color: var(--secondary-text-color);
-        }
-        
-        .work-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            width: 100%;
-            margin-top: 1.25rem;
-            padding: 1.25rem 1.5rem;
-            background: var(--card-color);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            color: var(--primary-text-color);
-            font: inherit;
-            text-align: left;
-            cursor: pointer;
-            transition: border-color 0.25s ease, background-color 0.25s ease;
-        }
-
-        .work-toggle:hover {
-            border-color: var(--accent-color);
-            background: var(--card-color-hover);
-        }
-
-        .work-toggle-text {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .work-toggle-title {
-            font-family: var(--font-display);
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .work-toggle-meta {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--secondary-text-color);
-        }
-
-        .work-toggle-icon {
-            flex: none;
-            display: grid;
-            place-items: center;
-            width: 30px;
-            height: 30px;
-            border: 1px solid var(--border-color-strong);
-            border-radius: 50%;
-            font-family: var(--font-mono);
-            color: var(--accent-color);
-            transition: transform 0.25s ease;
-        }
-
-        .work-toggle[aria-expanded="true"] .work-toggle-icon {
-            transform: rotate(135deg);
-        }
-
-        .work-body:not([hidden]) {
-            animation: fadeIn 0.35s ease;
-        }
-
-        .work-body.closing {
-            animation: fadeOut 0.3s ease forwards;
-        }
-
-        .view-more-container {
-            text-align: center;
-            margin-top: 2rem;
-        }
-
-        .view-more-btn::after {
-            content: '▾';
-            font-size: 0.7rem;
-            transition: transform 0.25s ease;
-        }
-
-        .view-more-btn.is-expanded::after {
-            transform: rotate(180deg);
-        }
-
-        .card-grid .card.hidden {
-            display: none;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes fadeOut {
-            from { opacity: 1; transform: translateY(0); }
-            to { opacity: 0; transform: translateY(20px); }
-        }
-
-        .card.revealed {
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-
-        .card.hiding {
-            animation: fadeOut 0.6s ease-out forwards;
-        }
-        
-        .footer {
-            text-align: center;
-            padding: 3.5rem 2rem 2.5rem;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.85rem;
-            color: var(--secondary-text-color);
-        }
-        
-        .footer p {
-            max-width: 800px;
-            margin: 0 auto 1rem;
-        }
-
-        .footer .footer-tools {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            line-height: 1.7;
-        }
-
-        .footer .footer-credit {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-        }
-
-        .footer .footer-credit a {
-            color: var(--accent-color);
-        }
-
-        .footer .copyright {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.5px;
-            color: var(--muted-text-color);
-        }
-
-        @media (max-width: 768px) {
-            :root {
-                --container-padding: 1.25rem;
-            }
-
-            section {
-                padding: 2.75rem 0 3rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1rem;
-                margin: 1.25rem 0;
-            }
-
-            .hero-buttons .btn {
-                flex: 1 1 auto;
-                justify-content: center;
-            }
-
-            .card {
-                padding: 1.25rem;
-            }
-
-            .card-main-info {
-                padding-right: 1.75rem;
-            }
-
-            .card::after {
-                top: 1.15rem;
-                right: 1.25rem;
-            }
-
-            .footer {
-                padding: 3rem 1.25rem 2rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .card-logo {
-                width: 48px;
-                height: 48px;
-            }
-
-            .card-main-info {
-                gap: 1rem;
-            }
-
-            .card h3 {
-                font-size: 1rem;
-            }
-
-            .nav-brand .nav-brand-tag {
-                display: none;
-            }
-        }
-    </style>
-    <script src="theme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Task Horizon Speed-Up</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: a readout column on the left, a chart on the right whose
+     vertical scale keeps zooming out to keep up with the curve.
+     Single dark theme by choice: the line runs cool to hot on a night-blue field. */
+  :root {
+    color-scheme: dark;
+    --bg: #0a0d1a;
+    --panel: #10142a;
+    --edge: #222848;
+    --ink: #eef0f9;
+    --muted: #8f96b3;
+    --cool: #4cc9f0;
+    --warm: #ffb703;
+    --hot: #ff3d6e;
+    --beyond: #b18cff;
+    --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { overflow-x: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.45;
+    padding: 24px 16px 32px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .info {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 28px 8px 24px 28px;
+    min-width: 0;
+  }
+  h1 {
+    font-family: var(--font-body);
+    font-weight: 600; font-size: 21px; line-height: 1.25;
+    margin: 0 0 18px; text-wrap: balance;
+  }
+  .date {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 22px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--warm); font-variant-numeric: tabular-nums;
+  }
+  .big {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(52px, 6.2vw, 74px); line-height: 1;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+    margin: 2px 0 6px;
+  }
+  .big .u { font-size: .5em; font-weight: 600; color: var(--muted); margin: 0 .22em 0 .1em; }
+  .big .u.s { font-size: .36em; }
+  .model { font-weight: 600; font-size: 18px; }
+  .model-sub { color: var(--muted); font-size: 14px; }
+  .sums { display: grid; margin-top: 18px; border-top: 1px solid var(--edge); }
+  .sums .sum { grid-area: 1 / 1; }
+  .sum {
+    padding-top: 14px;
+    font-family: var(--font-display); font-weight: 600; font-size: 25px; line-height: 1.15;
+    opacity: 0;
+  }
+  .sum b { color: var(--hot); font-weight: 700; }
+  .note { margin-top: auto; padding-top: 18px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+  .chart { position: relative; min-width: 0; aspect-ratio: 4 / 3; max-height: 640px; width: 100%; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .controls { display: flex; align-items: center; gap: 14px; }
+  button {
+    font: 600 15px var(--font-body); color: var(--ink);
+    background: transparent; border: 1px solid var(--edge); border-radius: 999px;
+    padding: 8px 16px 8px 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  }
+  button:hover { border-color: var(--muted); }
+  button:focus-visible, .stage:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
+  button svg { width: 14px; height: 14px; fill: currentColor; }
+  .track { flex: 1; height: 4px; border-radius: 2px; background: var(--edge); overflow: hidden; }
+  .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--cool), var(--warm) 30%, var(--hot) 58%, var(--beyond)); }
+  .clock { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 108px; text-align: right; }
+
+  .source { color: var(--muted); font-size: 13px; max-width: 78ch; margin: 0; }
+  .source a { color: var(--ink); }
+
+  /* The ending: each word becomes its own piece, and a full-screen layer draws the black hole. */
+  .w { display: inline-block; will-change: transform, opacity; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 28px; z-index: 11; text-align: center;
+    color: #8a8a8a; font-size: 14px; opacity: 0; transition: opacity .4s; pointer-events: none;
+  }
+
+  @media (max-width: 760px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .info { padding: 22px 20px 4px; }
+    h1 { margin-bottom: 10px; }
+    .note { margin-top: 0; padding-top: 12px; }
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
+  <div class="stage" id="stage" tabindex="0" role="group" aria-label="Animation: the length of task frontier AI models can complete, measured from 2019 to 2026, then hypothetical models whose line goes vertical in 2027 and collapses into a black hole that swallows the page. Press Enter to replay.">
+    <div class="info">
+      <h1>How long a task can the best AI finish on its own?</h1>
+      <div class="date" id="date">Jan 2028</div>
+      <div class="big" id="big">1<span class="u s">quadrillion yr</span></div>
+      <div class="model" id="model">Model 28.01</div>
+      <div class="model-sub" id="modelSub">hypothetical release, Jan 2028</div>
+      <div class="sums"><div class="sum" id="sum"></div><div class="sum" id="sum2"></div></div>
+      <div class="note">Task length is the time the same work takes a skilled human. Each model is placed at the length it completes half the time. Weeks, months and years mean full-time work.</div>
+    </div>
+    <div class="chart"><canvas id="c" aria-hidden="true"></canvas></div>
+  </div>
 
-    <nav class="site-nav" id="site-nav">
-        <div class="container">
-            <a href="#" class="nav-brand">Kurt Foster<span class="nav-brand-tag">// kfost.com</span></a>
-            <div class="nav-right">
-                <button type="button" class="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
-            </div>
-        </div>
-    </nav>
-	
-    <header class="hero container">
-        <div class="hero-identity">
-            <h1 class="hero-name">Kurt Foster<span class="accent">.</span></h1>
-        </div>
-        <div class="subtitle">
-            <p>Pursuing a <strong>transfer degree</strong> at a community college.</p>
-            <p>Contact me at <a id="contact-email" class="contact-link" href="#">Enable JavaScript to see my email</a>. I check it about once a week, so replies may take a little while.</p>
-        </div>
-        <div class="hero-buttons">
-            <a href="#education" class="btn">EDUCATION</a>
-			<a href="#projects" class="btn">PROJECTS</a>
-			<a href="#work" class="btn">WORK HISTORY</a>
-        </div>
-    </header>
-    <script>
-        (function () {
-            var d = [55,124,68,66,54,122,70,1,52,124,83,3,40,99,103,26,63,119,10,1,53,112,9,24,41,124,65,7];
-            var k = [0x5A,0x13,0x27,0x6C], s = '';
-            for (var i = 0; i < d.length; i++) s += String.fromCharCode(d[i] ^ k[i % 4]);
-            s = s.split('').reverse().join('');
-            var a = document.getElementById('contact-email');
-            a.href = 'mai' + 'lto:' + s;
-            a.textContent = s;
-        })();
-    </script>
+  <div class="controls">
+    <button id="btn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span id="btnLabel">Replay</span></button>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <div class="clock" id="clock">120.0 / 120.0 s</div>
+  </div>
 
-    <main>
-        <section id="education" class="container">
-            <h2>Education</h2>
-			<p>My Completed Education</p>
-            <div class="card-grid">
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/lbcc-logo.jpg" alt="LBCC Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Associate of Applied Science, <br> Industrial Automation Technology</h3>
-                            <p class="company">Linn-Benton Community College</p>
-                            <p class="date">2016 - 2018 · 2 yrs <br> Albany, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-						<p><u>Grade</u>: 3.94/4.00</p><br>
-                        <p><u>Accreditation</u>: <i>Northwest Commission on Colleges and Universities</i></p><br>
-						<p>Learned the fundamentals of Programmable Logic Controllers, industrial maintenance, electrical troubleshooting, hydraulic/pneumatic assembly and testing, process-control/instrumentation, and electromechanical assembly and testing. Covered low and high voltage electrical systems.</p><br>
-						<p><u>Capstone project</u>: Two wafer handling robot arms (donated by HP Inc.) were integrated into a production line scenario utilizing two Arduino UNO's and an Allen-Bradley ControlLogix 5000 Series PLC. Required C++ and Ladder Logic program design, electrical prototyping and testing, and some circuit analysis.</p><br>
-						<p><u>Electives</u>:</p>
-						<ul>
-						  <li>Computer Science Orientation</li>
-						  <li>Microcontrollers in Research and Design</li>
-						  <li>Engineering Orientation</li>
-						  <li>Preparatory Chemistry</li>
-						  <li>Introduction to AutoCAD</li>
-						</ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-		
-		<br><br><br>
+  <p class="source">Data: METR, Time Horizon 1.1 suite of software tasks, models that set a new record at release, GPT-2 (February 2019) to Claude Mythos Preview (April 2026). The calendar advances at a constant speed, and the vertical scale is linear and zooms out to keep the newest value in frame. METR's estimates carry wide error bars, and it calls those above 16 hours unreliable. <a href="https://metr.org/time-horizons/">metr.org/time-horizons</a></p>
+  <p class="source" id="projNote"></p>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="hint">Click anywhere to replay</div>
 
-        <section id="projects" class="container">
-            <h2>Projects</h2>
-            <p>My projects showcase electro-mechanical designs with 100+ pages of documentation, schematics, and CAD files, including an assembly with 700+ parts. All projects are open-source under the MIT License for unrestricted use.</p>
-            <div class="card-grid" id="project-grid">
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/dosing.png" alt="Dosing Unit Image">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Automatic Dosing Unit</h3>
-                            <p class="company">Open Source Project</p>
-                            <p class="status status-progress"><span class="status-dot"></span>Assembly & Testing Phase</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>A fully open-source, open-hardware project with the slated goal of becoming a UL-compliant device for automated gravity-fed dosing. Applications for this project include; nutrient dosing for a hydropnics/aquaponics, continuous culture feeding in bioreactors or fermenters, microfluidic experiments, controlled reagent delivery, and wastewater chemical treatment.<br><br>
-                        <p>Project is currently in a build-out and long term testing phase. The goal with this phase is placing various components under stressful environmental conditions in order to improve reliability. Since this project incorporates hundreds of components, and I did all the design, building, and testing myself, there is a high probability of individual component failure. Isolating these failures now is main intended goal of this phase.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="https://cad.onshape.com/documents/14566fd902a0be0d8c1e67b7/w/0ff7ca55352d42e768777c6e/e/b31f96b639cae0abea585bb0?renderMode=0&leftPanel=false&uiState=67afa1f73da8d76be352a58f" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Contains 700+ parts in main assembly)</p>
-                        <p><a href="docs/automatic-dosing-unit-v2.0.pdf" target="_blank">electrical.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Machine-tool grade wiring schematic)</p>
-                        <p>mechanical.pdf (coming soon)</p>
-                        <p><a href="rev.html#dosing-unit" target="_blank">revisions <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (All document versions)</p>
-                    </div>
-                </div>
-                <div class="card"> 
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/bearing.png" alt="Dosing Unit Image">
-                        </div>
-                        <div class="card-text-content">
-                             <h3>Bearing Supply & Placement Machine</h3>
-                            <p class="company">Academic Project</p>
-                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Operation of the machine is for rejecting short-width bearings and accepting a tall-width bearings. The tall bearing would then be picked up and placed into a bearing housing on a conveyor line. The system uses 5 electrically actuated directional control valves to power 5 pneumatic cylinders and requires 12 sensors for operation.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="docs/bearing-supply.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/transfer.png" alt="Transfer">
-                        </div>
-                        <div class="card-text-content">
-                            <h3>Automated Parts Transfer System</h3>
-                            <p class="company">Academic Project</p>
-                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>During my second year as a Mechatronics student at Linn Benton Community College, I developed and assembled a prototype version of an automated process that involved communication between two Arduino's and a Programmable Logic Controller. Utilized two dual-axis (rotational and linear acting) wafer handling machines which were used as robot arms.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="docs/parts-transfer.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
-                    </div>
-                </div>
+<script>
+(function () {
+  "use strict";
 
-				<div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/bike.png" alt="Transfer">
-                        </div>
-                        <div class="card-text-content">
-                            <h3>Aluminum Mountain Bike Frame</h3>
-                            <p class="company">Academic Project</p>
-                            <p class="status status-done"><span class="status-dot"></span>Completed</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>I designed, built and tested a fully functional 6061 Aluminum Mountain Bicycle Frame. Some of the challenges included: learning to TIG weld aluminum, reverse engineering of bicycle frame components, project scope and aesthetics.</p><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="docs/mountain-bike.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></p>
-                    </div>
-                </div>
-                <div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/optical.png" alt="Bincoscope Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Portable Meter-class Binoculars</h3>
-                            <p class="company">Open Source Project</p>
-                            <p class="status status-early"><span class="status-dot"></span>Early Design Phase</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>A fully open-source, open-hardware telescope project which is currently in the early design phase. First milestone is testing a scaled down model to verify the optical system is feasible. Please follow <a href="https://phydemo.app/ray-optics/simulator/#XQAAAALaCwAAAAAAAABFKcrGU8hqLFnplfssnTFrXtfVEiB24SmQ11hBHLnxmyapBp_cRg2rdIQs4cQZDY5GKRoRGMnC7GkNQnTvkCPwpSMISaL-OzcRBF-A18dm0AzBkYN819RCi1_Xw--2OhoC0JqbNzBBEEDMngn8zTuNtvIKKkPw3Jl0cXmK01zZrkKHsG5S7Ffvri8DK3wiq9uRsDuiih6KuFkqfWDDRVclsdi9GTZHo7zaO9IXjn42qFVn_iYzAzsUTMXfPpPvUwVLpw5hm2Ulb6prTwyMFydNKqlauc79EMU6WYWuwO2TDMmDDQbt5VXxXyK66m5mUBEYCRBaygybno8rQiAx_aX1CEN6QiWvdnRjOta3cmUQf-TzG8T426LqEuoglFkwQtkeCG2JDa14nPfO6_xrWrg9v0uAc_VRycdKmlowPW1R4hgwyFR_BsJe5JW3P3OtmBrE6AKexNgc6TXlZpRiqASOYjxKANFHUjOZo4G0w3p1ElOy5iMSdQQk_u-VqxYtinIsYqk3wWrn67iQC8_s52WQISIJSts0LjCnNE8RqqN3qkfg7KPt30dCJMaviPzLuJTgFy5X_42SsChlx9K2Xbi8wJ4DWRaG3DXGAGNddnEoSJLJN8JWZqk6qJxMtqEIV9KEM5G0-uHuGK0LaH_N45WxnXVxlF8zjJcrOYNWAw1RY5giC48uhTebCZfLZR0zeI_1z_TTqKhfIQjI_TGA6i5qNOM39HA-8SwtfZEx80OBNLWVvI-b9nrpWnUepM_I6ScCMZbhhPWoCTKnVMXKyZ29hEh6XMY-pikkinqD8AXRxfOkj5CG4nIy4p5z8THUhwDaDzRNGB34wI6LKymtnqieEMAHT3THEV7KGfMNo7PdwbnRhUeznSIL27BI5uFPevCnPl8ekPIztMGBWLAjnGHDiSeF5wPBqZthTs28Vb0pdvJseet-Nl9A4hmJbSOi3VfRfulcdZMHrKbeg-HUsZb1WG_6ke5q_BlamuAFdYOvqVh-ck9J6b-Rs10D_tDX4u6CDL6phcJh5buxDzehB6oX8UE0ZTIOmpiNE4PawydhMs1FdlsEG9UXbGLSw1iVmvt0G6Vb5IWup6Xa7Q5GjaCFQp2CsYjdvf_S-xThQmKDHSF-pV_WHI-qHNwiazdlXfxq0_qg6DUSX1s3E98jx05-OHJi_RosDtaZHtvJUk__r9ztPg" target="_blank">this link</a> to see the intended design, it's my ray-trace example of 0.4 meter binoculars.</p><br>
-						<p><u>Basic principle is</u>: Concave primary mirror, concave secondary mirror, and a Nasmyth style tertiary flat mirror. With a fast focal ratio primary mirror, sub-f/3.0, it allows for minimal obstruction of the light path, plus combining that with a Gregorian secondary mirror in a binocular format allows for the upright image to be displayed for the user at the back end of the telescope. So no matter the size of the binoculars, the user will see a bright up-right image with both eyes open, just like a small hand-held pair of binoculars.</p><br>
-						<p><u>Links for more information</u>:</p>
-                        <p><a href="https://cad.onshape.com/documents/5d92fe101b7e9bf07639868a/w/6050646a7c17f19ee574ff94/e/09aea8e79783908266cad741?renderMode=0&uiState=68a01c25741a8612ebbe3385" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Currently a <i>very</i> work-in-progress)</p>
-                        <p><a href="docs/portable-meter-class-binoculars-v1.0.pdf" target="_blank">documentation.pdf <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Currently a work-in-progress)</p>
-                        <p><a href="rev.html#binoculars" target="_blank">revisions <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (All document versions)</p>
-                    </div>
-                </div>
-				<div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-                            <img src="images/telescope.png" alt="Telescope image">
-                        </div>
-                        <div class="card-text-content">
-                            <h3>Truss-style Newtonian Telescope</h3>
-                            <p class="company">Open Source Project</p>
-                            <p class="status status-soon"><span class="status-dot"></span>Coming Soon</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Hobby project buliding a smaller 8" aperture version of the legendary Obsession Telescopes. Since I was 14-years old when I started this project, I needed some guidance, so I consulted Kreige and Berry's book, <a href="https://web.archive.org/web/20251107025252/https://www.goodreads.com/en/book/show/180768.The_Dobsonian_Telescope" target="_blank">The Dobsonian Telescope</a>.</p><br>
-                        <p>The CAD model I drew up on the PTC OnShape platform is linked below, and it accurately matches the size of the telescope components. This CAD model however is not yet complete, as doing this can be very time consuming. It's currently lacking a primary mirror cell in the CAD model and much of the components of the secondary cage.</p><br>
-                        <p><u>Tools and technologies used</u>:</p>
-                        <ul>
-                            <li>Annealed telescope optical blanks with 1800°F kiln</li>
-                            <li>Reverse engineering of existing plans to fit specific size requirements</li>
-                            <li>Utilized a CNC wood router for side rocker construction</li>
-                            <li>100+ hrs hand grinding the telescope mirror</li>
-                            <li>Extremely stiff frictional bearing mounts for altitude and azimuth axis control</li>
-                            <li>Tight dimensional tolerancing of wood/metal structures</li>
-                            <li>Materials used: plate and borosilicate glass, marine grade plywood, birch plywood, aluminum, and steel</li>
-                            <li>Mechanical skills: trigonometric calculating for truss design, cantilever loading</li>
-                        </ul><br>
-                        <p><u>Links for more information</u>:</p>
-                        <p><a href="https://cad.onshape.com/documents/bb61efcd8cafd93c45bcd32e/w/658a7cc72aebc31515716086/e/ccf98e5e25786474bdabf02e" target="_blank">3d-cad.stp <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a> (Contains 80+ parts in one assembly)</p>
-                        <p>documentation.pdf (coming soon)</p>
-                    </div>
-                </div>
-            </div>
-            <div class="view-more-container">
-                <button class="btn view-more-btn" data-target="project-grid">View More</button>
-            </div>
-        </section>
-		
-		<br><br><br>
+  // 50% time horizon in minutes, METR Time Horizon 1.1, record-setting models only.
+  // [name, release date, minutes, show a label on the chart]
+  var RAW = [
+    ["GPT-2",                 "2019-02-14",    0.0538, 1],
+    ["GPT-3",                 "2020-05-28",    0.1441, 1],
+    ["GPT-3.5",               "2022-03-15",    0.5992, 1],
+    ["GPT-4",                 "2023-03-14",    3.9874, 1],
+    ["GPT-4 (Nov 2023)",      "2023-11-06",    4.0450, 0],
+    ["GPT-4o",                "2024-05-13",    6.9912, 1],
+    ["Claude 3.5 Sonnet",     "2024-06-20",   11.3954, 1],
+    ["o1-preview",            "2024-09-12",   20.3266, 0],
+    ["Claude 3.5 Sonnet (Oct 2024)", "2024-10-22", 20.5229, 0],
+    ["o1",                    "2024-12-05",   38.8316, 1],
+    ["Claude 3.7 Sonnet",     "2025-02-24",   60.3889, 1],
+    ["o3",                    "2025-04-16",  119.7326, 1],
+    ["GPT-5",                 "2025-08-07",  203.0126, 1],
+    ["Gemini 3 Pro",          "2025-11-18",  224.3259, 0],
+    ["Claude Opus 4.5",       "2025-11-24",  292.9946, 1],
+    ["GPT-5.2",               "2025-12-11",  352.2493, 1],
+    ["Claude Opus 4.6",       "2026-02-05",  718.8068, 1],
+    ["Claude Mythos Preview", "2026-04-07", 1044.7801, 1]
+  ];
+  var DAY = 86400000;
+  var P = RAW.map(function (r) {
+    return { name: r[0], d: Date.parse(r[1] + "T00:00:00Z") / DAY, v: r[2], lv: Math.log(r[2]), label: !!r[3] };
+  });
 
-        <section id="work" class="container">
-            <h2>Work History</h2>
-            <button type="button" class="work-toggle" id="work-toggle" aria-expanded="false" aria-controls="work-body">
-                <span class="work-toggle-text">
-                    <span class="work-toggle-title">Detailed Work History</span>
-                    <span class="work-toggle-meta" id="work-toggle-meta">Click to expand</span>
-                </span>
-                <span class="work-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="work-body" id="work-body" hidden>
-            <div class="card-grid" id="work-grid">
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/swire-coca-cola-logo.jpg" alt="Swire Coca-Cola Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Maintenance Mechanic Technician</h3>
-                            <p class="company">Swire Coca-Cola, USA (Aerotek Contractor) · Full-time</p>
-                            <p class="date">Nov 2026 · 1 mos <br> Wilsonville, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Maintained a high-speed, fully automated production line for bottling and canning Coca-Cola products at Swire Coca-Cola's Wilsonville plant.</p><br>
-                        <ul>
-                            <li>Maintained a high-speed filler with 130+ fill valves.</li>
-                            <li>Supported a fully automated metal can line running at 2,000 cans per minute.</li>
-                            <li>Learned and performed product and package changeover processes.</li>
-                            <li>Performed general maintenance and recovery of production equipment to minimize downtime.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/ice-cream-logo.jpg" alt="Oregon Ice Cream Co. Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Manufacturing Maintenance Technician</h3>
-                            <p class="company">Oregon Ice Cream Co. · Full-time</p>
-                            <p class="date">Dec 2025 - Jul 2026 · 8 mos <br> Eugene, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <ul>
-                            <li>Troubleshot, repaired, and maintained mechanical, electrical, and pneumatics for manufacturing/packaging equipment.</li>
-                            <li>Performed daily inspections and preventive maintenance per established schedules.</li>
-                            <li>Quickly diagnosed mechanical issues to reduce equipment downtime and maintain product quality.</li>
-                            <li>Collaborated with production teams to support machine set-ups, changeovers, and calibrations.</li>
-                            <li>Used CMMS (Computerized Maintenance Management System) to log work orders and equipment history.</li>
-                            <li>Supported facility maintenance, including HVAC, refrigeration, plumbing, and general building systems.</li>
-                            <li>Performed safe start-up/shut-down of ammonia (R-717) refrigeration systems in accordance with safety standards.</li>
-                            <li>Participated in continuous improvement initiatives and supported capital projects as needed.</li>
-                            <li>Maintained a clean, safe, and organized work environment in compliance with GMP, OSHA, and food safety standards.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/ninkasi-logo.jpg" alt="Ninkasi Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Packaging Maintenance Technician</h3>
-                            <p class="company">Ninkasi Brewing Company · Full-time</p>
-                            <p class="date">Oct 2024 - Dec 2024 · 3 mos <br> Eugene, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <ul>
-                            <li>Performed equipment adjustments and enhancements as required by production demands.</li>
-                            <li>Ensured the Packaging Team understands and adheres to the preventive maintenance program.</li>
-                            <li>Followed preventative maintenance program, making improvements/updates as needed.</li>
-							<li>Performed preventative maintenance and trouble-shoot mechanical issues as they arise.</li>
-							<li>Reported to Facilities Manager to coordinate additional maintenance, as necessary</li>
-							<li>Maintained SOPs to meet changing machine specifications, training needs, and an evolving business.</li>
-							<li>Performed all tasks in an efficient, safe, and productive manner.</li>
-                        </ul>
-                    </div>
-                </div>
+  // Full-time human work, in minutes: 40-hour weeks, 2,000-hour years, a month as a twelfth of a year.
+  var WORK_WEEK = 2400, WORK_MONTH = 10000, WORK_YEAR = 120000;
 
-                <div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/gth-logo.jpg" alt="George T. Hall Company Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Control Panel Technician</h3>
-                            <p class="company">George T. Hall Company</p>
-                            <p class="date">Jul 2024 · 1 mos <br> Reno, Nevada, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Assembled and wired large industrial control panels for PLC-based automation systems.</p><br>
-                        <ul>
-                            <li>Built control panels from electrical schematics, panel layouts, and bills of materials.</li>
-                            <li>Mounted DIN rail, wire duct, PLCs, I/O modules, power supplies, relays, motor starters, and terminal blocks.</li>
-                            <li>Cut, stripped, terminated, and labeled power and control wiring per wiring diagrams.</li>
-                            <li>Routed and dressed wiring neatly in wire duct to meet shop and industry standards.</li>
-                            <li>Performed point-to-point continuity checks and quality inspections before panel testing.</li>
-                            <li>Followed electrical safety procedures and kept a clean, organized work area.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/tesla-logo.jpg" alt="Tesla Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Equipment Maintenance Technician</h3>
-                            <p class="company">Tesla, Inc. · Full-time</p>
-                            <p class="date">Apr 2024 - Jun 2024 · 3 mos <br> Sparks, Nevada, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Responsible for repairing manufacturing equipment in Powertrain Manufacturing.</p><br>
-						<p>Applied technical skills to install, maintain and repair high-speed high-volume mechanical and electrical systems, factory automation and robotics.</p><br>
-                        <ul>
-                            <li>Troubleshot and maintained 70+ large Fanuc industrial robots (welding, material handilng etc.) for the battery enclosure lines.</li>
-                            <li>First responding problem-solver managing machine breakdowns and full recovery.</li>
-							<li>Diagnosing machine faults and laying out plan to execute repair or escalation procedure.</li>
-							<li>Electrical systems ranging from 24VDC to 480VAC 3-phase.</li>
-							<li>Repaired automated machinery, requiring full knowledge of the functional operation.</li>
-							<li>Communicated with supervisors and management for fast repair execution.</li>
-							<li>Talked with production associates on production ergonomics and improving machine output.</li>
-                        </ul><br>
-						<p><b>Work History:</b></p><br>
-						<p>
-							Apr—Jun 2021 • 3 mos<br>
-							Model 3/Y Battery Pack, Enclosure Weld<br><br>
-						</p>
-                    </div>
-                </div>
-                <div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/hp-logo.jpg" alt="HP Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Repair and Maintenance Technician</h3>
-                            <p class="company">HP, Inc. (Kforce Contractor) · Full-time</p>
-                            <p class="date">Aug 2023 - Dec 2023 · 5 mos <br> Corvallis, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Repairing industrial automated systems.</p><br>
-                        <ul>
-                            <li>Editing and troubleshooting PLC ladder logic and command language programs.</li>
-                            <li>Determining root cause analysis of circuitry, control panels, and mechanical systems.</li>
-							<li>Following through with timely repairs, updates, and documentation of issues resolved.</li>
-							<li>First responding troubleshooter diagnosing a wide variety of electromechanical issues.</li>
-							<li>Participating in the development of maintenance and operational documentation of equipment.</li>
-							<li>Evaluating spare part needs and use available systems to warehouse and track inventory/availability.</li>
-							<li>Interpreting mechanical drawings, schematics, printouts, specifications, and test procedures.</li>
-							<li>Ensuring measuring/diagnosing instruments are calibrated and verified on a regular basis.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/self-employed.svg" alt="Self employed logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Automation Systems Technician</h3>
-                            <p class="company">Self Employed · Part-time</p>
-                            <p class="date">Mar 2021 - Jul 2023 · 2 yrs 5 mos <br> Corvallis, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Gravity-fed nutrient dosing for hydroponics.</p><br>
-						<p>Utilized my automation experience to design, build, and test a UL-compliant 
-						consumer appliance that combines microcontrollers and industrial automation 
-						technology into a prototype product that could ideally sustain a hydroponics 
-						farming operation for years without major repairs required.</p><br>
-                        <p>Responsibilities:</p><br>
-						<ul>
-                            <li>Testing components at an individual level, keeping track of performance measured.</li>
-                            <li>Translating custom CAD to real world results, and constant iteration through the issues.</li>
-							<li>Taking the relevant safety precautions with machine start up, shut down, and troubleshooting.</li>
-							<li>Continuous improvement of design, as it progresses from test bed to prototype.</li>
-							<li>Updating ladder logic to fit individual component testing, and associated wiring changes.</li>
-							<li>Creating accurate analysis of data recorded, in order to optimize machine output in performance.</li>
-                        </ul><br>
-						<p>Direct-tasks:</p><br>
-						<ul>
-							<li>Adhering to UL standards of electrical design practices in prototype construction.</li>
-							<li>Created electrical, fluid, and mechanical drawings for assembly of fixtures & prototypes.</li>
-							<li>Used a variety of hand tools for assembly and construction of electro-mechanical systems.</li>
-							<li>Developed CAD and 2D engineering drawings for component fabrication and assembly.</li>
-							<li>Used continuous improvement for design to lower cost, increase quality of automated devices.</li>
-							<li>Programmed and wired PLC and microcontroller devices for real-time process control.</li>
-							<li>Used a variety of hand tools: WAGO Variocrimp, self-adjusting wire stripper, heat-guns, tap & die sets, metal jig saws, and other common shop tools.</li>
-							<li>Electrical wiring involving 3.3VDC to 120VAC for powering pumps, valves, and associated electrical equipment, all organized to be functional, safe & user friendly.</li>
-						</ul>
-                    </div>
-                </div>
-                <div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/tesla-logo.jpg" alt="Tesla Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Equipment Maintenance Technician</h3>
-                            <p class="company">Tesla, Inc. · Full-time</p>
-                            <p class="date">Oct 2020 - Feb 2021 · 5 mos <br> Sparks, Nevada, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Responsible for repairing manufacturing equipment in Powertrain Manufacturing.</p><br>
-						<p>Applied technical skills to install, maintain and repair high speed high volume mechanical and electrical systems, factory automation and robotics.</p><br>
-                        <ul>
-                            <li>First responding problem-solver managing machine breakdowns and full recovery.</li>
-                            <li>Diagnosing machine faults and laying out plan to execute repair or escalation procedure.</li>
-							<li>Electrical systems ranging from 24VDC to 480VAC 3-phase.</li>
-							<li>Repaired automated machinery, requiring full knowledge of the functional operation.</li>
-							<li>Communicated with supervisors and management for fast repair execution.</li>
-							<li>Talked with production associates on production ergonomics and improving machine output.</li>
-                        </ul><br>
-						<p><b>Work History:</b></p><br>
-						<p>
-							Jan—Feb 2021 • 2 mos<br>
-							Model 3 Drive Unit, Final Assembly<br><br>
-							Oct—Dec 2020 • 3 mos<br>
-							Model 3 Drive Unit, Test Line & Raven Line<br><br>
-						</p>
-                    </div>
-                </div>
-				<div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/self-employed.svg" alt="Self employed logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Automation Systems Technician</h3>
-                            <p class="company">Self Employed · Part-time</p>
-                            <p class="date">Aug 2019 - Sep 2020 · 1 yr 2 mos <br> Corvallis, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Utilized automation for the advancement of easy to use and energy efficient farms.</p><br>
-						<p>First goal was getting product fit from prototypes of automated nutrient dosing systems.</p><br>
-						<ul>
-                            <li>Adhering to UL standards of electrical design practices in prototype construction.</li>
-                            <li>Created electrical, fluid, and mechanical drawings for assembly of fixtures & prototypes.</li>
-							<li>Used a variety of hand tools for assembly and construction of electro-mechanical systems.</li>
-							<li>Developed CAD and 2D engineering drawings for component fabrication and assembly.</li>
-							<li>Used continuous improvement for design to lower cost, increase quality of automated devices.</li>
-							<li>Programmed and wired PLC and microcontroller devices for real-time process control.</li>
-							<li>Used a variety of hand tools: WAGO Variocrimp, self-adjusting wire stripper, heat-guns, tap & die sets, metal jig saws, and other common shop tools.</li>
-							<li>Electrical wiring involving 12VDC to 120VAC for powering pumps, valves, and associated electrical equipment, all organized to be functional, safe & user friendly.</li>
-                        </ul><br>
-                    </div>
-                </div>
-				<div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/tesla-logo.jpg" alt="Tesla Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Equipment Maintenance Technician</h3>
-                            <p class="company">Tesla, Inc. · Full-time</p>
-                            <p class="date">Jun 2018 - Jul 2019 · 1 yr 2 mos <br> Sparks, Nevada, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Troubleshot & maintained machinery for a fast production ramp.</p><br>
-						<p>Worked within Powertrain Manufacturing, from batteries to drive units.</p><br>
-                        <ul>
-                            <li>Diagnosed equipment failures and suggested improvements to process engineering.</li>
-                            <li>Saved 500+ DUs from fallout in q2 2019 ($1mm+ savings according to Sr. Process Engineer).</li>
-							<li>Repaired automated machinery, requiring full knowledge of the functional operation.</li>
-							<li>Mentored production associates on equipment updates and safe throughput.</li>
-							<li>Replaced required mechanical and electrical components of production equipment.</li>
-							<li>Acted with the first intent being on creating a safe working environment for everyone.</li>
-                        </ul><br>
-						<p><b>Work History:</b></p><br>
-						<p>
-							Jan—Jul 2019 • 7 mos<br>
-							Model 3 Drive Unit, Test Line<br><br>
-							Sep—Dec 2018 • 4 mos<br>
-							Model 3 Drive Unit, Final Assembly<br><br>
-							Jun—Aug 2018 • 3 mos<br>
-							Model 3 Battery Module, <br>Clamshell Current Collector Attach<br>
-						</p>
-                    </div>
-                </div>
-				<div class="card hidden">
-                    <div class="card-main-info">
-                        <div class="card-logo">
-							<img src="images/ac-logo.jpg" alt="AC Logo">
-						</div>
-                        <div class="card-text-content">
-                            <h3>Automation Technician Intern</h3>
-                            <p class="company">Andrews Cooper, Inc. · Part-time</p>
-                            <p class="date">Mar 2018 - May 2018 · 3 mos <br> Corvallis, Oregon, United States</p>
-                        </div>
-                    </div>
-                    <div class="details">
-                        <p>Built custom manufacturing equipment.</p><br>
-						<p>Assembled and tested equipment for the Daimler electric truck, and assembled test cells for the optical alignment of the Steam VR headset.</p><br>
-                        <ul>
-                            <li>Kept high-level attention to detail when fabricating/assembling complex robotic machinery.</li>
-                            <li>Drilled, tapped, fastened components for industrial electrical panels and pneumatic panels.</li>
-							<li>Wired control panels using electrical diagrams, red-lined issues and reported to engineering.</li>
-							<li>Stripped, crimped, assembled, MIL-Spec multi-pin connectors up to 56-pin.</li>
-							<li>Followed work procedures associated with procurement for timely machine assembly.</li>
-                        </ul><br>
-                    </div>
-                </div>
-            </div>
-            <div class="view-more-container">
-                <button class="btn view-more-btn" data-target="work-grid">View More</button>
-            </div>
-            </div>
-        </section>
+  // Reference lengths (minutes) that slide down the chart as the scale zooms out.
+  var REFS = [
+    [1 / 6, "10 seconds"],
+    [1, "1 minute"],
+    [10, "10 minutes"],
+    [60, "1 hour"],
+    [240, "4 hours"],
+    [480, "8 hours", "a full workday"],
+    [960, "16 hours", "the limit of what METR's tasks measure reliably"],
+    [2400, "1 work week"],
+    [10000, "1 work month"],
+    [30000, "3 work months"],
+    [3e5 * WORK_YEAR, "300,000 work years", "as long as humans have existed"],
+    [1.38e10 * WORK_YEAR, "13.8 billion work years", "the age of the universe"]
+  ];
+  ["1", "10", "100", "1,000", "10,000", "100,000", "1 million", "10 million", "100 million", "1 billion", "10 billion",
+   "100 billion", "1 trillion", "10 trillion", "100 trillion", "1 quadrillion"].forEach(function (name, e) {
+    REFS.push([Math.pow(10, e) * WORK_YEAR, name + (e ? " work years" : " work year")]);
+  });
 
-		<br><br><br>
+  // Timeline, in seconds: a short hold, the calendar sweep at a constant speed, then the black hole.
+  var T_TOTAL = 120, T_IN = 2, T_SWEEP = 100, T_OUT = T_IN + T_SWEEP;
+  var T_SUCK = T_OUT + 2, T_FILL0 = T_OUT + 9.5, T_FILL1 = T_OUT + 14.5;
+  var NM = P.length;   // measured models
+  var D0 = P[0].d, D1 = P[NM - 1].d;
+  var DV = Date.UTC(2027, 0, 1) / DAY;      // the line goes vertical from here
+  var DEND = Date.UTC(2028, 0, 1) / DAY;
+  var X0 = Date.parse("2018-07-01T00:00:00Z") / DAY, X1 = Date.parse("2028-04-01T00:00:00Z") / DAY;
+  var HEADROOM = 1.3;
 
-    </main>
-	
-    <footer class="footer">
-        <p class="footer-tools">Tools I Use: Onshape for 3D CAD, Graebert Ares Commander for 2D CAD, various IDE's for microcontroller programming. Thank you for visiting my site.</p>
-        <p class="footer-credit">Designed and built with the help of <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>.</p>
-        <p class="copyright">&copy; 2026 by Kurt J. Foster</p>
-    </footer>
+  // The 2025-26 pace: least-squares fit to the record-setting models released from 2025 on.
+  var FIT = P.filter(function (p) { return p.d >= Date.parse("2025-01-01T00:00:00Z") / DAY; });
+  var DOUBLING = (function () {
+    var n = FIT.length, mx = 0, my = 0, sxy = 0, sxx = 0;
+    FIT.forEach(function (p) { mx += p.d / n; my += p.lv / n; });
+    FIT.forEach(function (p) { sxy += (p.d - mx) * (p.lv - my); sxx += (p.d - mx) * (p.d - mx); });
+    return Math.LN2 / (sxy / sxx);   // days per doubling
+  })();
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
+  // Hypothetical models: one invented release on the first of each month after the last
+  // measurement. Through January 2027 growth starts at the 2025-26 pace and speeds up gently
+  // (the doubling rate rises in a straight line, on course for 10,000 work years in 2031).
+  // After that the line is drawn straight up: the same ratio every day, reaching VEND in January 2028.
+  var VEND = 1e15 * WORK_YEAR;
+  var SPAN31 = Date.UTC(2031, 0, 1) / DAY - D1, R0 = 1 / DOUBLING;
+  var R1 = 2 * (Math.log(10000 * WORK_YEAR / P[NM - 1].v) / Math.LN2) / SPAN31 - R0;   // doublings per day in 2031
+  function projected(day) {
+    var x = Math.min(day, DV) - D1;
+    var v = P[NM - 1].v * Math.pow(2, R0 * x + (R1 - R0) * x * x / (2 * SPAN31));
+    if (day > DV) v *= Math.pow(VEND / v, (day - DV) / (DEND - DV));
+    return v;
+  }
+  (function () {
+    var n = 0;
+    for (var y = 2026, m = 4; ; m++) {            // m counts from 0, so 4 is May
+      if (m > 11) { m = 0; y++; }
+      var d = Date.UTC(y, m, 1) / DAY;
+      if (d > DEND) break;
+      n++;
+      // A small wobble before the vertical stretch so the releases are uneven, as real ones are.
+      var v = projected(d) * (d < DV ? Math.pow(2, 0.1 * Math.sin(n * 2.3 + 0.7)) : 1);
+      P.push({ name: "Model " + String(y).slice(2) + "." + (m < 9 ? "0" : "") + (m + 1),
+               d: d, v: v, lv: Math.log(v), label: true, hypo: true });
+    }
+  })();
+  P.forEach(function (p) { p.t = T_IN + (p.d - D0) / (DEND - D0) * T_SWEEP; });
+  var T_MEASURED = P[NM - 1].t, T_VERT = T_IN + (DV - D0) / (DEND - D0) * T_SWEEP;
 
-            const siteNav = document.getElementById('site-nav');
-            const navToggle = document.getElementById('nav-toggle');
-            const navLinks = document.getElementById('nav-links');
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var css = getComputedStyle(document.documentElement);
+  function tok(n) { return css.getPropertyValue(n).trim(); }
+  var C = { ink: tok("--ink"), muted: tok("--muted"), edge: tok("--edge"), panel: tok("--panel"),
+            cool: tok("--cool"), warm: tok("--warm"), hot: tok("--hot"), beyond: tok("--beyond") };
 
-            if (navToggle && siteNav) {
-                navToggle.addEventListener('click', function() {
-                    const isOpen = siteNav.classList.toggle('open');
-                    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                });
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function smooth(a, b, x) { var u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }
+  function easeOut(u) { u = clamp(u, 0, 1); return 1 - Math.pow(1 - u, 3); }
+  function easeBack(u) { u = clamp(u, 0, 1); var c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); }
 
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        siteNav.classList.remove('open');
-                        navToggle.setAttribute('aria-expanded', 'false');
-                    });
-                });
-            }
+  // Record at a given day, interpolated between releases on a ratio scale.
+  function trend(day) {
+    if (day <= P[0].d) return P[0].v;
+    for (var i = 1; i < P.length; i++) {
+      if (day <= P[i].d) {
+        var u = (day - P[i - 1].d) / (P[i].d - P[i - 1].d);
+        return Math.exp(P[i - 1].lv + (P[i].lv - P[i - 1].lv) * u);
+      }
+    }
+    return P[P.length - 1].v;
+  }
+  function dayAt(t) { return D0 + clamp((t - T_IN) / T_SWEEP, 0, 1) * (DEND - D0); }
+  function latestIndex(t) { var k = 0; for (var i = 0; i < P.length; i++) if (P[i].t <= t + 1e-9) k = i; return k; }
 
-            const navAnchors = navLinks ? Array.from(navLinks.querySelectorAll('a')) : [];
-            const spySections = navAnchors
-                .map(a => document.querySelector(a.getAttribute('href')))
-                .filter(Boolean);
+  function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  var RGB = [hex(C.cool), hex(C.warm), hex(C.hot), hex(C.beyond)];
+  // 0 to 1 runs cool to hot across the measured years; 1 to 2 runs on through the hypothetical ones.
+  function hue(day) { return day <= D1 ? (day - D0) / (D1 - D0) : 1 + (day - D1) / (DEND - D1); }
+  function heat(u, a) {
+    u = clamp(u, 0, 2);
+    var i = u < 0.5 ? 0 : u <= 1 ? 1 : 2, f = i === 0 ? u * 2 : i === 1 ? (u - 0.5) * 2 : u - 1, A = RGB[i], B = RGB[i + 1];
+    return "rgba(" + Math.round(A[0] + (B[0] - A[0]) * f) + "," + Math.round(A[1] + (B[1] - A[1]) * f) + "," +
+           Math.round(A[2] + (B[2] - A[2]) * f) + "," + (a == null ? 1 : a) + ")";
+  }
 
-            if (spySections.length && 'IntersectionObserver' in window) {
-                const spyObserver = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        const link = navLinks.querySelector(`a[href="#${entry.target.id}"]`);
-                        if (!link) return;
-                        if (entry.isIntersecting) {
-                            navAnchors.forEach(a => a.classList.remove('active'));
-                            link.classList.add('active');
-                        }
-                    });
-                }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  function parts(min) {
+    var s = min * 60;
+    if (s < 59.5) return [[Math.round(s), "sec"]];
+    if (min < 59.5) return [[Math.round(min), "min"]];
+    if (min < 1440) {
+      var total = Math.round(min), h = Math.floor(total / 60), m = total % 60;
+      return m ? [[h, "hr"], [m, "min"]] : [[h, "hr"]];
+    }
+    if (min < WORK_WEEK) return [[Math.round(min / 60), "hr"]];
+    if (min < WORK_MONTH) return [[(min / WORK_WEEK).toFixed(1), "wk"]];
+    if (min < WORK_YEAR) return [[(min / WORK_MONTH).toFixed(1), "mo"]];
+    var y = min / WORK_YEAR;
+    if (y < 10) return [[y.toFixed(1), "yr"]];
+    if (y < 999999.5) return [[Number(y.toPrecision(3)).toLocaleString("en-US"), "yr"]];
+    var scales = ["million", "billion", "trillion", "quadrillion"];
+    var i = clamp(Math.floor(Math.log10(y * 1.000001) / 3) - 2, 0, 3), n = y / Math.pow(10, 6 + 3 * i);
+    var whole = n >= 9.95 || Math.abs(n - Math.round(n)) < 0.05;
+    return [[whole ? Math.round(n).toLocaleString("en-US") : n.toFixed(1), scales[i] + " yr"]];
+  }
 
-                spySections.forEach(section => spyObserver.observe(section));
-            }
+  var canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+  var el = {
+    date: document.getElementById("date"), big: document.getElementById("big"),
+    model: document.getElementById("model"), sub: document.getElementById("modelSub"),
+    sum: document.getElementById("sum"), sum2: document.getElementById("sum2"), fill: document.getElementById("fill"),
+    clock: document.getElementById("clock"), btn: document.getElementById("btn"),
+    btnLabel: document.getElementById("btnLabel"), stage: document.getElementById("stage")
+  };
+  var ratio = P[NM - 1].v / P[0].v;
+  el.sum.innerHTML = "<b>" + (Math.round(ratio / 1000) * 1000).toLocaleString("en-US") +
+    "&times;</b> longer tasks<br>in seven measured years";
+  el.sum2.innerHTML = "<b>1 quadrillion work years</b><br>per task by January 2028";
+  document.getElementById("projNote").textContent = "Hypothetical models: every point after April 2026 is invented, one release on the first of each month (" +
+    (P.length - NM) + " in all). Through January 2027 they continue the 2025\u201326 pace, a doubling every " + Math.round(DOUBLING) +
+    " days (fitted to the " + FIT.length + " record-setting models released from 2025 on), speeding up slightly. After that the line is drawn straight up, " +
+    "past a billion work years during 2027 and on to a quadrillion in January 2028. Work time assumes 40-hour weeks and 2,000-hour years.";
 
-            const allCards = document.querySelectorAll('.card');
-            allCards.forEach(card => {
-                card.addEventListener('click', function(event) {
-                    // Don't toggle if a link inside the details was clicked
-                    if (event.target.tagName === 'A' || event.target.closest('a')) {
-                        return;
-                    }
-                    this.classList.toggle('expanded');
-                });
-            });
+  var W = 0, H = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(200, canvas.clientWidth); H = Math.max(150, canvas.clientHeight);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  }
 
-            const workToggle = document.getElementById('work-toggle');
-            const workBody = document.getElementById('work-body');
-            const workMeta = document.getElementById('work-toggle-meta');
-            if (workToggle && workBody) {
-                const count = workBody.querySelectorAll('.card').length;
-                const setLabel = open => {
-                    workMeta.textContent = count + ' positions \u00b7 click to ' + (open ? 'collapse' : 'expand');
-                };
-                setLabel(false);
-                let closeTimer = null;
-                workToggle.addEventListener('click', function() {
-                    const open = this.getAttribute('aria-expanded') !== 'true';
-                    this.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    setLabel(open);
-                    clearTimeout(closeTimer);
-                    if (open) {
-                        workBody.classList.remove('closing');
-                        workBody.hidden = false;
-                        return;
-                    }
-                    // Play the fade-out, then hide and reset to the default 3 positions
-                    workBody.classList.add('closing');
-                    closeTimer = setTimeout(() => {
-                        workBody.hidden = true;
-                        workBody.classList.remove('closing');
-                        workBody.querySelectorAll('.card.hidden').forEach(card => {
-                            card.style.display = '';
-                            card.classList.remove('revealed', 'expanded', 'hiding');
-                        });
-                        workBody.querySelectorAll('.card').forEach(card => card.classList.remove('expanded'));
-                        const moreBtn = workBody.querySelector('.view-more-btn');
-                        if (moreBtn) {
-                            moreBtn.textContent = 'View More';
-                            moreBtn.classList.remove('is-expanded');
-                        }
-                    }, 300);
-                });
-            }
+  var lastText = {};
+  function setText(node, key, value, html) {
+    if (lastText[key] === value) return;
+    lastText[key] = value;
+    if (html) node.innerHTML = value; else node.textContent = value;
+  }
 
-            const viewMoreButtons = document.querySelectorAll('.view-more-btn');
-            viewMoreButtons.forEach(button => {
-                const targetGridId = button.getAttribute('data-target');
-                const grid = document.getElementById(targetGridId);
-                if (!grid) return;
+  function render(t) {
+    t = clamp(t, 0, T_TOTAL);
+    if (t < T_SUCK && words) restore();
+    var day = dayAt(t), cur = trend(day), ymax = cur * HEADROOM, k = latestIndex(t);
 
-                const cardsToToggle = grid.querySelectorAll('.card.hidden');
-                
-                if (cardsToToggle.length === 0) {
-                    if(button.parentNode) {
-                        button.parentNode.style.display = 'none';
-                    }
-                    return;
-                }
+    // Readout column.
+    var dt = new Date(day * DAY);
+    setText(el.date, "date", MONTHS[dt.getUTCMonth()] + " " + dt.getUTCFullYear());
+    var projecting = day > D1 + 1e-6;
+    var shown = P[k].v;
+    if (k > 0) {
+      var u = easeOut((t - P[k].t) / 0.6);
+      shown = Math.exp(P[k - 1].lv + (P[k].lv - P[k - 1].lv) * u);
+    }
+    setText(el.big, "big", parts(shown).map(function (p) { return p[0] + '<span class="u' + (p[1].length > 3 ? " s" : "") + '">' + p[1] + "</span>"; }).join(""), true);
+    var rd = new Date(P[k].d * DAY);
+    setText(el.model, "model", P[k].name);
+    var when = MONTHS[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
+    setText(el.sub, "sub", P[k].hypo ? "hypothetical release, " + when : "released " + when + ", best measured so far");
+    el.sum.style.opacity = (smooth(T_MEASURED + 0.3, T_MEASURED + 1.5, t) * (1 - smooth(T_OUT - 3, T_OUT - 2, t))).toFixed(3);
+    el.sum2.style.opacity = smooth(T_OUT - 1.6, T_OUT - 0.4, t).toFixed(3);
+    el.fill.style.width = (t / T_TOTAL * 100).toFixed(2) + "%";
+    if (!words) setText(el.clock, "clock", t.toFixed(1) + " / " + T_TOTAL.toFixed(1) + " s");
 
-                button.addEventListener('click', function() {
-                    const isExpanded = this.textContent.trim() === 'View Less';
+    // Chart.
+    var fs = clamp(W / 58, 11, 14.5);
+    var L = 22, R = W - 26, T = 30, B = H - 40, PW = R - L, PH = B - T;
+    function X(d) { return L + (d - X0) / (X1 - X0) * PW; }
+    function Y(v) { return B - v / ymax * PH; }
+    var body = "Barlow, 'Helvetica Neue', Arial, sans-serif";
 
-                    if (isExpanded) {
-                        this.textContent = 'View More';
-                        this.classList.remove('is-expanded');
-                        cardsToToggle.forEach(card => {
-                            card.classList.remove('expanded');
-                            card.classList.remove('revealed');
-                            card.classList.add('hiding');
-                            card.addEventListener('animationend', (e) => {
-                                if (e.animationName === 'fadeOut') {
-                                    card.style.display = 'none';
-                                    card.classList.remove('hiding');
-                                }
-                            }, { once: true });
-                        });
-                    } else {
-                        this.textContent = 'View Less';
-                        this.classList.add('is-expanded');
-                        cardsToToggle.forEach((card, index) => {
-                            card.style.display = 'flex';
-                            setTimeout(() => {
-                                card.classList.add('revealed');
-                            }, index * 100); 
-                        });
-                    }
-                });
-            });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+
+    // Year ticks.
+    ctx.font = "500 " + fs + "px " + body; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var everyOther = (X(Date.UTC(2020, 0, 1) / DAY) - X(Date.UTC(2019, 0, 1) / DAY)) < fs * 3.1;
+    for (var yr = 2019; yr <= 2028; yr++) {
+      var yd = Date.UTC(yr, 0, 1) / DAY, yx = X(yd), passed = yd <= day;
+      if (everyOther && yr % 2 === 0) continue;
+      ctx.strokeStyle = "rgba(255,255,255," + (passed ? 0.07 : 0.035) + ")"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(yx, T - 8); ctx.lineTo(yx, B); ctx.stroke();
+      ctx.fillStyle = passed ? C.ink : C.muted; ctx.globalAlpha = passed ? 0.9 : 0.55;
+      ctx.fillText(String(yr), yx, B + 11); ctx.globalAlpha = 1;
+    }
+
+    // Reference lengths.
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    for (var i = 0; i < REFS.length; i++) {
+      var fr = REFS[i][0] / ymax;
+      var a = smooth(0.03, 0.085, fr) * (1 - smooth(0.93, 1.0, fr));
+      if (a <= 0.01) continue;
+      var ry = Y(REFS[i][0]);
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 1; ctx.setLineDash([3, 6]);
+      ctx.beginPath(); ctx.moveTo(L, ry); ctx.lineTo(R, ry); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = C.muted; ctx.font = "500 " + fs + "px " + body;
+      var txt = REFS[i][1];
+      if (REFS[i][2] && ctx.measureText(txt + ", " + REFS[i][2]).width <= PW * 0.62) txt += ", " + REFS[i][2];
+      ctx.fillText(txt, L + 2, ry - 6);
+      ctx.globalAlpha = 1;
+    }
+
+    // Baseline.
+    ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L, B + 0.5); ctx.lineTo(R, B + 0.5); ctx.stroke();
+
+    // The curve up to today.
+    var hNow = hue(day);
+    var xa = X(D0), xb = X(day), xm = X(D1), tipY = Y(cur);
+    var split = (D1 - D0) / (DEND - D0);
+    var grad = ctx.createLinearGradient(X(D0), 0, X(DEND), 0);
+    grad.addColorStop(0, C.cool); grad.addColorStop(split / 2, C.warm);
+    grad.addColorStop(split, C.hot); grad.addColorStop(1, C.beyond);
+    function dayOf(px) { return X0 + (px - L) / PW * (X1 - X0); }
+    if (xb - xa > 0.5) {
+      var pts = [], step = 1.5;
+      for (var px = xa; px < xb; px += step) pts.push([px, Y(trend(dayOf(px)))]);
+      pts.push([xb, tipY]);
+      // Corners at each release, so the line passes exactly through every model.
+      for (var j = 1; j <= k; j++) pts.push([X(P[j].d), Y(P[j].v)]);
+      pts.sort(function (p, q) { return p[0] - q[0]; });
+
+      var area = ctx.createLinearGradient(0, T, 0, B);
+      area.addColorStop(0, heat(hNow, 0.26)); area.addColorStop(1, heat(hNow, 0));
+      ctx.beginPath(); ctx.moveTo(xa, B);
+      pts.forEach(function (p) { ctx.lineTo(p[0], p[1]); });
+      ctx.lineTo(xb, B); ctx.closePath(); ctx.fillStyle = area; ctx.fill();
+
+      ctx.save();
+      ctx.shadowColor = heat(hNow, 0.7); ctx.shadowBlur = 14;
+      ctx.beginPath(); pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+      ctx.strokeStyle = grad; ctx.lineWidth = 3; ctx.stroke();
+      ctx.restore();
+
+      // Where the measured models end and the hypothetical ones begin.
+      if (projecting) {
+        ctx.globalAlpha = smooth(0, 14, xb - xm);
+        ctx.strokeStyle = "rgba(255,255,255,0.3)"; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+        ctx.beginPath(); ctx.moveTo(xm, T - 8); ctx.lineTo(xm, B); ctx.stroke(); ctx.setLineDash([]);
+        ctx.font = "600 " + (fs - 1) + "px " + body; ctx.textBaseline = "alphabetic"; ctx.fillStyle = C.muted;
+        ctx.textAlign = "right"; ctx.fillText("MEASURED", xm - 8, T - 12);
+        ctx.fillStyle = C.beyond; ctx.textAlign = "left"; ctx.fillText("HYPOTHETICAL", xm + 8, T - 12);
+        ctx.globalAlpha = 1;
+      }
+
+      // Playhead.
+      ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(xb, tipY); ctx.lineTo(xb, B); ctx.stroke();
+    }
+
+    // Model points and labels, newest first so the newest label wins a collision.
+    var placed = [];
+    for (var m = k; m >= 0; m--) {
+      var p = P[m], age = t - p.t, pop = easeBack(age / 0.45);
+      var mx = X(p.d), my = Y(p.v), u01 = hue(p.d), frac = p.v / ymax;
+      var ringLife = p.hypo ? 0.7 : 1.2;
+
+      if (age < ringLife) {
+        var ring = clamp(age / ringLife, 0, 1);
+        ctx.strokeStyle = heat(u01, 0.65 * (1 - ring)); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(mx, my, 5 + (p.hypo ? 13 : 22) * easeOut(ring), 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(mx, my, (p.hypo ? 3.2 : 4.6) * pop, 0, Math.PI * 2);
+      ctx.fillStyle = C.panel; ctx.fill();
+      ctx.strokeStyle = heat(u01, 1); ctx.lineWidth = p.hypo ? 1.8 : 2.4; ctx.stroke();
+
+      if (!p.label) continue;
+      var la = smooth(0, 0.4, age) * smooth(0.045, 0.1, frac);
+      if (la <= 0.01) continue;
+      ctx.font = "600 " + (fs + 0.5) + "px " + body;
+      var tw = ctx.measureText(p.name).width, lx = mx - 11, ly = my - 9;
+      if (lx - tw < L + 2) { lx = L + 2 + tw; }
+      for (var q = 0; q < placed.length; q++) {
+        var o = placed[q];
+        if (lx - tw < o.x1 && lx > o.x0) la *= smooth(fs + 1, fs + 8, Math.abs(ly - o.y));
+      }
+      if (la <= 0.01) continue;
+      placed.push({ x0: lx - tw - 6, x1: lx + 6, y: ly, a: la });
+      ctx.globalAlpha = la; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+      ctx.lineWidth = 4; ctx.strokeStyle = C.panel; ctx.strokeText(p.name, lx, ly);
+      ctx.fillStyle = C.ink; ctx.fillText(p.name, lx, ly);
+      ctx.globalAlpha = 1;
+    }
+
+    // Glowing tip while the calendar is moving between releases.
+    if (xb - xa > 0.5 && t < T_OUT) {
+      ctx.save();
+      ctx.shadowColor = heat(hNow, 0.9); ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.arc(xb, tipY, 3.2, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.restore();
+    }
+    tipLocal = [xb, tipY];
+
+    // The page trembles as the line goes vertical, and is still again when it arrives.
+    var amp = 3 * smooth(T_VERT, T_OUT - 1.5, t) * (1 - smooth(T_OUT - 0.4, T_OUT, t));
+    wrapEl.style.transform = amp > 0.02
+      ? "translate(" + (amp * Math.sin(t * 61)).toFixed(2) + "px," + (amp * Math.cos(t * 47)).toFixed(2) + "px)" : "";
+
+    if (t >= T_SUCK && !words) shatter();
+    if (words) swallow(t);
+    drawHole(t);
+  }
+
+  // ---- The ending: the tip of the line collapses into a black hole that swallows the page.
+  var fxc = document.getElementById("fx"), fx = fxc.getContext("2d"), hint = document.getElementById("hint");
+  var chartBox = canvas.parentNode, wrapEl = document.querySelector(".wrap");
+  var VW = 0, VH = 0, fdpr = 1, tipLocal = [0, 0], hole = { x: 0, y: 0 }, words = null, chunks = [], dmax = 1;
+  var hosts = [].slice.call(document.querySelectorAll("h1, #date, #big, #model, #modelSub, #sum, #sum2, .note, #btnLabel, #clock, .source"));
+
+  function resizeFx() {
+    fdpr = Math.min(window.devicePixelRatio || 1, 2);
+    VW = fxc.clientWidth; VH = fxc.clientHeight;
+    fxc.width = Math.round(VW * fdpr); fxc.height = Math.round(VH * fdpr);
+  }
+  function rnd(i, k) { var x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }
+  function locateHole() {
+    var r = chartBox.getBoundingClientRect();
+    hole.x = r.left + tipLocal[0]; hole.y = r.top + tipLocal[1];
+  }
+
+  // Where every piece rests on screen, and when its fall begins: the nearest go first.
+  function measure() {
+    var all = words.concat(chunks);
+    all.forEach(function (o) { o.el.style.transform = ""; });
+    canvas.style.transform = "";
+    locateHole();
+    dmax = 1;
+    all.forEach(function (o) {
+      var r = o.el.getBoundingClientRect();
+      o.x = r.left + r.width / 2; o.y = r.top + r.height / 2;
+      o.d = Math.sqrt((o.x - hole.x) * (o.x - hole.x) + (o.y - hole.y) * (o.y - hole.y));
+      o.a = Math.atan2(o.y - hole.y, o.x - hole.x);
+      if (o.d > dmax) dmax = o.d;
+    });
+    all.forEach(function (o, i) {
+      var f = o.d / dmax;
+      if (o.late == null) { o.s = T_SUCK + Math.pow(f, 0.8) * 4.4 + rnd(i, 1) * 0.35; o.dur = 1.5 + 0.7 * f; }
+      else { o.s = T_SUCK + o.late; o.dur = 2; }
+      o.turn = 2 + 1.6 * (1 - f) + rnd(i, 2) * 0.8;
+    });
+  }
+
+  // Split every piece of text on the page into separate words that can each fall in.
+  function shatter() {
+    var list = [];
+    hosts.forEach(function (h) {
+      h._html = h.innerHTML;
+      var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (piece) {
+          if (!piece) return;
+          if (/^\s+$/.test(piece)) { frag.appendChild(document.createTextNode(piece)); return; }
+          var s = document.createElement("span"); s.className = "w"; s.textContent = piece;
+          frag.appendChild(s); list.push({ el: s });
         });
-    </script>
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+    words = list;
+    // The button, the progress bar and the panel itself follow once their words have gone.
+    chunks = [{ el: el.btn, late: 6.0 }, { el: document.querySelector(".track"), late: 6.3 }, { el: el.stage, late: 6.6 }];
+    measure();
+  }
+  function restore() {
+    hosts.forEach(function (h) { h.innerHTML = h._html; });
+    chunks.forEach(function (o) { o.el.style.transform = ""; o.el.style.opacity = ""; });
+    canvas.style.transform = "";
+    words = null; chunks = []; lastText = {};
+  }
 
+  function swallow(t) {
+    words.concat(chunks).forEach(function (o) {
+      var q = clamp((t - o.s) / o.dur, 0, 1);
+      if (q <= 0) {
+        if (o.on) { o.el.style.transform = ""; o.el.style.opacity = ""; o.on = false; }
+        return;
+      }
+      o.on = true;
+      var e = q * q * q, rho = o.d * (1 - e), th = o.a + e * o.turn;   // an inward spiral
+      var x = hole.x + rho * Math.cos(th) - o.x, y = hole.y + rho * Math.sin(th) - o.y;
+      o.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" +
+        (e * 300).toFixed(1) + "deg) scale(" + (1 - 0.96 * e).toFixed(3) + ")";
+      o.el.style.opacity = e > 0.85 ? ((1 - e) / 0.15).toFixed(2) : "1";
+    });
+    // The chart spins down into the point where its line ended.
+    var cq = clamp((t - (T_SUCK + 1.2)) / 4.4, 0, 1), ce = cq * cq * cq;
+    canvas.style.transformOrigin = tipLocal[0].toFixed(1) + "px " + tipLocal[1].toFixed(1) + "px";
+    canvas.style.transform = cq > 0 ? "rotate(" + (ce * 540).toFixed(1) + "deg) scale(" + (1 - ce).toFixed(3) + ")" : "";
+  }
+
+  function drawHole(t) {
+    fx.setTransform(fdpr, 0, 0, fdpr, 0, 0);
+    fx.clearRect(0, 0, VW, VH);
+    if (t < T_OUT) return;
+    if (!words) locateHole();
+    var u = t - T_OUT, hx = hole.x, hy = hole.y, TAU = Math.PI * 2;
+    if (t >= T_FILL1) { fx.fillStyle = "#000"; fx.fillRect(0, 0, VW, VH); return; }
+
+    // A flash where the line arrives.
+    if (u < 1.1) {
+      var f = u / 1.1, fr = 12 + 170 * easeOut(f), fa = (1 - f) * (1 - f);
+      var fg = fx.createRadialGradient(hx, hy, 0, hx, hy, fr);
+      fg.addColorStop(0, "rgba(255,255,255," + fa.toFixed(3) + ")");
+      fg.addColorStop(0.35, heat(2, 0.55 * fa)); fg.addColorStop(1, heat(2, 0));
+      fx.fillStyle = fg; fx.beginPath(); fx.arc(hx, hy, fr, 0, TAU); fx.fill();
+    }
+
+    // Radius: it forms, grows as it feeds, then runs away past the corners of the screen.
+    var r0 = clamp(Math.min(VW, VH) * 0.06, 22, 64);
+    var far = Math.sqrt(Math.pow(Math.max(hx, VW - hx), 2) + Math.pow(Math.max(hy, VH - hy), 2));
+    var r = r0 * easeBack((u - 0.5) / 1.6) + r0 * 0.9 * smooth(T_SUCK, T_FILL0, t) +
+            (far * 1.3 - r0 * 1.9) * Math.pow(clamp((t - T_FILL0) / (T_FILL1 - T_FILL0), 0, 1), 3);
+    if (u < 0.5 || r < 0.5) return;
+    r *= 1 + 0.015 * Math.sin(u * 9);
+
+    // Glow of the disc of infalling matter.
+    var g = fx.createRadialGradient(hx, hy, r * 0.95, hx, hy, r * 2.7);
+    g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.07, heat(0.5, 0.7));
+    g.addColorStop(0.28, heat(1, 0.34)); g.addColorStop(0.6, heat(2, 0.13)); g.addColorStop(1, heat(2, 0));
+    fx.fillStyle = g; fx.beginPath(); fx.arc(hx, hy, r * 2.7, 0, TAU); fx.fill();
+
+    // Streaks orbiting it, faster the closer they are.
+    fx.lineCap = "round";
+    for (var i = 0; i < 54; i++) {
+      var k = rnd(i, 3), rad = r * (1.08 + 1.5 * k);
+      var ang = rnd(i, 4) * TAU + u * 2.6 / Math.pow(1.08 + 1.5 * k, 1.5);
+      fx.strokeStyle = heat(0.5 + 1.5 * k, 0.6 * (1 - k));
+      fx.lineWidth = 1 + 1.6 * rnd(i, 5);
+      fx.beginPath(); fx.arc(hx, hy, rad, ang, ang + 0.3 + 0.7 * rnd(i, 6)); fx.stroke();
+    }
+
+    // The hole itself, with a thin bright ring at its edge.
+    fx.fillStyle = "#000"; fx.beginPath(); fx.arc(hx, hy, r, 0, TAU); fx.fill();
+    fx.strokeStyle = "rgba(255,255,255,0.9)"; fx.lineWidth = Math.max(1, r * 0.035);
+    fx.beginPath(); fx.arc(hx, hy, r, 0, TAU); fx.stroke();
+  }
+
+  // Playback.
+  var REST = T_OUT - 0.01;   // the last frame before the black hole, shown when nothing is playing yet
+  var t = REST, playing = false, ended = false, prev = 0, hintTimer = 0;
+  function frame(now) {
+    if (!playing) return;
+    t += Math.min(0.1, (now - prev) / 1000); prev = now;
+    if (t >= T_TOTAL) { t = T_TOTAL; playing = false; ended = true; }
+    render(t);
+    if (playing) requestAnimationFrame(frame);
+  }
+  function play() {
+    t = 0; playing = true; ended = false; prev = performance.now();
+    hint.style.opacity = "0";
+    render(0); el.btnLabel.textContent = "Restart"; requestAnimationFrame(frame);
+  }
+  el.btn.addEventListener("click", function (e) { e.stopPropagation(); play(); });
+  el.stage.addEventListener("click", function (e) { e.stopPropagation(); play(); });
+  el.stage.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); play(); }
+  });
+  // Once the screen is black there is nothing left to press, so anything replays it.
+  document.addEventListener("click", function () { if (ended) play(); });
+  document.addEventListener("keydown", function (e) {
+    if (ended && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); play(); }
+  });
+  document.addEventListener("pointermove", function () {
+    if (!ended) return;
+    hint.style.opacity = "0.6"; clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { hint.style.opacity = "0"; }, 2200);
+  });
+
+  window.renderAt = function (s) { playing = false; ended = false; t = s; resize(); resizeFx(); render(s); };
+
+  resize(); resizeFx(); render(t);
+  if (window.ResizeObserver) new ResizeObserver(function () { resize(); render(t); }).observe(canvas);
+  window.addEventListener("resize", function () { resize(); resizeFx(); if (words) measure(); render(t); });
+  window.addEventListener("scroll", function () { if (words) { measure(); render(t); } }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!words) render(t); });
+
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) el.btnLabel.textContent = "Play"; else play();
+})();
+</script>
 </body>
 </html>
