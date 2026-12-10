@@ -1,0 +1,5 @@
+# Keep the signal bot's source code out of the published site.
+# The dashboard itself lives in /algo/ and is published.
+exclude:
+  - algobot
+  - tests
