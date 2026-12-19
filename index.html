@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firstname Lastname — Open-source hardware</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1630" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f4f0'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%231f3fb5' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23c2331b'/%3E%3C/svg%3E">
+
+<!--
+  OPEN-SOURCE HARDWARE PORTFOLIO — SINGLE-FILE TEMPLATE
+  ------------------------------------------------------------------
+  One HTML file. No JavaScript, no build step, no external requests.
+
+  How to make it yours
+    1. Search for "Firstname Lastname", "name@example.com" and "20XX".
+    2. Replace the lorem ipsum. Zeros (0.0, 0,000, 000-00) are number
+       placeholders; licence names and file formats are examples.
+    3. Each project is one <article class="sheet">. The numbered
+       balloons in a drawing (.b1 … .b6) pair with the list items in
+       the <ol class="parts"> next to it, in the same order.
+    4. The three drawings are placeholders. Swap each <svg class="dwg">
+       for your own drawing, render or photo (an <img> works too).
+    5. Colours and type live in the :root block directly below.
+
+  Page order: Projects → Education → Work experience → Contact.
+-->
+
+<style>
+/* ---------- Tokens ---------------------------------------------------
+   Light theme reads as a blue-line print: ink text, blue drawing lines,
+   red-line callouts. Dark theme flips the drawings to a blueprint.     */
+:root {
+  --paper:  #f3f4f0;                 /* page */
+  --canvas: #f9faf7;                 /* drawing area, cards */
+  --ink:    #111a2e;                 /* text, frames */
+  --ink-2:  #4a546a;                 /* secondary text */
+  --line:   #1f3fb5;                 /* drawing lines, links */
+  --mark:   #c2331b;                 /* callouts, in-progress */
+  --rule:   rgba(17, 26, 46, .16);
+  --rule-2: rgba(17, 26, 46, .40);
+  --grid:   rgba(31, 63, 181, .075);
+  --tint:   rgba(31, 63, 181, .13);
+  --wash:   rgba(194, 51, 27, .07);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+  --mono:  ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --gutter:  clamp(1.25rem, 4vw, 3rem);
+  --measure: 62ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:  #0b1630;
+    --canvas: #10275a;
+    --ink:    #e9eefa;
+    --ink-2:  #a9b6d4;
+    --line:   #a9c4ff;
+    --mark:   #ff9f73;
+    --rule:   rgba(233, 238, 250, .16);
+    --rule-2: rgba(233, 238, 250, .42);
+    --grid:   rgba(169, 196, 255, .10);
+    --tint:   rgba(169, 196, 255, .20);
+    --wash:   rgba(255, 159, 115, .10);
+  }
+}
+
+/* ---------- Base ----------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure { margin: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: var(--line); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; border-radius: 1px; }
+::selection { background: var(--line); color: var(--paper); }
+
+.wrap { width: min(100% - 2 * var(--gutter), 75rem); margin-inline: auto; }
+
+.label {
+  font: 500 .72rem/1.3 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.skip {
+  position: absolute; left: var(--gutter); top: -4rem; z-index: 20;
+  padding: .6rem .9rem; background: var(--ink); color: var(--paper);
+  font: 500 .8rem/1 var(--mono); text-decoration: none;
+}
+.skip:focus { top: .5rem; }
+
+/* ---------- Top bar -------------------------------------------------- */
+.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
+.top__in {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .5rem 1.5rem; padding-block: .9rem;
+}
+.brand { font-size: 1.05rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.top nav { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.top nav a {
+  font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-2); text-decoration: none; padding-block: .4rem;
+}
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+@media (min-width: 44rem) {
+  .top { position: sticky; top: 0; z-index: 10; }
+  @supports (backdrop-filter: blur(8px)) {
+    .top { background: color-mix(in srgb, var(--paper) 93%, transparent); backdrop-filter: blur(10px); }
+  }
+}
+
+/* ---------- Hero ----------------------------------------------------- */
+.hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3rem, 7vw, 5.5rem); }
+.hero__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+@media (min-width: 62rem) {
+  .hero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; }
+}
+.hero h1 { font-size: clamp(2.9rem, 7.4vw, 5.75rem); line-height: .98; margin-top: 1.1rem; }
+.hero__role { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-style: italic; color: var(--line); margin-top: .9rem; }
+.hero__lead { font-size: 1.2rem; line-height: 1.5; max-width: 52ch; margin-top: 1.5rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .6em;
+  padding: .95em 1.2em; border: 1.5px solid var(--ink); border-radius: 2px;
+  font: 500 .76rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.btn--solid { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--line); border-color: var(--line); color: var(--paper); }
+
+/* Drawing index: the three projects, as the index of a drawing set */
+.indexcard { border: 1.5px solid var(--ink); background: var(--canvas); }
+.index { width: 100%; border-collapse: collapse; font: .78rem/1.35 var(--mono); }
+.indexcard__head {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: .75rem .9rem; border-bottom: 1.5px solid var(--ink);
+  font: 500 .72rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.indexcard__head span { color: var(--ink-2); }
+.index th, .index td { text-align: left; padding: .7rem .9rem; vertical-align: baseline; }
+.index th:first-child { width: 4.25rem; }
+.index th {
+  font-weight: 500; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-2); border-bottom: 1px solid var(--rule-2);
+}
+.index tbody tr + tr td { border-top: 1px solid var(--rule); }
+.index td a { font: 1.1rem/1.25 var(--serif); color: var(--ink); text-decoration: none; }
+.index td a:hover { color: var(--line); text-decoration: underline; }
+.index .num { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+@media (max-width: 30rem) { .index .opt { display: none; } }
+
+/* "Published with every project" strip */
+.openline {
+  display: grid; gap: .6rem 2rem; margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: 1rem; border-block: 1px solid var(--rule-2);
+}
+@media (min-width: 62rem) { .openline { grid-template-columns: auto 1fr; align-items: baseline; } }
+.openline ul { display: flex; flex-wrap: wrap; gap: .3rem 0; list-style: none; padding: 0; font: .8rem/1.5 var(--mono); }
+.openline li:not(:last-child)::after { content: "/"; margin-inline: .8em; color: var(--rule-2); }
+
+/* ---------- Status chips --------------------------------------------- */
+.status {
+  display: inline-flex; align-items: center; gap: .55em; white-space: nowrap;
+  font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.status::before { content: ""; width: .62em; height: .62em; border-radius: 50%; background: currentColor; }
+.status--wip      { color: var(--mark); }
+.status--released { color: var(--line); }
+.status--archived { color: var(--ink-2); }
+.status--archived::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* ---------- Section heads -------------------------------------------- */
+.section { padding-top: clamp(3.5rem, 8vw, 6.5rem); scroll-margin-top: 2rem; }
+.sec-head { display: grid; gap: 1rem 3rem; padding-bottom: clamp(2rem, 4vw, 3rem); }
+.sec-head h2 { font-size: clamp(2.4rem, 5.4vw, 4rem); line-height: 1; margin-top: .6rem; }
+.sec-head__note { max-width: 44ch; color: var(--ink-2); }
+@media (min-width: 62rem) {
+  .sec-head { grid-template-columns: 1fr auto; align-items: end; }
+}
+
+/* ---------- Project sheets ------------------------------------------- */
+.sheet {
+  border-top: 1.5px solid var(--ink);
+  padding-block: 1.1rem clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: 3.5rem;
+}
+.sheet__meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.sheet__title { font-size: clamp(2.1rem, 4.8vw, 3.5rem); line-height: 1.03; margin-top: clamp(1.75rem, 4vw, 3rem); }
+.sheet__lead { font-size: 1.2rem; line-height: 1.5; max-width: 58ch; margin-top: 1rem; }
+
+.sheet__body { display: grid; gap: clamp(1.75rem, 3.5vw, 3rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.sheet__more { display: grid; gap: clamp(2rem, 4vw, 3.5rem); margin-top: clamp(2rem, 4vw, 3rem); }
+@media (min-width: 62rem) {
+  .sheet__body { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+  .sheet--flip .sheet__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .sheet--flip .drawing { order: 2; }
+  .sheet__more { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
+}
+.sheet__body > *, .sheet__more > * { min-width: 0; }
+.sheet h4 { margin-bottom: .8rem; }
+
+/* Drawing frame + title block */
+.drawing { border: 1.5px solid var(--ink); background: var(--canvas); }
+.drawing__canvas {
+  overflow-x: auto;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+.drawing svg { display: block; width: 100%; min-width: 32rem; height: auto; }
+
+.titleblock {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--ink); border-top: 1.5px solid var(--ink);
+}
+.titleblock div { background: var(--canvas); padding: .55rem .75rem .6rem; }
+.titleblock div:first-child { grid-column: 1 / -1; }
+.titleblock dt { font: 500 .6rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.titleblock dd { font: 500 .8rem/1.3 var(--mono); margin-top: .2rem; }
+@media (min-width: 40rem) {
+  .titleblock { grid-template-columns: 2.3fr 1.2fr .6fr .7fr 1.6fr; }
+  .titleblock div:first-child { grid-column: auto; }
+}
+
+/* Line drawings (inline SVG) */
+.dwg {
+  color: var(--line); fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.dwg .thin  { stroke-width: .9; }
+.dwg .hid   { stroke-width: .9; stroke-dasharray: 5 4; }
+.dwg .axis  { stroke-width: .7; stroke-dasharray: 14 4 2 4; }
+.dwg .glass { fill: var(--tint); }
+.dwg .solid { fill: currentColor; stroke: none; }
+.dwg .mask  { fill: var(--canvas); }
+.dwg .hatchline { stroke-width: .7; opacity: .75; }
+.dwg .rays   { stroke-width: .8; opacity: .65; }
+.dwg .pulses { stroke-width: 4.5; stroke-dasharray: .01 99.99; animation: flow 4.5s linear infinite; }
+.dwg .pins line  { stroke-width: 8; stroke-linecap: butt; }
+.dwg .pads line  { stroke-width: 6.5; stroke-dasharray: .01 20.99; }
+.dwg .trace { stroke-width: 1.2; }
+.dwg .trace--pwr { stroke-width: 3; }
+.dwg text {
+  fill: currentColor; stroke: none;
+  font: 500 9.5px var(--mono); letter-spacing: .06em;
+}
+@keyframes flow { to { stroke-dashoffset: -100; } }
+
+/* Callout balloons */
+.balloon line  { stroke: var(--mark); stroke-width: 1; }
+.balloon .dot  { fill: var(--mark); stroke: none; }
+.balloon .ring { fill: var(--canvas); stroke: var(--mark); stroke-width: 1.5; transition: fill .15s; }
+.balloon text  { fill: var(--mark); font: 600 12px var(--mono); letter-spacing: 0; text-anchor: middle; transition: fill .15s; }
+
+/* Subsystem list — numbers match the balloons */
+.parts { list-style: none; padding: 0; counter-reset: part; border-top: 1px solid var(--rule-2); }
+.parts li {
+  counter-increment: part;
+  display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); column-gap: .9rem;
+  padding: .85rem .5rem .9rem .35rem; border-bottom: 1px solid var(--rule);
+  transition: background-color .15s;
+}
+.parts li::before {
+  content: counter(part);
+  grid-row: 1 / span 3; width: 1.7rem; height: 1.7rem; margin-top: .05rem;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--mark); border-radius: 50%;
+  font: 600 .74rem/1 var(--mono); color: var(--mark);
+  transition: background-color .15s, color .15s;
+}
+.parts b { grid-column: 2; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+.parts p { grid-column: 2; font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+.parts small { grid-column: 2; font: .68rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-top: .35rem; }
+
+/* Hovering a list item lights its balloon, and the other way round */
+.parts li:hover { background: var(--wash); }
+.parts li:hover::before { background: var(--mark); color: var(--canvas); }
+.balloon:hover .ring,
+.sheet:has(.parts li:nth-child(1):hover) .b1 .ring,
+.sheet:has(.parts li:nth-child(2):hover) .b2 .ring,
+.sheet:has(.parts li:nth-child(3):hover) .b3 .ring,
+.sheet:has(.parts li:nth-child(4):hover) .b4 .ring,
+.sheet:has(.parts li:nth-child(5):hover) .b5 .ring,
+.sheet:has(.parts li:nth-child(6):hover) .b6 .ring { fill: var(--mark); }
+.balloon:hover text,
+.sheet:has(.parts li:nth-child(1):hover) .b1 text,
+.sheet:has(.parts li:nth-child(2):hover) .b2 text,
+.sheet:has(.parts li:nth-child(3):hover) .b3 text,
+.sheet:has(.parts li:nth-child(4):hover) .b4 text,
+.sheet:has(.parts li:nth-child(5):hover) .b5 text,
+.sheet:has(.parts li:nth-child(6):hover) .b6 text { fill: var(--canvas); }
+.sheet:has(.b1:hover) .parts li:nth-child(1),
+.sheet:has(.b2:hover) .parts li:nth-child(2),
+.sheet:has(.b3:hover) .parts li:nth-child(3),
+.sheet:has(.b4:hover) .parts li:nth-child(4),
+.sheet:has(.b5:hover) .parts li:nth-child(5),
+.sheet:has(.b6:hover) .parts li:nth-child(6) { background: var(--wash); }
+
+/* Figures strip */
+.stats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+  margin-top: clamp(2rem, 4vw, 3rem); background: var(--rule-2); border-block: 1px solid var(--rule-2);
+}
+@media (min-width: 48rem) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stats div { display: flex; flex-direction: column-reverse; gap: .5rem; padding: 1.2rem 1rem; background: var(--paper); }
+.stats dd { font: 500 clamp(1.7rem, 3.2vw, 2.4rem)/1 var(--mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+/* Overview + revision history */
+.prose p { max-width: var(--measure); }
+.prose p + p { margin-top: .9rem; }
+.revs { margin-top: 1.75rem; border-top: 1px solid var(--rule-2); }
+.revs summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding-block: .8rem; cursor: pointer; list-style: none;
+}
+.revs summary::-webkit-details-marker { display: none; }
+.revs summary::after { content: "+"; font: 400 1.1rem/1 var(--mono); color: var(--ink-2); }
+.revs[open] summary::after { content: "−"; }
+.revs ol { list-style: none; padding: 0 0 .5rem; font: .78rem/1.5 var(--mono); }
+.revs li { display: grid; grid-template-columns: 4.5rem 6.5rem minmax(0, 1fr); gap: .75rem; padding-block: .45rem; border-top: 1px solid var(--rule); }
+.revs li span:nth-child(2) { color: var(--ink-2); }
+@media (max-width: 30rem) { .revs li { grid-template-columns: 4.5rem minmax(0, 1fr); } .revs li span:nth-child(3) { grid-column: 1 / -1; } }
+
+/* Open files manifest */
+.files { list-style: none; padding: 0; border-top: 1.5px solid var(--ink); }
+.files li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; align-items: baseline;
+  padding-block: .8rem; border-bottom: 1px solid var(--rule);
+}
+.files b { font-weight: 600; }
+.files span { grid-column: 1 / -1; font: .74rem/1.5 var(--mono); color: var(--ink-2); }
+.files a { grid-column: 2; grid-row: 1; font: 500 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+@media (min-width: 40rem) {
+  .files li { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 1fr) auto; }
+  .files span, .files a { grid-column: auto; grid-row: auto; }
+}
+.sheet__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+/* ---------- Education / Experience ----------------------------------- */
+.split { display: grid; gap: 1.5rem 3rem; border-top: 1.5px solid var(--ink); padding-top: 1.1rem; }
+.split h2 { font-size: clamp(2.4rem, 5.4vw, 4rem); line-height: 1; margin-top: .6rem; }
+@media (min-width: 62rem) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
+  .split__head { position: sticky; top: 5rem; align-self: start; }
+}
+.ledger { list-style: none; padding: 0; }
+.entry { display: grid; gap: .3rem 2rem; padding-block: 1.75rem; border-top: 1px solid var(--rule-2); }
+.ledger .entry:first-child { border-top: 0; padding-top: .4rem; }
+@media (min-width: 44rem) { .entry { grid-template-columns: 9.5rem minmax(0, 1fr); } }
+.entry__when { font: 500 .78rem/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-2); padding-top: .5rem; white-space: nowrap; }
+.entry h3 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; }
+.entry__org { font-style: italic; color: var(--line); margin-top: .15rem; }
+.entry__text { max-width: var(--measure); margin-top: .8rem; }
+.entry ul { max-width: var(--measure); margin-top: .7rem; padding-left: 1.15rem; color: var(--ink-2); }
+.entry li + li { margin-top: .3rem; }
+.entry li::marker { color: var(--line); }
+.entry__link { margin-top: .8rem; font: 500 .74rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- Contact / footer ----------------------------------------- */
+.contact { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.contact__in { border-top: 1.5px solid var(--ink); padding-top: 1.1rem; }
+.contact__mail {
+  display: inline-block; margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  font-size: clamp(1.9rem, 6.4vw, 4.75rem); line-height: 1.05; letter-spacing: -.02em;
+  color: var(--ink); text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: .14em;
+  overflow-wrap: anywhere;
+}
+.contact__mail:hover { color: var(--line); }
+.contact__text { max-width: 48ch; margin-top: 1.5rem; color: var(--ink-2); }
+.contact__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; list-style: none; padding: 0; }
+
+.foot { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font: .72rem/1.6 var(--mono); color: var(--ink-2); }
+
+/* ---------- Motion / print ------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dwg .pulses { display: none; }
+  * { transition: none !important; }
+}
+@media print {
+  .top, .skip, .hero__actions { display: none; }
+  .dwg .pulses { display: none; }
+  .sheet, .entry { break-inside: avoid; }
+  .revs:not([open]) { display: none; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#top">Firstname Lastname</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================================================================
+       INTRO
+       ================================================================ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <p class="label">Open-source hardware · Portfolio</p>
+          <h1>Firstname Lastname</h1>
+          <p class="hero__role">Open-source hardware engineer</p>
+          <p class="hero__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+          <p class="hero__actions">
+            <a class="btn btn--solid" href="#projects">View the projects <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="#">All repositories <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+
+        <aside class="indexcard">
+          <p class="indexcard__head" id="index-h">Drawing index <span>3 sheets</span></p>
+          <table class="index" aria-labelledby="index-h">
+            <thead>
+              <tr><th scope="col">Sheet</th><th scope="col">Title</th><th scope="col" class="opt">Rev</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">01</td>
+                <td><a href="#project-01">Telescope Project Title</a></td>
+                <td class="num opt">0.0</td>
+                <td><span class="status status--wip">In progress</span></td>
+              </tr>
+              <tr>
+                <td class="num">02</td>
+                <td><a href="#project-02">Project Two Title</a></td>
+                <td class="num opt">0.0</td>
+                <td><span class="status status--released">Released</span></td>
+              </tr>
+              <tr>
+                <td class="num">03</td>
+                <td><a href="#project-03">Project Three Title</a></td>
+                <td class="num opt">0.0</td>
+                <td><span class="status status--archived">Archived</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+
+      <div class="openline">
+        <p class="label">Published with every project</p>
+        <ul>
+          <li>Mechanical CAD</li>
+          <li>Schematics</li>
+          <li>PCB layout</li>
+          <li>Firmware</li>
+          <li>Bill of materials</li>
+          <li>Build guide</li>
+          <li>Test data</li>
+          <li>Decision log</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       § 1  PROJECTS  (three sheets)
+       ================================================================ -->
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="label">§ 1 — Three sheets</p>
+          <h2 id="projects-h">Projects</h2>
+        </div>
+        <p class="sec-head__note">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </header>
+
+
+      <!-- ───────────── PROJECT 01 · TELESCOPE ───────────── -->
+      <article class="sheet" id="project-01" aria-labelledby="p1-h">
+        <div class="sheet__meta">
+          <p class="label">Sheet 01 / 03</p>
+          <span class="status status--wip">In progress</span>
+        </div>
+        <h3 class="sheet__title" id="p1-h">Telescope Project Title</h3>
+        <p class="sheet__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+
+        <div class="sheet__body">
+          <figure class="drawing">
+            <div class="drawing__canvas" tabindex="0" role="group" aria-label="Figure 1, scrollable drawing">
+              <!-- Placeholder drawing: reflecting telescope, section view. Replace with your own. -->
+              <svg class="dwg" viewBox="0 0 720 440" role="img" aria-labelledby="fig1-t fig1-d">
+                <title id="fig1-t">Figure 1 — telescope general arrangement, section view</title>
+                <desc id="fig1-d">Placeholder line drawing of a reflecting telescope in section on a fork mount. Light enters from the left, reflects off the primary and secondary mirrors and comes to focus at the instrument. Six numbered callouts match the subsystem list.</desc>
+                <defs>
+                  <pattern id="hatch-1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line class="hatchline" x1="0" y1="0" x2="0" y2="5"/>
+                  </pattern>
+                </defs>
+
+                <text x="24" y="30">SECTION A–A</text>
+                <line class="thin" x1="24" y1="36" x2="96" y2="36"/>
+
+                <!-- optical axis -->
+                <line class="axis" x1="126" y1="170" x2="680" y2="170"/>
+
+                <!-- light path: sky → primary → secondary → focal plane -->
+                <g class="rays">
+                  <path d="M40,110 L470.8,110 L215,158 L580,170"/>
+                  <path d="M40,132 L474.5,132 L215.7,164 L580,170"/>
+                  <path d="M40,208 L474.5,208 L215.7,176 L580,170"/>
+                  <path d="M40,230 L470.8,230 L215,182 L580,170"/>
+                </g>
+                <g class="pulses">
+                  <path pathLength="100" d="M40,110 L470.8,110 L215,158 L580,170"/>
+                  <path pathLength="100" d="M40,132 L474.5,132 L215.7,164 L580,170"/>
+                  <path pathLength="100" d="M40,208 L474.5,208 L215.7,176 L580,170"/>
+                  <path pathLength="100" d="M40,230 L470.8,230 L215,182 L580,170"/>
+                </g>
+
+                <!-- aperture dimension -->
+                <path class="thin" d="M140,92 H98 M140,248 H98"/>
+                <line class="thin" x1="110" y1="100" x2="110" y2="240"/>
+                <path class="solid" d="M110,92 l-3,9 h6 z M110,248 l-3,-9 h6 z"/>
+                <text transform="translate(103,170) rotate(-90)" text-anchor="middle">Ø 000 MM</text>
+
+                <!-- tube -->
+                <rect x="144" y="78" width="14" height="14"/>
+                <rect x="144" y="248" width="14" height="14"/>
+                <rect x="158" y="84" width="348" height="8" fill="url(#hatch-1)"/>
+                <rect x="158" y="248" width="348" height="8" fill="url(#hatch-1)"/>
+
+                <!-- secondary mirror + spider -->
+                <path class="thin" d="M207,92 V150 M207,190 V248"/>
+                <rect x="196" y="158" width="8" height="24"/>
+                <path class="glass" d="M204,148 L212,148 Q220,170 212,192 L204,192 Z"/>
+
+                <!-- primary mirror + cell -->
+                <path class="glass" d="M468,98 Q475.5,128 476.75,158 L494,158 L494,98 Z"/>
+                <path class="glass" d="M468,242 Q475.5,212 476.75,182 L494,182 L494,242 Z"/>
+                <path class="thin" d="M494,112 h4 M494,138 h4 M494,202 h4 M494,228 h4"/>
+                <rect x="498" y="92" width="8" height="64" fill="url(#hatch-1)"/>
+                <rect x="498" y="184" width="8" height="64" fill="url(#hatch-1)"/>
+
+                <!-- focuser + instrument -->
+                <rect x="506" y="158" width="30" height="24"/>
+                <rect x="536" y="142" width="64" height="56" rx="3"/>
+                <line x1="580" y1="152" x2="580" y2="188" stroke-width="2.5"/>
+                <path class="thin" d="M600,188 C646,194 640,318 566,344 C528,357 480,366 434,366"/>
+
+                <!-- fork mount, drive base, pier (hidden lines where behind the tube) -->
+                <circle class="hid" cx="350" cy="170" r="16"/>
+                <circle class="solid" cx="350" cy="170" r="3"/>
+                <path class="hid" d="M334,180 L325.2,256 M366,180 L374.8,256"/>
+                <path d="M325.2,256 L318,322 M374.8,256 L382,322"/>
+                <rect x="300" y="322" width="100" height="22" rx="2"/>
+                <line class="thin" x1="300" y1="333" x2="400" y2="333"/>
+                <rect x="332" y="344" width="36" height="48"/>
+                <rect x="318" y="392" width="64" height="8"/>
+                <line x1="250" y1="400" x2="470" y2="400"/>
+                <rect x="250" y="400" width="220" height="9" fill="url(#hatch-1)" stroke="none"/>
+
+                <!-- control electronics -->
+                <path class="thin" d="M368,360 h8 M368,378 h8"/>
+                <rect x="376" y="350" width="58" height="38" rx="2"/>
+                <rect class="thin" x="383" y="357" width="36" height="24"/>
+                <circle class="solid" cx="427" cy="360" r="1.8"/>
+                <circle class="solid" cx="427" cy="378" r="1.8"/>
+
+                <!-- drawing notes -->
+                <text x="24" y="378">NOTES</text>
+                <text x="24" y="392">1. LOREM IPSUM DOLOR SIT AMET.</text>
+                <text x="24" y="404">2. CONSECTETUR ADIPISCING ELIT.</text>
+                <text x="24" y="416">3. SED DO EIUSMOD TEMPOR.</text>
+
+                <!-- callouts: .b1 … .b6 pair with the list items beside the drawing -->
+                <g class="balloon b1"><line x1="486" y1="118" x2="566" y2="48"/><circle class="dot" cx="486" cy="118" r="2.5"/><circle class="ring" cx="566" cy="48" r="12"/><text x="566" y="48" dy=".35em">1</text></g>
+                <g class="balloon b2"><line x1="209" y1="156" x2="252" y2="40"/><circle class="dot" cx="209" cy="156" r="2.5"/><circle class="ring" cx="252" cy="40" r="12"/><text x="252" y="40" dy=".35em">2</text></g>
+                <g class="balloon b3"><line x1="330" y1="88" x2="372" y2="40"/><circle class="dot" cx="330" cy="88" r="2.5"/><circle class="ring" cx="372" cy="40" r="12"/><text x="372" y="40" dy=".35em">3</text></g>
+                <g class="balloon b4"><line x1="572" y1="150" x2="648" y2="104"/><circle class="dot" cx="572" cy="150" r="2.5"/><circle class="ring" cx="648" cy="104" r="12"/><text x="648" y="104" dy=".35em">4</text></g>
+                <g class="balloon b5"><line x1="346" y1="296" x2="232" y2="318"/><circle class="dot" cx="346" cy="296" r="2.5"/><circle class="ring" cx="232" cy="318" r="12"/><text x="232" y="318" dy=".35em">5</text></g>
+                <g class="balloon b6"><line x1="410" y1="380" x2="514" y2="412"/><circle class="dot" cx="410" cy="380" r="2.5"/><circle class="ring" cx="514" cy="412" r="12"/><text x="514" y="412" dy=".35em">6</text></g>
+              </svg>
+            </div>
+            <figcaption>
+              <dl class="titleblock">
+                <div><dt>Fig. 1 — Title</dt><dd>General arrangement</dd></div>
+                <div><dt>Dwg no.</dt><dd>TEL-000-00</dd></div>
+                <div><dt>Rev</dt><dd>0.0</dd></div>
+                <div><dt>Scale</dt><dd>NTS</dd></div>
+                <div><dt>Licence</dt><dd>CERN-OHL-S-2.0</dd></div>
+              </dl>
+            </figcaption>
+          </figure>
+
+          <div>
+            <h4 class="label">Subsystems</h4>
+            <ol class="parts">
+              <li><b>Primary optics</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p><small>Rev 0.0 · Released</small></li>
+              <li><b>Secondary optics</b><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p><small>Rev 0.0 · Released</small></li>
+              <li><b>Tube structure</b><p>Duis aute irure dolor in reprehenderit in voluptate velit.</p><small>Rev 0.0 · Released</small></li>
+              <li><b>Instrument package</b><p>Excepteur sint occaecat cupidatat non proident sunt in culpa.</p><small>Rev 0.0 · In test</small></li>
+              <li><b>Mount &amp; drive</b><p>Sed ut perspiciatis unde omnis iste natus error sit.</p><small>Rev 0.0 · In test</small></li>
+              <li><b>Control electronics</b><p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</p><small>Rev 0.0 · In design</small></li>
+            </ol>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div><dt class="label">Parts</dt><dd>0,000</dd></div>
+          <div><dt class="label">Custom PCBs</dt><dd>00</dd></div>
+          <div><dt class="label">Revisions</dt><dd>00</dd></div>
+          <div><dt class="label">Contributors</dt><dd>00</dd></div>
+        </dl>
+
+        <div class="sheet__more">
+          <div class="prose">
+            <h4 class="label">Overview</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+            <details class="revs" open>
+              <summary class="label">Revision history</summary>
+              <ol>
+                <li><span>Rev 0.3</span><span>20XX-00-00</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing.</span></li>
+                <li><span>Rev 0.2</span><span>20XX-00-00</span><span>Sed do eiusmod tempor incididunt ut labore.</span></li>
+                <li><span>Rev 0.1</span><span>20XX-00-00</span><span>Ut enim ad minim veniam quis nostrud.</span></li>
+              </ol>
+            </details>
+          </div>
+
+          <div>
+            <h4 class="label">Open files</h4>
+            <ul class="files">
+              <li><b>Mechanical CAD</b><span>STEP · FreeCAD</span><span>CERN-OHL-S-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Schematics &amp; PCB layout</b><span>KiCad · PDF · Gerber</span><span>CERN-OHL-S-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Firmware</b><span>C · Rust</span><span>GPL-3.0-or-later</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Bill of materials</b><span>CSV</span><span>CC BY-SA 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Build guide</b><span>Markdown · PDF</span><span>CC BY-SA 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Test data &amp; logs</b><span>CSV · Notebooks</span><span>CC BY 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="sheet__links">
+              <a class="btn btn--solid" href="#">Repository <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#">Documentation <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#">Build log <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- ───────────── PROJECT 02 ───────────── -->
+      <article class="sheet sheet--flip" id="project-02" aria-labelledby="p2-h">
+        <div class="sheet__meta">
+          <p class="label">Sheet 02 / 03</p>
+          <span class="status status--released">Released</span>
+        </div>
+        <h3 class="sheet__title" id="p2-h">Project Two Title</h3>
+        <p class="sheet__lead">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p>
+
+        <div class="sheet__body">
+          <figure class="drawing">
+            <div class="drawing__canvas" tabindex="0" role="group" aria-label="Figure 2, scrollable drawing">
+              <!-- Placeholder drawing: circuit board, top layer. Replace with your own. -->
+              <svg class="dwg" viewBox="0 0 720 440" role="img" aria-labelledby="fig2-t fig2-d">
+                <title id="fig2-t">Figure 2 — main board, top layer</title>
+                <desc id="fig2-d">Placeholder line drawing of a circuit board with a central processor, two smaller chips, a pin header, two coaxial connectors and a power stage. Five numbered callouts match the subsystem list.</desc>
+
+                <text x="24" y="30">TOP LAYER</text>
+                <line class="thin" x1="24" y1="36" x2="82" y2="36"/>
+
+                <!-- board outline + mounting holes -->
+                <rect x="120" y="60" width="480" height="310" rx="12"/>
+                <g class="thin">
+                  <circle cx="142" cy="82" r="10"/><circle cx="578" cy="82" r="10"/>
+                  <circle cx="142" cy="348" r="10"/><circle cx="578" cy="348" r="10"/>
+                </g>
+                <circle cx="142" cy="82" r="5"/><circle cx="578" cy="82" r="5"/>
+                <circle cx="142" cy="348" r="5"/><circle cx="578" cy="348" r="5"/>
+
+                <!-- traces: header → U1 -->
+                <g class="trace">
+                  <path d="M176,163 H214 L234,183 H292"/>
+                  <path d="M176,184 H196 L203.5,191.5 H292"/>
+                  <path d="M176,205 H196 L201,200 H292"/>
+                  <path d="M176,226 H210 L227.5,208.5 H292"/>
+                  <path d="M176,247 H236 L266,217 H292"/>
+                  <path d="M176,268 H244 L286.5,225.5 H292"/>
+                  <!-- U1 → U2 -->
+                  <path d="M404,174.5 H444.5 L458.5,160.5 V152"/>
+                  <path d="M404,183 H455.5 L469.5,169 V152"/>
+                  <path d="M404,191.5 H466.5 L480.5,177.5 V152"/>
+                  <path d="M404,200 H477.5 L491.5,186 V152"/>
+                  <path d="M404,208.5 H488.5 L502.5,194.5 V152"/>
+                  <!-- U1 → U3 -->
+                  <path d="M404,217 H488.5 L502.5,231 V282"/>
+                  <path d="M404,225.5 H477.5 L491.5,239.5 V282"/>
+                  <path d="M404,234 H466.5 L480.5,248 V282"/>
+                  <path d="M404,242.5 H455.5 L469.5,256.5 V282"/>
+                  <path d="M404,251 H444.5 L458.5,265 V282"/>
+                  <!-- U2 / U3 → coax, crystal, via stubs -->
+                  <path d="M516,126 H546 L572,152 V167"/>
+                  <path d="M516,308 H546 L572,282 V263"/>
+                  <path d="M325.5,139 V157 M342.5,139 V157"/>
+                  <path d="M469.5,100 V88 M491.5,100 V88 M469.5,334 V346 M491.5,334 V346"/>
+                </g>
+                <g class="trace trace--pwr">
+                  <path d="M176,289 H196 L214,307"/>
+                  <path d="M250,318 H268"/>
+                  <path d="M296,318 H324 L338,304"/>
+                </g>
+                <g class="mask thin">
+                  <circle cx="469.5" cy="85" r="3"/><circle cx="491.5" cy="85" r="3"/>
+                  <circle cx="469.5" cy="349" r="3"/><circle cx="491.5" cy="349" r="3"/>
+                  <circle cx="340" cy="302" r="3"/>
+                </g>
+
+                <!-- U1: processor -->
+                <g class="pins" stroke-dasharray="3 5.5">
+                  <line x1="296" y1="173" x2="296" y2="254"/><line x1="400" y1="173" x2="400" y2="254"/>
+                  <line x1="307" y1="161" x2="388" y2="161"/><line x1="307" y1="265" x2="388" y2="265"/>
+                </g>
+                <rect x="300" y="165" width="96" height="96" rx="2"/>
+                <circle class="solid" cx="311" cy="176" r="2.5"/>
+                <text x="348" y="216" text-anchor="middle">U1</text>
+
+                <!-- U2, U3 -->
+                <g class="pins" stroke-dasharray="3 8">
+                  <line x1="457" y1="104" x2="505" y2="104"/><line x1="457" y1="148" x2="505" y2="148"/>
+                  <line x1="457" y1="286" x2="505" y2="286"/><line x1="457" y1="330" x2="505" y2="330"/>
+                </g>
+                <rect x="452" y="108" width="64" height="36" rx="2"/>
+                <text x="484" y="129" text-anchor="middle">U2</text>
+                <rect x="452" y="290" width="64" height="36" rx="2"/>
+                <text x="484" y="311" text-anchor="middle">U3</text>
+
+                <!-- J1: pin header -->
+                <rect x="150" y="128" width="26" height="176" rx="2"/>
+                <g class="pads"><line x1="157.5" y1="142" x2="157.5" y2="289.1"/><line x1="168.5" y1="142" x2="168.5" y2="289.1"/></g>
+                <text x="163" y="121" text-anchor="middle">J1</text>
+
+                <!-- J2, J3: coaxial connectors -->
+                <circle cx="572" cy="180" r="13"/><circle class="solid" cx="572" cy="180" r="4"/>
+                <circle cx="572" cy="250" r="13"/><circle class="solid" cx="572" cy="250" r="4"/>
+                <text x="550" y="184" text-anchor="end">J2</text>
+                <text x="550" y="254" text-anchor="end">J3</text>
+
+                <!-- crystal, power stage, passives -->
+                <rect x="318" y="126" width="32" height="13" rx="6.5"/>
+                <text x="334" y="120" text-anchor="middle">Y1</text>
+                <rect class="thin" x="302" y="128" width="6" height="10"/>
+                <rect class="thin" x="360" y="128" width="6" height="10"/>
+                <rect x="214" y="300" width="36" height="36" rx="3"/>
+                <circle class="thin" cx="232" cy="318" r="11"/>
+                <text x="232" y="349" text-anchor="middle">L1</text>
+                <rect x="268" y="306" width="28" height="24" rx="1"/>
+                <line x1="366" y1="286" x2="390" y2="286" stroke-width="10" stroke-dasharray="5 7" stroke-linecap="butt"/>
+                <line x1="212" y1="96" x2="262" y2="96" stroke-width="10" stroke-dasharray="5 7" stroke-linecap="butt"/>
+
+                <!-- silkscreen -->
+                <text x="166" y="87">OSHW XX000000</text>
+                <text x="300" y="358">LOREM-IPSUM-00 · REV 0.0</text>
+
+                <!-- drawing notes -->
+                <text x="24" y="392">NOTES</text>
+                <text x="24" y="406">1. LOREM IPSUM DOLOR.</text>
+                <text x="24" y="418">2. SIT AMET ELIT.</text>
+
+                <!-- callouts -->
+                <g class="balloon b1"><line x1="378" y1="186" x2="398" y2="32"/><circle class="dot" cx="378" cy="186" r="2.5"/><circle class="ring" cx="398" cy="32" r="12"/><text x="398" y="32" dy=".35em">1</text></g>
+                <g class="balloon b2"><line x1="163" y1="215" x2="62" y2="184"/><circle class="dot" cx="163" cy="215" r="2.5"/><circle class="ring" cx="62" cy="184" r="12"/><text x="62" y="184" dy=".35em">2</text></g>
+                <g class="balloon b3"><line x1="583" y1="173" x2="662" y2="140"/><circle class="dot" cx="583" cy="173" r="2.5"/><circle class="ring" cx="662" cy="140" r="12"/><text x="662" y="140" dy=".35em">3</text></g>
+                <g class="balloon b4"><line x1="240" y1="326" x2="262" y2="412"/><circle class="dot" cx="240" cy="326" r="2.5"/><circle class="ring" cx="262" cy="412" r="12"/><text x="262" y="412" dy=".35em">4</text></g>
+                <g class="balloon b5"><line x1="504" y1="318" x2="530" y2="412"/><circle class="dot" cx="504" cy="318" r="2.5"/><circle class="ring" cx="530" cy="412" r="12"/><text x="530" y="412" dy=".35em">5</text></g>
+              </svg>
+            </div>
+            <figcaption>
+              <dl class="titleblock">
+                <div><dt>Fig. 2 — Title</dt><dd>Main board, top layer</dd></div>
+                <div><dt>Dwg no.</dt><dd>PCB-000-00</dd></div>
+                <div><dt>Rev</dt><dd>0.0</dd></div>
+                <div><dt>Scale</dt><dd>NTS</dd></div>
+                <div><dt>Licence</dt><dd>CERN-OHL-W-2.0</dd></div>
+              </dl>
+            </figcaption>
+          </figure>
+
+          <div>
+            <h4 class="label">Subsystems</h4>
+            <ol class="parts">
+              <li><b>Lorem ipsum</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p><small>Rev 0.0 · Released</small></li>
+              <li><b>Dolor sit amet</b><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p><small>Rev 0.0 · Released</small></li>
+              <li><b>Consectetur</b><p>Duis aute irure dolor in reprehenderit in voluptate velit.</p><small>Rev 0.0 · Released</small></li>
+              <li><b>Adipiscing elit</b><p>Excepteur sint occaecat cupidatat non proident sunt in culpa.</p><small>Rev 0.0 · Released</small></li>
+              <li><b>Sed do eiusmod</b><p>Sed ut perspiciatis unde omnis iste natus error sit.</p><small>Rev 0.0 · Released</small></li>
+            </ol>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div><dt class="label">Parts</dt><dd>0,000</dd></div>
+          <div><dt class="label">Board layers</dt><dd>00</dd></div>
+          <div><dt class="label">Revisions</dt><dd>00</dd></div>
+          <div><dt class="label">Units built</dt><dd>000</dd></div>
+        </dl>
+
+        <div class="sheet__more">
+          <div class="prose">
+            <h4 class="label">Overview</h4>
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+            <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+
+            <details class="revs">
+              <summary class="label">Revision history</summary>
+              <ol>
+                <li><span>Rev 0.3</span><span>20XX-00-00</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing.</span></li>
+                <li><span>Rev 0.2</span><span>20XX-00-00</span><span>Sed do eiusmod tempor incididunt ut labore.</span></li>
+                <li><span>Rev 0.1</span><span>20XX-00-00</span><span>Ut enim ad minim veniam quis nostrud.</span></li>
+              </ol>
+            </details>
+          </div>
+
+          <div>
+            <h4 class="label">Open files</h4>
+            <ul class="files">
+              <li><b>Schematics &amp; PCB layout</b><span>KiCad · PDF · Gerber</span><span>CERN-OHL-W-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Enclosure CAD</b><span>STEP · FreeCAD</span><span>CERN-OHL-W-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Firmware</b><span>C · Rust</span><span>Apache-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Bill of materials</b><span>CSV</span><span>CC BY-SA 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Build guide</b><span>Markdown · PDF</span><span>CC BY-SA 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Test data &amp; logs</b><span>CSV · Notebooks</span><span>CC BY 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="sheet__links">
+              <a class="btn btn--solid" href="#">Repository <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#">Documentation <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#">Build log <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- ───────────── PROJECT 03 ───────────── -->
+      <article class="sheet" id="project-03" aria-labelledby="p3-h">
+        <div class="sheet__meta">
+          <p class="label">Sheet 03 / 03</p>
+          <span class="status status--archived">Archived</span>
+        </div>
+        <h3 class="sheet__title" id="p3-h">Project Three Title</h3>
+        <p class="sheet__lead">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto.</p>
+
+        <div class="sheet__body">
+          <figure class="drawing">
+            <div class="drawing__canvas" tabindex="0" role="group" aria-label="Figure 3, scrollable drawing">
+              <!-- Placeholder drawing: exploded drive assembly. Replace with your own. -->
+              <svg class="dwg" viewBox="0 0 720 440" role="img" aria-labelledby="fig3-t fig3-d">
+                <title id="fig3-t">Figure 3 — drive unit, exploded view</title>
+                <desc id="fig3-d">Placeholder line drawing of a drive unit exploded along its axis: motor, pinion, housing, gear, bearing, cover plate with bolts and output shaft. Five numbered callouts match the subsystem list.</desc>
+                <defs>
+                  <pattern id="hatch-3" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line class="hatchline" x1="0" y1="0" x2="0" y2="5"/>
+                  </pattern>
+                  <pattern id="teeth-3" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <line class="hatchline" x1="0" y1="3" x2="6" y2="3"/>
+                  </pattern>
+                </defs>
+
+                <text x="24" y="30">EXPLODED VIEW</text>
+                <line class="thin" x1="24" y1="36" x2="108" y2="36"/>
+
+                <!-- assembly axes -->
+                <line class="axis" x1="36" y1="210" x2="692" y2="210"/>
+                <line class="axis" x1="286" y1="118" x2="640" y2="118"/>
+                <line class="axis" x1="286" y1="302" x2="640" y2="302"/>
+
+                <!-- motor -->
+                <rect x="88" y="146" width="40" height="14" rx="2"/>
+                <rect class="mask" x="64" y="160" width="110" height="100" rx="4"/>
+                <path class="thin" d="M74,174 H152 M74,186 H152 M74,198 H152 M74,222 H152 M74,234 H152 M74,246 H152"/>
+                <rect class="mask" x="174" y="170" width="8" height="80"/>
+                <rect class="mask" x="182" y="204" width="30" height="12"/>
+
+                <!-- pinion -->
+                <rect class="mask" x="236" y="186" width="22" height="48"/>
+                <rect x="236" y="186" width="22" height="48" fill="url(#teeth-3)"/>
+                <rect class="mask" x="258" y="198" width="8" height="24"/>
+
+                <!-- housing (section) -->
+                <rect x="292" y="110" width="120" height="16" fill="url(#hatch-3)"/>
+                <rect x="292" y="294" width="120" height="16" fill="url(#hatch-3)"/>
+                <rect x="292" y="126" width="16" height="54" fill="url(#hatch-3)"/>
+                <rect x="292" y="240" width="16" height="54" fill="url(#hatch-3)"/>
+                <path class="hid" d="M308,146 H412 M308,274 H412"/>
+
+                <!-- gear -->
+                <rect class="mask" x="444" y="128" width="20" height="164"/>
+                <rect x="444" y="128" width="20" height="164" fill="url(#teeth-3)"/>
+                <rect class="mask" x="438" y="192" width="32" height="36"/>
+
+                <!-- bearing -->
+                <rect class="mask" x="496" y="174" width="20" height="72"/>
+                <circle cx="506" cy="185" r="6.5"/><circle cx="506" cy="235" r="6.5"/>
+                <path class="thin" d="M496,196 H516 M496,224 H516"/>
+
+                <!-- cover plate (section) + bolts -->
+                <rect x="546" y="110" width="14" height="82" fill="url(#hatch-3)"/>
+                <rect x="546" y="228" width="14" height="82" fill="url(#hatch-3)"/>
+                <rect class="mask" x="584" y="115" width="26" height="6"/>
+                <rect class="mask" x="610" y="110" width="9" height="16"/>
+                <rect class="mask" x="584" y="299" width="26" height="6"/>
+                <rect class="mask" x="610" y="294" width="9" height="16"/>
+
+                <!-- output shaft -->
+                <rect class="mask" x="592" y="196" width="22" height="28"/>
+                <rect class="mask" x="614" y="200" width="64" height="20"/>
+                <rect class="thin" x="634" y="207" width="30" height="6" rx="3"/>
+
+                <!-- drawing notes -->
+                <text x="24" y="378">NOTES</text>
+                <text x="24" y="392">1. LOREM IPSUM DOLOR SIT AMET.</text>
+                <text x="24" y="404">2. CONSECTETUR ADIPISCING ELIT.</text>
+                <text x="24" y="416">3. SED DO EIUSMOD TEMPOR.</text>
+
+                <!-- callouts -->
+                <g class="balloon b1"><line x1="150" y1="168" x2="178" y2="84"/><circle class="dot" cx="150" cy="168" r="2.5"/><circle class="ring" cx="178" cy="84" r="12"/><text x="178" y="84" dy=".35em">1</text></g>
+                <g class="balloon b2"><line x1="454" y1="136" x2="472" y2="58"/><circle class="dot" cx="454" cy="136" r="2.5"/><circle class="ring" cx="472" cy="58" r="12"/><text x="472" y="58" dy=".35em">2</text></g>
+                <g class="balloon b3"><line x1="340" y1="118" x2="352" y2="58"/><circle class="dot" cx="340" cy="118" r="2.5"/><circle class="ring" cx="352" cy="58" r="12"/><text x="352" y="58" dy=".35em">3</text></g>
+                <g class="balloon b4"><line x1="553" y1="284" x2="568" y2="374"/><circle class="dot" cx="553" cy="284" r="2.5"/><circle class="ring" cx="568" cy="374" r="12"/><text x="568" y="374" dy=".35em">4</text></g>
+                <g class="balloon b5"><line x1="656" y1="215" x2="672" y2="290"/><circle class="dot" cx="656" cy="215" r="2.5"/><circle class="ring" cx="672" cy="290" r="12"/><text x="672" y="290" dy=".35em">5</text></g>
+              </svg>
+            </div>
+            <figcaption>
+              <dl class="titleblock">
+                <div><dt>Fig. 3 — Title</dt><dd>Drive unit, exploded view</dd></div>
+                <div><dt>Dwg no.</dt><dd>MEC-000-00</dd></div>
+                <div><dt>Rev</dt><dd>0.0</dd></div>
+                <div><dt>Scale</dt><dd>NTS</dd></div>
+                <div><dt>Licence</dt><dd>CERN-OHL-P-2.0</dd></div>
+              </dl>
+            </figcaption>
+          </figure>
+
+          <div>
+            <h4 class="label">Subsystems</h4>
+            <ol class="parts">
+              <li><b>Lorem ipsum</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p><small>Rev 0.0 · Archived</small></li>
+              <li><b>Dolor sit amet</b><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p><small>Rev 0.0 · Archived</small></li>
+              <li><b>Consectetur</b><p>Duis aute irure dolor in reprehenderit in voluptate velit.</p><small>Rev 0.0 · Archived</small></li>
+              <li><b>Adipiscing elit</b><p>Excepteur sint occaecat cupidatat non proident sunt in culpa.</p><small>Rev 0.0 · Archived</small></li>
+              <li><b>Sed do eiusmod</b><p>Sed ut perspiciatis unde omnis iste natus error sit.</p><small>Rev 0.0 · Archived</small></li>
+            </ol>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div><dt class="label">Parts</dt><dd>0,000</dd></div>
+          <div><dt class="label">Machined parts</dt><dd>00</dd></div>
+          <div><dt class="label">Revisions</dt><dd>00</dd></div>
+          <div><dt class="label">Forks</dt><dd>000</dd></div>
+        </dl>
+
+        <div class="sheet__more">
+          <div class="prose">
+            <h4 class="label">Overview</h4>
+            <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+            <p>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.</p>
+
+            <details class="revs">
+              <summary class="label">Revision history</summary>
+              <ol>
+                <li><span>Rev 0.3</span><span>20XX-00-00</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing.</span></li>
+                <li><span>Rev 0.2</span><span>20XX-00-00</span><span>Sed do eiusmod tempor incididunt ut labore.</span></li>
+                <li><span>Rev 0.1</span><span>20XX-00-00</span><span>Ut enim ad minim veniam quis nostrud.</span></li>
+              </ol>
+            </details>
+          </div>
+
+          <div>
+            <h4 class="label">Open files</h4>
+            <ul class="files">
+              <li><b>Mechanical CAD</b><span>STEP · FreeCAD</span><span>CERN-OHL-P-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Manufacturing drawings</b><span>PDF · DXF</span><span>CERN-OHL-P-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Motor controller</b><span>KiCad · C</span><span>CERN-OHL-P-2.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Bill of materials</b><span>CSV</span><span>CC BY-SA 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Build guide</b><span>Markdown · PDF</span><span>CC BY-SA 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+              <li><b>Test data &amp; logs</b><span>CSV · Notebooks</span><span>CC BY 4.0</span><a href="#">Open <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="sheet__links">
+              <a class="btn btn--solid" href="#">Repository <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#">Documentation <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#">Build log <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       § 2  EDUCATION
+       ================================================================ -->
+  <section class="section" id="education" aria-labelledby="education-h">
+    <div class="wrap split">
+      <header class="split__head">
+        <p class="label">§ 2</p>
+        <h2 id="education-h">Education</h2>
+      </header>
+
+      <ol class="ledger">
+        <li class="entry">
+          <p class="entry__when">20XX — 20XX</p>
+          <div>
+            <h3>Degree Title, Field of Study</h3>
+            <p class="entry__org">University Name — City, Country</p>
+            <p class="entry__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+            <p class="entry__link"><a href="#">Thesis, open access <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="entry__when">20XX — 20XX</p>
+          <div>
+            <h3>Degree Title, Field of Study</h3>
+            <p class="entry__org">University Name — City, Country</p>
+            <p class="entry__text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       § 3  WORK EXPERIENCE
+       ================================================================ -->
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap split">
+      <header class="split__head">
+        <p class="label">§ 3</p>
+        <h2 id="experience-h">Work experience</h2>
+      </header>
+
+      <ol class="ledger">
+        <li class="entry">
+          <p class="entry__when">20XX — Present</p>
+          <div>
+            <h3>Job Title</h3>
+            <p class="entry__org">Organisation Name — City, Country</p>
+            <p class="entry__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <ul>
+              <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</li>
+              <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</li>
+              <li>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="entry__when">20XX — 20XX</p>
+          <div>
+            <h3>Job Title</h3>
+            <p class="entry__org">Organisation Name — City, Country</p>
+            <p class="entry__text">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+            <ul>
+              <li>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</li>
+              <li>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</li>
+              <li>Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="entry__when">20XX — 20XX</p>
+          <div>
+            <h3>Job Title</h3>
+            <p class="entry__org">Organisation Name — City, Country</p>
+            <p class="entry__text">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.</p>
+            <ul>
+              <li>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.</li>
+              <li>Itaque earum rerum hic tenetur a sapiente delectus ut aut reiciendis.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CONTACT
+       ================================================================ -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact__in">
+        <h2 class="label" id="contact-h">Contact</h2>
+        <a class="contact__mail" href="mailto:name@example.com">name@example.com</a>
+        <p class="contact__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <ul class="contact__links">
+          <li><a class="btn" href="#">Code repositories <span aria-hidden="true">↗</span></a></li>
+          <li><a class="btn" href="#">Project logs <span aria-hidden="true">↗</span></a></li>
+          <li><a class="btn" href="#">CV, PDF <span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>© 20XX Firstname Lastname · Text and images CC BY-SA 4.0</p>
+    <p>One HTML file · No scripts · No trackers · <a href="#">Source</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
