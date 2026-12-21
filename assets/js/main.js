@@ -218,169 +218,82 @@
   }
 
   /* ---------------------------------------------------------------------
-     Chart — frontier capability and the price of GPT-4-level output,
-     both indexed to GPT-4's launch (= 1×) on one log scale
+     Chart — the price of a fixed level of intelligence, in constant
+     dollars, against time since ChatGPT launched
      --------------------------------------------------------------------- */
   const PRICE_CHART = /*DATA*/{
-    "from": "2023-01-01",
+    "launch": "2022-11-30",
     "asOf": "2026-12-21",
-    "capLabel": "Length of task a frontier model can finish",
-    "priceLabel": "Price of GPT-4-level output",
-    "baseLabel": "GPT-4 launches, March 2023",
-    "summary": "Line chart, March 2023 to December 2026, both lines indexed to GPT-4's launch on a log scale. The length of task a frontier model can finish rose from about 4 minutes to about 40 hours, roughly 600 times longer. The lowest price for GPT-4-level output fell from $60 to $0.50 per million tokens, about 1/120 of the launch price; it reached $0.30 in August 2024 and has risen slightly since. Use the arrow keys to step through the data; a full table follows the chart.",
-    "note": "Both lines indexed to 14 March 2023 = 1×, log scale. Task length: METR 50% time horizon, record holder at each release. Price: lowest list price per 1M output tokens for a model at least as capable as the original GPT-4.",
-    "cap": [
-      {
-        "d": "2023-03-14",
-        "m": "GPT-4",
-        "v": 3.99
-      },
-      {
-        "d": "2023-11-06",
-        "m": "GPT-4 Turbo (preview)",
-        "v": 4.04
-      },
-      {
-        "d": "2024-05-13",
-        "m": "GPT-4o",
-        "v": 7.11
-      },
-      {
-        "d": "2024-06-20",
-        "m": "Claude 3.5 Sonnet",
-        "v": 11.4
-      },
-      {
-        "d": "2024-09-12",
-        "m": "o1-preview",
-        "v": 20.33
-      },
-      {
-        "d": "2024-10-22",
-        "m": "Claude 3.5 Sonnet (Oct)",
-        "v": 20.52
-      },
-      {
-        "d": "2024-12-05",
-        "m": "o1",
-        "v": 35.25
-      },
-      {
-        "d": "2025-02-24",
-        "m": "Claude 3.7 Sonnet",
-        "v": 60.39
-      },
-      {
-        "d": "2025-04-16",
-        "m": "o3",
-        "v": 119.73
-      },
-      {
-        "d": "2025-08-07",
-        "m": "GPT-5",
-        "v": 180.56
-      },
-      {
-        "d": "2025-11-18",
-        "m": "Gemini 3 Pro",
-        "v": 224.33
-      },
-      {
-        "d": "2025-11-24",
-        "m": "Claude Opus 4.5",
-        "v": 275.37
-      },
-      {
-        "d": "2025-12-11",
-        "m": "GPT-5.2",
-        "v": 352.25
-      },
-      {
-        "d": "2026-02-05",
-        "m": "Claude Opus 4.6",
-        "v": 384.05
-      },
-      {
-        "d": "2026-04-16",
-        "m": "Claude Opus 4.7",
-        "v": 502.97
-      },
-      {
-        "d": "2026-04-23",
-        "m": "GPT-5.5",
-        "v": 664.34
-      },
-      {
-        "d": "2026-05-28",
-        "m": "Claude Opus 4.8",
-        "v": 710.61
-      },
-      {
-        "d": "2026-06-09",
-        "m": "Claude Fable 5",
-        "v": 934.74
-      },
-      {
-        "d": "2026-07-24",
-        "m": "Claude Opus 5",
-        "v": 1194.81
-      },
-      {
-        "d": "2026-09-01",
-        "m": "Claude Fable 5.1",
-        "v": 1812.89
-      },
-      {
-        "d": "2026-09-03",
-        "m": "GPT-6 Astra",
-        "v": 2416.33
-      }
+    "baseMonth": "2026-11",
+    "title": "Price of intelligence · constant dollars per million output tokens",
+    "xTitle": "Years since ChatGPT launched",
+    "unitShort": "Nov 2026 dollars",
+    "summary": "Line chart of the price of a fixed level of intelligence, in November 2026 dollars per million output tokens, against years since ChatGPT launched on 30 November 2022. ChatGPT-level intelligence fell from about $23 to $0.50. GPT-4-level, launched March 2023, fell from about $67 to $0.50. GPT-5-level, launched August 2025, fell from about $10 to $0.50. The two older levels were cheaper in 2024 and 2025 and have risen slightly since. Use the arrow keys to step through the data; full tables follow the chart.",
+    "note": "Lowest list price for a model at or above each level, per 1M output tokens, from OpenAI, Google or Anthropic. Adjusted to November 2026 dollars with US CPI-U.",
+    "linMax": 70,
+    "linTicks": [
+      0,
+      20,
+      40,
+      60
     ],
-    "price": [
+    "logMin": 0.1,
+    "logMax": 100,
+    "logTicks": [
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "cpi": {"2022-11": 297.711, "2022-12": 296.797, "2023-01": 299.17, "2023-02": 300.84, "2023-03": 301.836, "2023-04": 303.363, "2023-05": 304.127, "2023-06": 305.109, "2023-07": 305.691, "2023-08": 307.026, "2023-09": 307.789, "2023-10": 307.671, "2023-11": 307.051, "2023-12": 306.746, "2024-01": 308.417, "2024-02": 310.326, "2024-03": 312.332, "2024-04": 313.548, "2024-05": 314.069, "2024-06": 314.175, "2024-07": 314.54, "2024-08": 314.796, "2024-09": 315.301, "2024-10": 315.664, "2024-11": 315.493, "2024-12": 315.605, "2025-01": 317.671, "2025-02": 319.082, "2025-03": 319.799, "2025-04": 320.795, "2025-05": 321.465, "2025-06": 322.561, "2025-07": 323.048, "2025-08": 323.976, "2025-09": 324.8, "2025-11": 324.122, "2025-12": 324.054, "2026-01": 325.252, "2026-02": 326.785, "2026-03": 330.213, "2026-04": 333.02, "2026-05": 335.123, "2026-06": 333.952, "2026-07": 333.918, "2026-08": 334.98, "2026-09": 336.94, "2026-10": 337.511, "2026-11": 336.04},
+    "tiers": [
       {
-        "d": "2023-03-14",
-        "m": "GPT-4",
-        "v": 60
+        "key": "gpt35",
+        "color": "t1",
+        "label": "ChatGPT-level intelligence",
+        "short": "ChatGPT-level",
+        "pts": [
+          { "d": "2022-11-30", "m": "GPT-3.5 (text-davinci-003)", "v": 20 },
+          { "d": "2023-03-01", "m": "GPT-3.5 Turbo", "v": 2 },
+          { "d": "2024-02-01", "m": "GPT-3.5 Turbo", "v": 1.5 },
+          { "d": "2024-03-13", "m": "Claude 3 Haiku", "v": 1.25 },
+          { "d": "2024-05-23", "m": "Gemini 1.5 Flash", "v": 1.05 },
+          { "d": "2024-07-18", "m": "GPT-4o mini", "v": 0.6 },
+          { "d": "2024-08-12", "m": "Gemini 1.5 Flash", "v": 0.3 },
+          { "d": "2024-10-03", "m": "Gemini 1.5 Flash-8B", "v": 0.15 },
+          { "d": "2025-09-29", "m": "Gemini 2.0 Flash-Lite", "v": 0.3 },
+          { "d": "2026-06-01", "m": "GPT-5 nano", "v": 0.4 },
+          { "d": "2026-12-11", "m": "GPT-6 Luna, Claude Haiku 5.5", "v": 0.5 }
+        ]
       },
       {
-        "d": "2023-11-06",
-        "m": "GPT-4 Turbo",
-        "v": 30
+        "key": "gpt4",
+        "color": "t2",
+        "label": "GPT-4-level intelligence",
+        "short": "GPT-4-level",
+        "pts": [
+          { "d": "2023-03-14", "m": "GPT-4", "v": 60 },
+          { "d": "2023-11-06", "m": "GPT-4 Turbo", "v": 30 },
+          { "d": "2024-05-13", "m": "GPT-4o", "v": 15 },
+          { "d": "2024-05-23", "m": "Gemini 1.5 Flash", "v": 1.05 },
+          { "d": "2024-07-18", "m": "GPT-4o mini", "v": 0.6 },
+          { "d": "2024-08-12", "m": "Gemini 1.5 Flash", "v": 0.3 },
+          { "d": "2025-09-29", "m": "Gemini 2.0 Flash-Lite", "v": 0.3 },
+          { "d": "2026-06-01", "m": "GPT-5 nano", "v": 0.4 },
+          { "d": "2026-12-11", "m": "GPT-6 Luna, Claude Haiku 5.5", "v": 0.5 }
+        ]
       },
       {
-        "d": "2024-05-13",
-        "m": "GPT-4o",
-        "v": 15
-      },
-      {
-        "d": "2024-05-23",
-        "m": "Gemini 1.5 Flash",
-        "v": 1.05
-      },
-      {
-        "d": "2024-07-18",
-        "m": "GPT-4o mini",
-        "v": 0.6
-      },
-      {
-        "d": "2024-08-12",
-        "m": "Gemini 1.5 Flash",
-        "v": 0.3
-      },
-      {
-        "d": "2025-09-29",
-        "m": "Gemini 2.0 Flash-Lite",
-        "v": 0.3
-      },
-      {
-        "d": "2026-06-01",
-        "m": "GPT-5 nano",
-        "v": 0.4
-      },
-      {
-        "d": "2026-12-11",
-        "m": "GPT-6 Luna, Claude Haiku 5.5",
-        "v": 0.5
+        "key": "gpt5",
+        "color": "t3",
+        "label": "GPT-5-level intelligence",
+        "short": "GPT-5-level",
+        "pts": [
+          { "d": "2025-08-07", "m": "GPT-5", "v": 10 },
+          { "d": "2025-12-17", "m": "Gemini 3 Flash (preview)", "v": 3 },
+          { "d": "2026-07-30", "m": "GPT-5.6 Luna", "v": 1.2 },
+          { "d": "2026-09-22", "m": "GPT-6 Luna", "v": 0.5 }
+        ]
       }
     ]
   }/*END*/;
@@ -388,32 +301,55 @@
   function buildPriceChart(host) {
     const D = PRICE_CHART;
     const T = (s) => Date.parse(`${s}T00:00:00Z`);
-    const x0 = T(D.from), x1 = T(D.asOf);
-    const mk = (arr) => arr.map((p) => ({ ...p, t: T(p.d), i: p.v / arr[0].v }));
-    const cap = mk(D.cap), pri = mk(D.price);
-    const hiDec = Math.ceil(Math.log10(cap[cap.length - 1].i) - 0.02);
-    const loDec = Math.floor(Math.log10(pri[pri.length - 1].i) + 0.02);
+    const x0 = T(D.launch), x1 = T(D.asOf);
+    const MONTH = (365.25 / 12) * 864e5;
 
-    const fmtDur = (min) => {
-      const total = Math.round(min);
-      if (total < 60) return `${total} min`;
-      const h = Math.floor(total / 60), m = total % 60;
-      if (h >= 48) return `${Math.round(min / 60)} hours`;
-      return m ? `${h} h ${m} min` : `${h} h`;
+    // Inflation adjustment: US CPI-U, re-based to D.baseMonth
+    const cpiKeys = Object.keys(D.cpi).sort();
+    const baseCpi = D.cpi[D.baseMonth];
+    const cpiAt = (t) => {
+      const d = new Date(t);
+      const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+      let use = cpiKeys[0];
+      for (const k of cpiKeys) { if (k <= key) use = k; else break; }
+      return D.cpi[use];
     };
-    const fmtUsd = (v) => `$${v >= 10 ? v.toFixed(0) : v.toFixed(2)}`;
-    const fmtUp = (i) => (i < 1.05 ? '1×' : `${i >= 10 ? Math.round(i).toLocaleString('en-US') : i.toFixed(1)}×`);
-    const fmtDown = (i) => (i > 0.999 ? '1×' : `1/${Math.round(1 / i).toLocaleString('en-US')}`);
-    const fmtDate = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const real = (v, t) => (v * baseCpi) / cpiAt(t);
 
-    // Chrome (HTML): legend, plot, tooltip
-    const mkDiv = (cls, parent, tag = 'div') => { const n = document.createElement(tag); n.className = cls; parent.appendChild(n); return n; };
+    const tiers = D.tiers.map((tier) => {
+      const pts = tier.pts.map((p) => ({ ...p, t: T(p.d) }));
+      pts.forEach((p) => { p.r = real(p.v, p.t); });
+      const listAt = (t) => { let r = null; for (const p of pts) { if (p.t <= t) r = p; else break; } return r; };
+      // A list price held flat still falls in real terms, so sample monthly
+      const times = pts.map((p) => p.t);
+      let c = new Date(pts[0].t);
+      c = Date.UTC(c.getUTCFullYear(), c.getUTCMonth() + 1, 1);
+      while (c < x1) { times.push(c); const n = new Date(c); c = Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1); }
+      times.push(x1);
+      const verts = Array.from(new Set(times)).sort((a, b) => a - b).map((t) => ({ t, r: real(listAt(t).v, t) }));
+      const at = (t) => { const p = listAt(t); return p ? { p, r: real(p.v, t) } : null; };
+      return { ...tier, pts, verts, at, end: verts[verts.length - 1].r };
+    });
+
+    const fmtUsd = (v) => `$${v >= 10 ? v.toFixed(0) : v.toFixed(2)}`;
+    const fmtDate = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const fmtSince = (t) => {
+      const mo = Math.round((t - x0) / MONTH);
+      if (mo <= 0) return 'Launch';
+      const y = Math.floor(mo / 12), r = mo % 12;
+      return `${y ? `${y} yr ` : ''}${r ? `${r} mo ` : ''}after ChatGPT`.replace('  ', ' ');
+    };
+
+    // Chrome (HTML): title, legend, plot, tooltip
+    const mkDiv = (cls, parent, tag = 'div') => { const n = document.createElement(tag); if (cls) n.className = cls; parent.appendChild(n); return n; };
     const wrap = mkDiv('pc', host);
+    mkDiv('pc__title', wrap, 'p').textContent = D.title;
     const legend = mkDiv('pc__legend', wrap, 'ul');
-    [['cap', D.capLabel], ['pri', D.priceLabel]].forEach(([k, label]) => {
-      const li = mkDiv(`pc__legend-item pc__legend-item--${k}`, legend, 'li');
-      mkDiv('pc__key', li, 'i');
-      li.appendChild(document.createTextNode(label));
+    tiers.forEach((tier) => {
+      const li = mkDiv('pc__legend-item', legend, 'li');
+      mkDiv('pc__key', li, 'i').style.background = `var(--${tier.color})`;
+      mkDiv('pc__legend-name', li, 'span').textContent = tier.label;
+      mkDiv('pc__legend-val', li, 'span').textContent = `${fmtUsd(tier.pts[0].r)} to ${fmtUsd(tier.end)}`;
     });
     const plot = mkDiv('pc__plot', wrap);
     plot.tabIndex = 0;
@@ -422,15 +358,15 @@
     const root = el('svg', { class: 'pc__svg', 'aria-hidden': 'true' }, plot);
     const tip = mkDiv('pc__tip', plot);
     tip.hidden = true;
-    const note = mkDiv('pc__note', wrap, 'p');
-    note.textContent = D.note;
+    mkDiv('pc__note', wrap, 'p').textContent = D.note;
 
-    let st = null;            // geometry of the current render
-    let prog = { cap: 0, pri: 0 };
+    let st = null;                        // geometry of the current render
+    let prog = tiers.map(() => 0);        // how much of each line is drawn
+    let k = 0;                            // 0 = linear dollar scale, 1 = log scale
     let hoverIdx = -1;
 
-    const snaps = Array.from(new Set(cap.map((p) => p.t).concat(pri.map((p) => p.t), [x1]))).sort((a, b) => a - b);
-    const at = (arr, t) => { let r = null; for (const p of arr) { if (p.t <= t) r = p; else break; } return r; };
+    const snaps = Array.from(new Set(tiers.flatMap((tier) => tier.pts.map((p) => p.t)).concat([x1]))).sort((a, b) => a - b);
+    const L = { lo: Math.log10(D.logMin), hi: Math.log10(D.logMax) };
 
     function render() {
       const W = plot.clientWidth, H = plot.clientHeight;
@@ -438,81 +374,78 @@
       while (root.firstChild) root.removeChild(root.firstChild);
       root.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const small = W < 560;
-      const m = { l: small ? 42 : 58, r: small ? 78 : 118, t: 14, b: 30 };
-      const px = (t) => m.l + ((t - x0) / (x1 - x0)) * (W - m.l - m.r);
-      const py = (i) => m.t + ((hiDec - Math.log10(i)) / (hiDec - loDec)) * (H - m.t - m.b);
-      const right = W - m.r;
+      const m = { l: small ? 40 : 50, r: small ? 58 : 84, t: 16, b: small ? 30 : 46 };
+      const right = W - m.r, bottom = H - m.b;
+      const px = (t) => m.l + ((t - x0) / (x1 - x0)) * (right - m.l);
+      const py = (v) => {
+        const lin = 1 - Math.min(v, D.linMax) / D.linMax;
+        const log = (L.hi - Math.log10(Math.max(v, D.logMin))) / (L.hi - L.lo);
+        return m.t + (lin * (1 - k) + log * k) * (bottom - m.t);
+      };
 
-      // Grid and axes
+      // Grid and axes: the linear ticks fade out as the log ticks fade in
       const grid = el('g', { class: 'pc__grid' }, root);
-      for (let dec = loDec; dec <= hiDec; dec++) {
-        const y = py(Math.pow(10, dec));
-        if (dec !== 0) el('line', { x1: m.l, y1: y, x2: right, y2: y }, grid);
-        const label = dec === 0 ? '1×' : dec > 0 ? `${Math.pow(10, dec).toLocaleString('en-US')}×` : `1/${Math.pow(10, -dec).toLocaleString('en-US')}`;
-        el('text', { class: 'pc__tick', x: m.l - 8, y: y + 3.5, 'text-anchor': 'end' }, root, label);
+      const ticks = (vals, alpha, fmt) => {
+        if (alpha < 0.02) return;
+        vals.forEach((v) => {
+          const y = py(v);
+          el('line', { x1: m.l, y1: y, x2: right, y2: y, opacity: alpha }, grid);
+          el('text', { class: 'pc__tick', x: m.l - 8, y: y + 3.5, 'text-anchor': 'end', opacity: alpha }, root, fmt(v));
+        });
+      };
+      ticks(D.linTicks, 1 - k, (v) => `$${v}`);
+      ticks(D.logTicks, k, (v) => `$${v < 1 ? v.toFixed(2) : v}`);
+      el('text', { class: 'pc__scale', x: right, y: m.t - 4, 'text-anchor': 'end', opacity: 1 - k }, root, 'Linear scale');
+      el('text', { class: 'pc__scale', x: right, y: m.t - 4, 'text-anchor': 'end', opacity: k }, root, 'Log scale');
+      for (let yr = 0; x0 + yr * 12 * MONTH <= x1; yr++) {
+        const x = px(x0 + yr * 12 * MONTH);
+        el('line', { x1: x, y1: m.t, x2: x, y2: bottom + 5 }, grid);
+        el('text', { class: 'pc__tick', x: x + (yr ? 0 : -2), y: bottom + 18, 'text-anchor': yr ? 'middle' : 'start' }, root, yr ? `${yr} yr` : 'Launch');
       }
-      const y0 = new Date(x0).getUTCFullYear();
-      for (let yr = y0; T(`${yr}-01-01`) <= x1; yr++) {
-        const x = px(Math.max(x0, T(`${yr}-01-01`)));
-        el('line', { x1: x, y1: m.t, x2: x, y2: H - m.b + 5 }, grid);
-        el('text', { class: 'pc__tick', x: x + 6, y: H - m.b + 18 }, root, String(yr));
-      }
-      const yb = py(1);
-      el('line', { class: 'pc__base', x1: m.l, y1: yb, x2: right, y2: yb }, root);
-      if (!small) el('text', { class: 'pc__base-label', x: px(cap[0].t) + 10, y: yb - 9 }, root, D.baseLabel);
+      if (!small) el('text', { class: 'pc__axis', x: right, y: bottom + 36, 'text-anchor': 'end' }, root, D.xTitle);
 
       // Series, each revealed left to right by its own clip
       const defs = el('defs', null, root);
-      const series = (key, pts, stepped) => {
-        const clip = el('rect', { x: 0, y: 0, width: 0, height: H }, el('clipPath', { id: `pc-clip-${key}` }, defs));
-        const g = el('g', { class: `pc__series pc__series--${key}`, 'clip-path': `url(#pc-clip-${key})` }, root);
-        let d = `M ${px(pts[0].t).toFixed(1)} ${py(pts[0].i).toFixed(1)}`;
-        for (let k = 1; k < pts.length; k++) {
-          d += stepped
-            ? ` H ${px(pts[k].t).toFixed(1)} V ${py(pts[k].i).toFixed(1)}`
-            : ` L ${px(pts[k].t).toFixed(1)} ${py(pts[k].i).toFixed(1)}`;
-        }
-        const endX = stepped ? px(x1) : px(pts[pts.length - 1].t);
-        if (stepped) d += ` H ${endX.toFixed(1)}`;
+      const series = tiers.map((tier, i) => {
+        const clip = el('rect', { x: 0, y: 0, width: 0, height: H }, el('clipPath', { id: `pc-clip-${i}` }, defs));
+        const g = el('g', { class: 'pc__series', 'clip-path': `url(#pc-clip-${i})`, style: `--c: var(--${tier.color})` }, root);
+        const v = tier.verts;
+        let d = `M ${px(v[0].t).toFixed(1)} ${py(v[0].r).toFixed(1)}`;
+        for (let j = 1; j < v.length; j++) d += ` H ${px(v[j].t).toFixed(1)} V ${py(v[j].r).toFixed(1)}`;
         el('path', { class: 'pc__line', d }, g);
-        pts.forEach((p) => el('circle', { class: 'pc__dot', cx: px(p.t), cy: py(p.i), r: small ? 3.4 : 4 }, g));
-        return { clip, start: px(pts[0].t) + 8, endX };
-      };
-      const sCap = series('cap', cap, false);
-      const sPri = series('pri', pri, true);
+        tier.pts.forEach((p) => el('circle', { class: 'pc__dot', cx: px(p.t), cy: py(p.r), r: small ? 3.2 : 4 }, g));
+        // Each line is named where it starts, since the ends converge
+        const lx = px(tier.pts[0].t), ly = py(tier.pts[0].r);
+        const start = el('text', { class: 'pc__start', x: lx + 9, y: ly - 9 }, root, tier.short);
+        return { clip, start, startX: lx + 8, endX: px(x1) };
+      });
 
-      // End labels: the value in text ink, the series named by the legend
-      const endLabel = (cls, y, lines) => {
-        const g = el('g', { class: `pc__end ${cls}` }, root);
-        lines.forEach((t, k) => el('text', { class: k ? 'pc__end-sub' : 'pc__end-val', x: right + 12, y: y + 4 + k * 15 }, g, t));
-        return g;
-      };
-      const lastCap = cap[cap.length - 1], lastPri = pri[pri.length - 1];
-      const eCap = endLabel('pc__end--cap', py(lastCap.i), [fmtDur(lastCap.v), `${fmtUp(lastCap.i)} longer`]);
-      const ePri = endLabel('pc__end--pri', py(lastPri.i) - 8, [`${fmtUsd(lastPri.v)} / 1M`, `${fmtDown(lastPri.i)} the price`]);
-      if (sCap.endX < right - 4) el('line', { class: 'pc__lead', x1: sCap.endX + 8, y1: py(lastCap.i), x2: right + 8, y2: py(lastCap.i) }, eCap);
+      // One value at the right edge: where the lowest line stands today
+      const low = tiers.reduce((a, b) => (b.end < a.end ? b : a));
+      const endG = el('g', { class: 'pc__end' }, root);
+      el('text', { class: 'pc__end-val', x: right + 10, y: py(low.end) - 3 }, endG, fmtUsd(low.end));
+      el('text', { class: 'pc__end-sub', x: right + 10, y: py(low.end) + 12 }, endG, 'today');
 
       // Hover layer
       const hov = el('g', { class: 'pc__hover', opacity: 0 }, root);
-      const cross = el('line', { class: 'pc__cross', y1: m.t, y2: H - m.b }, hov);
-      const ringCap = el('circle', { class: 'pc__ring pc__ring--cap', r: 6.5 }, hov);
-      const ringPri = el('circle', { class: 'pc__ring pc__ring--pri', r: 6.5 }, hov);
+      const cross = el('line', { class: 'pc__cross', y1: m.t, y2: bottom }, hov);
+      const rings = tiers.map((tier) => el('circle', { class: 'pc__ring', r: 6.5, style: `stroke: var(--${tier.color})` }, hov));
 
-      st = { W, H, m, px, py, right, sCap, sPri, eCap, ePri, hov, cross, ringCap, ringPri };
+      st = { W, H, m, px, py, series, endG, hov, cross, rings, lowIdx: tiers.indexOf(low) };
       applyProgress();
       if (hoverIdx >= 0) showAt(hoverIdx);
     }
 
     function applyProgress() {
       if (!st) return;
-      const set = (s, p, endG) => {
-        const wv = p <= 0 ? s.start : s.start + p * (s.endX + 10 - s.start);
+      st.series.forEach((s, i) => {
+        const p = prog[i];
+        const wv = p <= 0 ? 0 : s.startX + p * (s.endX + 10 - s.startX);
         s.clip.setAttribute('width', wv.toFixed(1));
         s.revealX = p >= 1 ? Infinity : wv;
-        endG.style.opacity = clamp((p - 0.92) / 0.08);
-      };
-      set(st.sCap, prog.cap, st.eCap);
-      set(st.sPri, prog.pri, st.ePri);
+        s.start.style.opacity = p > 0 ? 1 : 0;
+      });
+      st.endG.style.opacity = clamp((prog[st.lowIdx] - 0.92) / 0.08);
     }
 
     function hide() {
@@ -524,29 +457,22 @@
     function showAt(idx) {
       if (!st) return;
       const t = snaps[idx], x = st.px(t);
-      const c = x <= st.sCap.revealX + 1 ? at(cap, t) : null;
-      const p = x <= st.sPri.revealX + 1 ? at(pri, t) : null;
-      if (!c && !p) { hide(); return; }
+      const vals = tiers.map((tier, i) => (x <= st.series[i].revealX + 1 ? tier.at(t) : null));
+      if (!vals.some(Boolean)) { hide(); return; }
       hoverIdx = idx;
       st.hov.setAttribute('opacity', 1);
       st.cross.setAttribute('x1', x); st.cross.setAttribute('x2', x);
-      const ring = (node, pt, stepped) => {
-        node.style.display = pt ? '' : 'none';
-        if (pt) { node.setAttribute('cx', stepped ? x : st.px(pt.t)); node.setAttribute('cy', st.py(pt.i)); }
-      };
-      ring(st.ringCap, c && c.t === t ? c : null, false);
-      ring(st.ringPri, p, true);
-
       tip.textContent = '';
-      mkDiv('pc__tip-date', tip).textContent = fmtDate(t);
-      const row = (key, value, label) => {
-        const r = mkDiv(`pc__tip-row pc__tip-row--${key}`, tip);
-        mkDiv('pc__key', r, 'i');
-        mkDiv('pc__tip-val', r, 'strong').textContent = value;
-        mkDiv('pc__tip-label', r, 'span').textContent = label;
-      };
-      if (c) row('cap', fmtDur(c.v), `${c.m} · ${fmtUp(c.i)}`);
-      if (p) row('pri', `${fmtUsd(p.v)} per 1M`, `${p.m} · ${fmtDown(p.i)}`);
+      mkDiv('pc__tip-date', tip).textContent = `${fmtDate(t)} · ${fmtSince(t)}`;
+      vals.forEach((val, i) => {
+        st.rings[i].style.display = val ? '' : 'none';
+        if (!val) return;
+        st.rings[i].setAttribute('cx', x); st.rings[i].setAttribute('cy', st.py(val.r));
+        const r = mkDiv('pc__tip-row', tip);
+        mkDiv('pc__key', r, 'i').style.background = `var(--${tiers[i].color})`;
+        mkDiv('pc__tip-val', r, 'strong').textContent = `${fmtUsd(val.r)} · ${tiers[i].short}`;
+        mkDiv('pc__tip-label', r, 'span').textContent = `${val.p.m}, list price ${fmtUsd(val.p.v)}`;
+      });
       tip.hidden = false;
       const tw = tip.offsetWidth, flip = x + 14 + tw > st.W - 4;
       tip.style.left = `${Math.max(4, flip ? x - 14 - tw : x + 14)}px`;
@@ -557,7 +483,7 @@
       if (!st) return;
       const x = e.clientX - plot.getBoundingClientRect().left;
       let best = 0, bd = Infinity;
-      snaps.forEach((t, k) => { const dd = Math.abs(st.px(t) - x); if (dd < bd) { bd = dd; best = k; } });
+      snaps.forEach((t, j) => { const dd = Math.abs(st.px(t) - x); if (dd < bd) { bd = dd; best = j; } });
       showAt(best);
     });
     plot.addEventListener('pointerleave', hide);
@@ -580,26 +506,32 @@
       }).observe(plot);
     }
 
-    // The same figures as a table, for anyone who would rather read them
+    // The same figures as tables, for anyone who would rather read them
     const tableHost = $('#ask-table');
     if (tableHost) {
-      const table = (caption, heads, rows) => {
+      tiers.forEach((tier) => {
         const tb = mkDiv('pc-table', tableHost, 'table');
-        mkDiv('', tb, 'caption').textContent = caption;
+        mkDiv('', tb, 'caption').textContent = tier.label;
         const hr = mkDiv('', mkDiv('', tb, 'thead'), 'tr');
-        heads.forEach((h) => { const th = mkDiv('', hr, 'th'); th.scope = 'col'; th.textContent = h; });
+        ['From', 'Cheapest model at this level', 'List price', D.unitShort].forEach((h) => { const th = mkDiv('', hr, 'th'); th.scope = 'col'; th.textContent = h; });
         const body = mkDiv('', tb, 'tbody');
-        rows.forEach((r) => { const tr = mkDiv('', body, 'tr'); r.forEach((c) => { mkDiv('', tr, 'td').textContent = c; }); });
-      };
-      table(D.capLabel, ['Released', 'Model', 'Task length', 'vs. GPT-4'], cap.map((p) => [fmtDate(p.t), p.m, fmtDur(p.v), fmtUp(p.i)]));
-      table(D.priceLabel, ['From', 'Model', 'Per 1M output tokens', 'vs. GPT-4'], pri.map((p) => [fmtDate(p.t), p.m, fmtUsd(p.v), fmtDown(p.i)]));
+        tier.pts.forEach((p) => {
+          const tr = mkDiv('', body, 'tr');
+          [fmtDate(p.t), p.m, fmtUsd(p.v), fmtUsd(p.r)].forEach((c) => { mkDiv('', tr, 'td').textContent = c; });
+        });
+        const tr = mkDiv('', body, 'tr');
+        [`${fmtDate(x1)} (today)`, tier.pts[tier.pts.length - 1].m, fmtUsd(tier.pts[tier.pts.length - 1].v), fmtUsd(tier.end)].forEach((c) => { mkDiv('', tr, 'td').textContent = c; });
+      });
     }
 
+    const ease = (u) => u * u * (3 - 2 * u);
     return {
       step(n) { wrap.dataset.step = n; },
       progress(t) {
-        prog = { cap: clamp(t - 1), pri: clamp(t - 2) };
-        applyProgress();
+        // Step 1 draws the first line, step 2 the later ones, step 3 moves to a log scale
+        prog = tiers.map((tier, i) => (i === 0 ? clamp(t) : clamp((t - 1) * (tiers.length - 1) - (i - 1) * 0.6)));
+        const nk = ease(clamp((t - 2.05) / 0.8));
+        if (Math.abs(nk - k) > 0.003 || (nk !== k && (nk === 0 || nk === 1))) { k = nk; render(); } else applyProgress();
         if (hoverIdx >= 0) showAt(hoverIdx);
       },
     };

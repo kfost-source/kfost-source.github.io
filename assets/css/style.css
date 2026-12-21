@@ -990,8 +990,9 @@ html:not(.js) .bh .draw { stroke-dashoffset: 0; }
   --faint: rgba(236, 231, 219, 0.4);
   --line: rgba(236, 231, 219, 0.16);
   --accent: #f2b866;
-  --cap: #cf8c33;
-  --price: #4f9ee6;
+  --t1: #cf8c33;
+  --t2: #4f9ee6;
+  --t3: #c76aa8;
   position: relative;
   background: var(--bg);
   color: var(--fg);
@@ -1053,16 +1054,22 @@ html:not(.js) .aa .draw { stroke-dashoffset: 0; }
   line-height: 1.3;
 }
 .pc__legend-item { display: flex; align-items: center; gap: 9px; }
+.pc__legend-name { color: var(--fg); }
+.pc__legend-val { font-variant-numeric: tabular-nums; }
 .pc__key {
   flex: none;
   display: inline-block;
   width: 16px;
   height: 2px;
   border-radius: 1px;
-  background: var(--cap);
+  background: var(--t1);
 }
-.pc__legend-item--pri .pc__key,
-.pc__tip-row--pri .pc__key { background: var(--price); }
+.pc__title {
+  color: var(--faint);
+  font: 500 0.64rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 .pc__plot {
   position: relative;
   flex: 1 1 auto;
@@ -1079,22 +1086,31 @@ html:not(.js) .aa .draw { stroke-dashoffset: 0; }
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
-.pc__base { stroke: var(--muted); stroke-width: 1.5px; stroke-dasharray: 6 4; }
-.pc__base-label { fill: var(--muted); font: 400 11px var(--sans); }
+.pc__scale, .pc__axis {
+  fill: var(--faint);
+  font: 500 9.5px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pc__start {
+  fill: var(--fg);
+  font: 500 12px var(--sans);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: opacity 0.4s ease;
+}
 .pc__line { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
 .pc__dot { stroke: var(--bg); stroke-width: 2px; }
-.pc__series--cap .pc__line { stroke: var(--cap); }
-.pc__series--cap .pc__dot { fill: var(--cap); }
-.pc__series--pri .pc__line { stroke: var(--price); }
-.pc__series--pri .pc__dot { fill: var(--price); }
+.pc__series .pc__line { stroke: var(--c); }
+.pc__series .pc__dot { fill: var(--c); }
 .pc__end { transition: opacity 0.3s linear; }
 .pc__end-val { fill: var(--fg); font: 500 13px var(--sans); }
 .pc__end-sub { fill: var(--muted); font: 400 11px var(--sans); }
 .pc__lead { stroke: var(--fg); stroke-opacity: 0.3; stroke-width: 1px; }
 .pc__cross { stroke: var(--fg); stroke-opacity: 0.4; stroke-width: 1px; }
-.pc__ring { fill: none; stroke-width: 1.5px; }
-.pc__ring--cap { stroke: var(--cap); }
-.pc__ring--pri { stroke: var(--price); }
+.pc__ring { fill: var(--bg); fill-opacity: 0.6; stroke-width: 1.5px; }
 .pc__tip {
   position: absolute;
   z-index: 3;
@@ -1146,7 +1162,7 @@ html:not(.js) .aa .draw { stroke-dashoffset: 0; }
 .pc-data summary:hover { color: var(--fg); }
 .pc-data__tables {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: clamp(20px, 4vw, 56px);
   align-items: start;
   padding: 8px 0 26px;

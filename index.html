@@ -63,25 +63,25 @@
         <div class="how__steps">
           <header class="how__intro">
             <p class="chapter"><span class="chapter__no">00 · The evidence</span><span class="chapter__word">If</span></p>
-            <p class="how__sum">Two lines on one scale. One follows what the best models can do. The other follows what it costs to buy the ability GPT-4 had on the day it launched.</p>
+            <p class="how__sum">One measure: what it costs to buy a fixed level of intelligence, in today’s dollars, counted from the day ChatGPT launched.</p>
           </header>
 
           <article class="step" data-step="1">
-            <p class="step__no">March 2023</p>
-            <h3>The starting line</h3>
-            <p>GPT-4 arrives. Its output costs $60 per million tokens, and on METR’s tests it can finish a software task that would take a skilled person about four minutes. Both lines start here, at 1×.</p>
+            <p class="step__no">30 November 2022</p>
+            <h3>ChatGPT arrives</h3>
+            <p>On launch day, buying that level of intelligence from OpenAI cost $20 per million tokens of output, about $23 in today’s dollars. Three months later it cost a tenth of that. Within two years, less than a hundredth.</p>
           </article>
 
           <article class="step" data-step="2">
-            <p class="step__no">Capability</p>
-            <h3>What a frontier model can do</h3>
-            <p>By September 2026 the best model measured could finish tasks that take a person around forty hours: some six hundred times longer. Since 2024 that length has doubled about every three and a half months.</p>
+            <p class="step__no">Each new level</p>
+            <h3>Arrives expensive, then follows</h3>
+            <p>GPT-4 launched at three times that price and lost more than 99% of it in seventeen months. GPT-5 launched at $10, and a model that matches it now sells for fifty cents. Each new level of intelligence arrives expensive and takes the same path down.</p>
           </article>
 
           <article class="step" data-step="3">
-            <p class="step__no">Price</p>
-            <h3>What that first level now costs</h3>
-            <p>The ability GPT-4 launched with now sells for $0.50 per million tokens, less than a hundredth of its first price. Most of that fall came in the first eighteen months. The floor has held near there since, and has even edged up as the cheapest models were retired.</p>
+            <p class="step__no">Look closer</p>
+            <h3>Near zero is not zero</h3>
+            <p>Here are the same lines on a log scale. The floor sits at around fifty cents today. The older levels were cheaper still in 2024 and 2025, and have crept back up as the cheapest models were retired. What keeps changing is how much intelligence those fifty cents buy.</p>
           </article>
         </div>
       </section>
@@ -91,9 +91,10 @@
           <summary>Chart data and sources</summary>
           <div class="pc-data__tables" id="ask-table"></div>
           <div class="pc-data__notes" id="ask-notes">
-            <p><strong>Task length.</strong> METR’s 50% time horizon: the length of software task, measured by how long it takes a skilled person, that a model completes half the time. Each point is the model that held the record when it was released. Figures for GPT-4o, o1, GPT-5 and every model from Claude Opus 4.5 onward come from METR’s <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" rel="noopener">Q4 2026 capability update</a>; the other points come from its <a href="https://metr.org/time-horizons/" rel="noopener">Time Horizon 1.1 data</a>. The two sets agree closely where they overlap. The uncertainty on the newest models is very wide: METR’s 95% interval for the latest record runs from 13 hours to more than 2,600.</p>
-            <p><strong>Price.</strong> The lowest list price per million output tokens, standard tier, from OpenAI, Google or Anthropic, for a model on general sale that day which scores at or above the original GPT-4 on the LMArena text leaderboard and GPQA Diamond. Prices and retirement dates are from each company’s published pricing pages, launch notes and changelogs; the choice of models through 2024 follows <a href="https://epoch.ai/data-insights/llm-inference-price-trends" rel="noopener">Epoch AI’s price-trend analysis</a>. Two things are left out on purpose. Gemini 1.5 Flash-8B, at $0.15 from October 2024 to September 2025, only marginally matched GPT-4. Gemini 2.5 Flash-Lite, at $0.40, has been closed to new customers since September 2026.</p>
-            <p><strong>What this does not show.</strong> A list price per token is not the cost of a finished task: newer models spend reasoning tokens that are billed as output. And the price of the most capable model has not fallen at all. Compiled December 2026.</p>
+            <p><strong>What is plotted.</strong> For each level of intelligence, the lowest list price per million output tokens, standard tier, from OpenAI, Google or Anthropic, for a model on public sale that day which matches or beats a reference model. The references are GPT-3.5, the model family ChatGPT launched on; the original GPT-4; and GPT-5. Prices and retirement dates come from each company’s published pricing pages, launch notes and changelogs.</p>
+            <p><strong>Which models count.</strong> For GPT-5-level, a score at or above GPT-5’s on the <a href="https://epoch.ai/eci" rel="noopener">Epoch Capabilities Index</a>, cross-checked against the <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index" rel="noopener">Artificial Analysis Progress Index</a>. For GPT-4-level, a score at or above the original GPT-4 on the LMArena text leaderboard and GPQA Diamond, following <a href="https://epoch.ai/data-insights/llm-inference-price-trends" rel="noopener">Epoch AI’s price-trend analysis</a> through 2024. Some calls are judgement. Gemini 3 Flash, which sets the GPT-5-level price from December 2025, was sold at a list price but still labelled a preview. Gemini 1.5 Flash-8B is counted as ChatGPT-level but not GPT-4-level, which it only marginally matched. Gemini 2.5 Flash-Lite, at $0.40, has been closed to new customers since September 2026 and is not counted after that.</p>
+            <p><strong>Constant dollars.</strong> Every price is converted to November 2026 dollars, the latest month published, using the US Consumer Price Index for all urban consumers (<a href="https://www.bls.gov/cpi/" rel="noopener">Bureau of Labor Statistics</a>, series CUUR0000SA0). October 2025 was never published, so September’s figure stands in for it. The adjustment raises the oldest prices by about 13%.</p>
+            <p><strong>What this does not show.</strong> A list price per token is not the cost of a finished task: newer models spend reasoning tokens that are billed as output, and some of the lowest prices apply only below a prompt-length limit. And the price of the single most capable model on sale has stayed in the tens of dollars throughout. Compiled December 2026.</p>
           </div>
         </details>
       </div>
