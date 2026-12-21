@@ -912,7 +912,14 @@ svg { display: block; }
   .dg .lbl, .dg .dim, .dg [data-part="scale"] { display: none; }
 
   .beat { align-items: flex-end; margin-bottom: 40vh; padding-bottom: 9vh; }
-  .beat__copy { max-width: none; }
+  .beat__copy { position: relative; max-width: none; }
+  .beat__copy::before {
+    content: "";
+    position: absolute;
+    inset: -90px calc(var(--pad) * -1) -12vh;
+    z-index: -1;
+    background: linear-gradient(to bottom, transparent, rgba(5, 7, 12, 0.88) 34%);
+  }
   .light__step--left, .light__step--right { align-items: flex-end; padding-bottom: 9vh; }
   .light__step--left .light__copy, .light__step--right .light__copy { max-width: none; }
   .descent__line { padding: 74vh var(--pad) 0; text-align: center; }
