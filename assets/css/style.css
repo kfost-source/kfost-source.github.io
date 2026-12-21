@@ -332,6 +332,7 @@ svg { display: block; }
   font: italic 300 clamp(2.2rem, 4.4vw, 4.2rem) / 1 var(--serif);
   font-variation-settings: "opsz" 144;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 /* Title on the left, instrument on the right */
