@@ -186,6 +186,426 @@
   }
 
   /* ---------------------------------------------------------------------
+     Opening question — a curve settling toward zero
+     --------------------------------------------------------------------- */
+  function buildAskArt(host) {
+    const root = el('svg', { class: 'aa' }, host);
+    const draw = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h) return;
+      while (root.firstChild) root.removeChild(root.firstChild);
+      root.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const pad = Math.max(20, Math.min(56, w * 0.04));
+      const y0 = Math.round(h * (w < 700 ? 0.46 : 0.4)), top = Math.max(84, h * 0.1);
+      let d = '';
+      for (let i = 0; i <= 120; i++) {
+        const u = i / 120;
+        const x = pad + u * (w - pad * 2);
+        const y = y0 - 3 - (y0 - 3 - top) * Math.exp(-5.2 * u);
+        d += `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)} `;
+      }
+      el('line', { class: 'aa__zero', x1: pad, y1: y0, x2: w - pad, y2: y0 }, root);
+      el('path', { class: 'aa__glow draw', d, pathLength: 1 }, root);
+      el('path', { class: 'aa__curve draw', d, pathLength: 1 }, root);
+      el('text', { class: 'aa__label', x: pad, y: y0 + 18 }, root, '0');
+    };
+    draw();
+    let rt = 0, lw = host.clientWidth;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { if (host.clientWidth !== lw) { lw = host.clientWidth; draw(); } }, 150);
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Chart — frontier capability and the price of GPT-4-level output,
+     both indexed to GPT-4's launch (= 1×) on one log scale
+     --------------------------------------------------------------------- */
+  const PRICE_CHART = /*DATA*/{
+    "from": "2023-01-01",
+    "asOf": "2026-12-21",
+    "capLabel": "Length of task a frontier model can finish",
+    "priceLabel": "Price of GPT-4-level output",
+    "baseLabel": "GPT-4 launches, March 2023",
+    "summary": "Line chart, March 2023 to December 2026, both lines indexed to GPT-4's launch on a log scale. The length of task a frontier model can finish rose from about 4 minutes to about 40 hours, roughly 600 times longer. The lowest price for GPT-4-level output fell from $60 to $0.50 per million tokens, about 1/120 of the launch price; it reached $0.30 in August 2024 and has risen slightly since. Use the arrow keys to step through the data; a full table follows the chart.",
+    "note": "Both lines indexed to 14 March 2023 = 1×, log scale. Task length: METR 50% time horizon, record holder at each release. Price: lowest list price per 1M output tokens for a model at least as capable as the original GPT-4.",
+    "cap": [
+      {
+        "d": "2023-03-14",
+        "m": "GPT-4",
+        "v": 3.99
+      },
+      {
+        "d": "2023-11-06",
+        "m": "GPT-4 Turbo (preview)",
+        "v": 4.04
+      },
+      {
+        "d": "2024-05-13",
+        "m": "GPT-4o",
+        "v": 7.11
+      },
+      {
+        "d": "2024-06-20",
+        "m": "Claude 3.5 Sonnet",
+        "v": 11.4
+      },
+      {
+        "d": "2024-09-12",
+        "m": "o1-preview",
+        "v": 20.33
+      },
+      {
+        "d": "2024-10-22",
+        "m": "Claude 3.5 Sonnet (Oct)",
+        "v": 20.52
+      },
+      {
+        "d": "2024-12-05",
+        "m": "o1",
+        "v": 35.25
+      },
+      {
+        "d": "2025-02-24",
+        "m": "Claude 3.7 Sonnet",
+        "v": 60.39
+      },
+      {
+        "d": "2025-04-16",
+        "m": "o3",
+        "v": 119.73
+      },
+      {
+        "d": "2025-08-07",
+        "m": "GPT-5",
+        "v": 180.56
+      },
+      {
+        "d": "2025-11-18",
+        "m": "Gemini 3 Pro",
+        "v": 224.33
+      },
+      {
+        "d": "2025-11-24",
+        "m": "Claude Opus 4.5",
+        "v": 275.37
+      },
+      {
+        "d": "2025-12-11",
+        "m": "GPT-5.2",
+        "v": 352.25
+      },
+      {
+        "d": "2026-02-05",
+        "m": "Claude Opus 4.6",
+        "v": 384.05
+      },
+      {
+        "d": "2026-04-16",
+        "m": "Claude Opus 4.7",
+        "v": 502.97
+      },
+      {
+        "d": "2026-04-23",
+        "m": "GPT-5.5",
+        "v": 664.34
+      },
+      {
+        "d": "2026-05-28",
+        "m": "Claude Opus 4.8",
+        "v": 710.61
+      },
+      {
+        "d": "2026-06-09",
+        "m": "Claude Fable 5",
+        "v": 934.74
+      },
+      {
+        "d": "2026-07-24",
+        "m": "Claude Opus 5",
+        "v": 1194.81
+      },
+      {
+        "d": "2026-09-01",
+        "m": "Claude Fable 5.1",
+        "v": 1812.89
+      },
+      {
+        "d": "2026-09-03",
+        "m": "GPT-6 Astra",
+        "v": 2416.33
+      }
+    ],
+    "price": [
+      {
+        "d": "2023-03-14",
+        "m": "GPT-4",
+        "v": 60
+      },
+      {
+        "d": "2023-11-06",
+        "m": "GPT-4 Turbo",
+        "v": 30
+      },
+      {
+        "d": "2024-05-13",
+        "m": "GPT-4o",
+        "v": 15
+      },
+      {
+        "d": "2024-05-23",
+        "m": "Gemini 1.5 Flash",
+        "v": 1.05
+      },
+      {
+        "d": "2024-07-18",
+        "m": "GPT-4o mini",
+        "v": 0.6
+      },
+      {
+        "d": "2024-08-12",
+        "m": "Gemini 1.5 Flash",
+        "v": 0.3
+      },
+      {
+        "d": "2025-09-29",
+        "m": "Gemini 2.0 Flash-Lite",
+        "v": 0.3
+      },
+      {
+        "d": "2026-06-01",
+        "m": "GPT-5 nano",
+        "v": 0.4
+      },
+      {
+        "d": "2026-12-11",
+        "m": "GPT-6 Luna, Claude Haiku 5.5",
+        "v": 0.5
+      }
+    ]
+  }/*END*/;
+
+  function buildPriceChart(host) {
+    const D = PRICE_CHART;
+    const T = (s) => Date.parse(`${s}T00:00:00Z`);
+    const x0 = T(D.from), x1 = T(D.asOf);
+    const mk = (arr) => arr.map((p) => ({ ...p, t: T(p.d), i: p.v / arr[0].v }));
+    const cap = mk(D.cap), pri = mk(D.price);
+    const hiDec = Math.ceil(Math.log10(cap[cap.length - 1].i) - 0.02);
+    const loDec = Math.floor(Math.log10(pri[pri.length - 1].i) + 0.02);
+
+    const fmtDur = (min) => {
+      const total = Math.round(min);
+      if (total < 60) return `${total} min`;
+      const h = Math.floor(total / 60), m = total % 60;
+      if (h >= 48) return `${Math.round(min / 60)} hours`;
+      return m ? `${h} h ${m} min` : `${h} h`;
+    };
+    const fmtUsd = (v) => `$${v >= 10 ? v.toFixed(0) : v.toFixed(2)}`;
+    const fmtUp = (i) => (i < 1.05 ? '1×' : `${i >= 10 ? Math.round(i).toLocaleString('en-US') : i.toFixed(1)}×`);
+    const fmtDown = (i) => (i > 0.999 ? '1×' : `1/${Math.round(1 / i).toLocaleString('en-US')}`);
+    const fmtDate = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+    // Chrome (HTML): legend, plot, tooltip
+    const mkDiv = (cls, parent, tag = 'div') => { const n = document.createElement(tag); n.className = cls; parent.appendChild(n); return n; };
+    const wrap = mkDiv('pc', host);
+    const legend = mkDiv('pc__legend', wrap, 'ul');
+    [['cap', D.capLabel], ['pri', D.priceLabel]].forEach(([k, label]) => {
+      const li = mkDiv(`pc__legend-item pc__legend-item--${k}`, legend, 'li');
+      mkDiv('pc__key', li, 'i');
+      li.appendChild(document.createTextNode(label));
+    });
+    const plot = mkDiv('pc__plot', wrap);
+    plot.tabIndex = 0;
+    plot.setAttribute('role', 'img');
+    plot.setAttribute('aria-label', D.summary);
+    const root = el('svg', { class: 'pc__svg', 'aria-hidden': 'true' }, plot);
+    const tip = mkDiv('pc__tip', plot);
+    tip.hidden = true;
+    const note = mkDiv('pc__note', wrap, 'p');
+    note.textContent = D.note;
+
+    let st = null;            // geometry of the current render
+    let prog = { cap: 0, pri: 0 };
+    let hoverIdx = -1;
+
+    const snaps = Array.from(new Set(cap.map((p) => p.t).concat(pri.map((p) => p.t), [x1]))).sort((a, b) => a - b);
+    const at = (arr, t) => { let r = null; for (const p of arr) { if (p.t <= t) r = p; else break; } return r; };
+
+    function render() {
+      const W = plot.clientWidth, H = plot.clientHeight;
+      if (!W || !H) return;
+      while (root.firstChild) root.removeChild(root.firstChild);
+      root.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const small = W < 560;
+      const m = { l: small ? 42 : 58, r: small ? 78 : 118, t: 14, b: 30 };
+      const px = (t) => m.l + ((t - x0) / (x1 - x0)) * (W - m.l - m.r);
+      const py = (i) => m.t + ((hiDec - Math.log10(i)) / (hiDec - loDec)) * (H - m.t - m.b);
+      const right = W - m.r;
+
+      // Grid and axes
+      const grid = el('g', { class: 'pc__grid' }, root);
+      for (let dec = loDec; dec <= hiDec; dec++) {
+        const y = py(Math.pow(10, dec));
+        if (dec !== 0) el('line', { x1: m.l, y1: y, x2: right, y2: y }, grid);
+        const label = dec === 0 ? '1×' : dec > 0 ? `${Math.pow(10, dec).toLocaleString('en-US')}×` : `1/${Math.pow(10, -dec).toLocaleString('en-US')}`;
+        el('text', { class: 'pc__tick', x: m.l - 8, y: y + 3.5, 'text-anchor': 'end' }, root, label);
+      }
+      const y0 = new Date(x0).getUTCFullYear();
+      for (let yr = y0; T(`${yr}-01-01`) <= x1; yr++) {
+        const x = px(Math.max(x0, T(`${yr}-01-01`)));
+        el('line', { x1: x, y1: m.t, x2: x, y2: H - m.b + 5 }, grid);
+        el('text', { class: 'pc__tick', x: x + 6, y: H - m.b + 18 }, root, String(yr));
+      }
+      const yb = py(1);
+      el('line', { class: 'pc__base', x1: m.l, y1: yb, x2: right, y2: yb }, root);
+      if (!small) el('text', { class: 'pc__base-label', x: px(cap[0].t) + 10, y: yb - 9 }, root, D.baseLabel);
+
+      // Series, each revealed left to right by its own clip
+      const defs = el('defs', null, root);
+      const series = (key, pts, stepped) => {
+        const clip = el('rect', { x: 0, y: 0, width: 0, height: H }, el('clipPath', { id: `pc-clip-${key}` }, defs));
+        const g = el('g', { class: `pc__series pc__series--${key}`, 'clip-path': `url(#pc-clip-${key})` }, root);
+        let d = `M ${px(pts[0].t).toFixed(1)} ${py(pts[0].i).toFixed(1)}`;
+        for (let k = 1; k < pts.length; k++) {
+          d += stepped
+            ? ` H ${px(pts[k].t).toFixed(1)} V ${py(pts[k].i).toFixed(1)}`
+            : ` L ${px(pts[k].t).toFixed(1)} ${py(pts[k].i).toFixed(1)}`;
+        }
+        const endX = stepped ? px(x1) : px(pts[pts.length - 1].t);
+        if (stepped) d += ` H ${endX.toFixed(1)}`;
+        el('path', { class: 'pc__line', d }, g);
+        pts.forEach((p) => el('circle', { class: 'pc__dot', cx: px(p.t), cy: py(p.i), r: small ? 3.4 : 4 }, g));
+        return { clip, start: px(pts[0].t) + 8, endX };
+      };
+      const sCap = series('cap', cap, false);
+      const sPri = series('pri', pri, true);
+
+      // End labels: the value in text ink, the series named by the legend
+      const endLabel = (cls, y, lines) => {
+        const g = el('g', { class: `pc__end ${cls}` }, root);
+        lines.forEach((t, k) => el('text', { class: k ? 'pc__end-sub' : 'pc__end-val', x: right + 12, y: y + 4 + k * 15 }, g, t));
+        return g;
+      };
+      const lastCap = cap[cap.length - 1], lastPri = pri[pri.length - 1];
+      const eCap = endLabel('pc__end--cap', py(lastCap.i), [fmtDur(lastCap.v), `${fmtUp(lastCap.i)} longer`]);
+      const ePri = endLabel('pc__end--pri', py(lastPri.i) - 8, [`${fmtUsd(lastPri.v)} / 1M`, `${fmtDown(lastPri.i)} the price`]);
+      if (sCap.endX < right - 4) el('line', { class: 'pc__lead', x1: sCap.endX + 8, y1: py(lastCap.i), x2: right + 8, y2: py(lastCap.i) }, eCap);
+
+      // Hover layer
+      const hov = el('g', { class: 'pc__hover', opacity: 0 }, root);
+      const cross = el('line', { class: 'pc__cross', y1: m.t, y2: H - m.b }, hov);
+      const ringCap = el('circle', { class: 'pc__ring pc__ring--cap', r: 6.5 }, hov);
+      const ringPri = el('circle', { class: 'pc__ring pc__ring--pri', r: 6.5 }, hov);
+
+      st = { W, H, m, px, py, right, sCap, sPri, eCap, ePri, hov, cross, ringCap, ringPri };
+      applyProgress();
+      if (hoverIdx >= 0) showAt(hoverIdx);
+    }
+
+    function applyProgress() {
+      if (!st) return;
+      const set = (s, p, endG) => {
+        const wv = p <= 0 ? s.start : s.start + p * (s.endX + 10 - s.start);
+        s.clip.setAttribute('width', wv.toFixed(1));
+        s.revealX = p >= 1 ? Infinity : wv;
+        endG.style.opacity = clamp((p - 0.92) / 0.08);
+      };
+      set(st.sCap, prog.cap, st.eCap);
+      set(st.sPri, prog.pri, st.ePri);
+    }
+
+    function hide() {
+      hoverIdx = -1;
+      tip.hidden = true;
+      if (st) st.hov.setAttribute('opacity', 0);
+    }
+
+    function showAt(idx) {
+      if (!st) return;
+      const t = snaps[idx], x = st.px(t);
+      const c = x <= st.sCap.revealX + 1 ? at(cap, t) : null;
+      const p = x <= st.sPri.revealX + 1 ? at(pri, t) : null;
+      if (!c && !p) { hide(); return; }
+      hoverIdx = idx;
+      st.hov.setAttribute('opacity', 1);
+      st.cross.setAttribute('x1', x); st.cross.setAttribute('x2', x);
+      const ring = (node, pt, stepped) => {
+        node.style.display = pt ? '' : 'none';
+        if (pt) { node.setAttribute('cx', stepped ? x : st.px(pt.t)); node.setAttribute('cy', st.py(pt.i)); }
+      };
+      ring(st.ringCap, c && c.t === t ? c : null, false);
+      ring(st.ringPri, p, true);
+
+      tip.textContent = '';
+      mkDiv('pc__tip-date', tip).textContent = fmtDate(t);
+      const row = (key, value, label) => {
+        const r = mkDiv(`pc__tip-row pc__tip-row--${key}`, tip);
+        mkDiv('pc__key', r, 'i');
+        mkDiv('pc__tip-val', r, 'strong').textContent = value;
+        mkDiv('pc__tip-label', r, 'span').textContent = label;
+      };
+      if (c) row('cap', fmtDur(c.v), `${c.m} · ${fmtUp(c.i)}`);
+      if (p) row('pri', `${fmtUsd(p.v)} per 1M`, `${p.m} · ${fmtDown(p.i)}`);
+      tip.hidden = false;
+      const tw = tip.offsetWidth, flip = x + 14 + tw > st.W - 4;
+      tip.style.left = `${Math.max(4, flip ? x - 14 - tw : x + 14)}px`;
+      tip.style.top = `${st.m.t + 4}px`;
+    }
+
+    plot.addEventListener('pointermove', (e) => {
+      if (!st) return;
+      const x = e.clientX - plot.getBoundingClientRect().left;
+      let best = 0, bd = Infinity;
+      snaps.forEach((t, k) => { const dd = Math.abs(st.px(t) - x); if (dd < bd) { bd = dd; best = k; } });
+      showAt(best);
+    });
+    plot.addEventListener('pointerleave', hide);
+    plot.addEventListener('focus', () => { if (hoverIdx < 0) showAt(snaps.length - 1); });
+    plot.addEventListener('blur', hide);
+    plot.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const cur = hoverIdx < 0 ? snaps.length - 1 : hoverIdx;
+      showAt(clamp(cur + (e.key === 'ArrowLeft' ? -1 : 1), 0, snaps.length - 1));
+    });
+
+    render();
+    if ('ResizeObserver' in window) {
+      let lw = plot.clientWidth, lh = plot.clientHeight;
+      new ResizeObserver(() => {
+        if (plot.clientWidth === lw && plot.clientHeight === lh) return;
+        lw = plot.clientWidth; lh = plot.clientHeight;
+        render();
+      }).observe(plot);
+    }
+
+    // The same figures as a table, for anyone who would rather read them
+    const tableHost = $('#ask-table');
+    if (tableHost) {
+      const table = (caption, heads, rows) => {
+        const tb = mkDiv('pc-table', tableHost, 'table');
+        mkDiv('', tb, 'caption').textContent = caption;
+        const hr = mkDiv('', mkDiv('', tb, 'thead'), 'tr');
+        heads.forEach((h) => { const th = mkDiv('', hr, 'th'); th.scope = 'col'; th.textContent = h; });
+        const body = mkDiv('', tb, 'tbody');
+        rows.forEach((r) => { const tr = mkDiv('', body, 'tr'); r.forEach((c) => { mkDiv('', tr, 'td').textContent = c; }); });
+      };
+      table(D.capLabel, ['Released', 'Model', 'Task length', 'vs. GPT-4'], cap.map((p) => [fmtDate(p.t), p.m, fmtDur(p.v), fmtUp(p.i)]));
+      table(D.priceLabel, ['From', 'Model', 'Per 1M output tokens', 'vs. GPT-4'], pri.map((p) => [fmtDate(p.t), p.m, fmtUsd(p.v), fmtDown(p.i)]));
+    }
+
+    return {
+      step(n) { wrap.dataset.step = n; },
+      progress(t) {
+        prog = { cap: clamp(t - 1), pri: clamp(t - 2) };
+        applyProgress();
+        if (hoverIdx >= 0) showAt(hoverIdx);
+      },
+    };
+  }
+
+  /* ---------------------------------------------------------------------
      Hero art — binoscope, seen from the front
      --------------------------------------------------------------------- */
   function buildBinoHero(host) {
@@ -718,6 +1138,8 @@
      --------------------------------------------------------------------- */
   function boot() {
     const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
+    safe(() => buildAskArt($('#ask-art')));
+    safe(() => scrolly($('#ask-chart'), buildPriceChart($('#ask-figure'))));
     safe(() => buildBinoHero($('#bino-hero')));
     safe(() => buildDoseHero($('#dose-hero')));
     safe(() => scrolly($('#bino-how'), buildBinoDiagram($('#bino-diagram'))));

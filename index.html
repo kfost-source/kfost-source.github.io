@@ -36,6 +36,99 @@
     <h1 class="sr-only">Two engineered prototypes: the 16-inch Gregorian Binoscope and the Nutrient Dosing Machine</h1>
 
     <!-- ============================================================
+         PROLOGUE — the question that the two projects answer
+         ============================================================ -->
+    <section class="prologue" id="question" aria-label="An opening question">
+      <header class="plate plate--ask">
+        <div class="plate__art" id="ask-art" aria-hidden="true"></div>
+
+        <div class="plate__foot">
+          <div>
+            <p class="ask__eyebrow">A question, before the work</p>
+            <h2 class="plate__title">
+              <span class="line"><span>If the price of</span></span>
+              <span class="line"><span>intelligence is</span></span>
+              <span class="line"><span><em>approaching zero,</em></span></span>
+            </h2>
+          </div>
+        </div>
+
+        <a class="plate__cue" href="#ask-chart" aria-label="Scroll to the evidence"><span>Scroll</span><i></i></a>
+      </header>
+
+      <section class="how" id="ask-chart">
+        <div class="how__stage">
+          <div class="how__figure" id="ask-figure"></div>
+        </div>
+        <div class="how__steps">
+          <header class="how__intro">
+            <p class="chapter"><span class="chapter__no">00 · The evidence</span><span class="chapter__word">If</span></p>
+            <p class="how__sum">Two lines on one scale. One follows what the best models can do. The other follows what it costs to buy the ability GPT-4 had on the day it launched.</p>
+          </header>
+
+          <article class="step" data-step="1">
+            <p class="step__no">March 2023</p>
+            <h3>The starting line</h3>
+            <p>GPT-4 arrives. Its output costs $60 per million tokens, and on METR’s tests it can finish a software task that would take a skilled person about four minutes. Both lines start here, at 1×.</p>
+          </article>
+
+          <article class="step" data-step="2">
+            <p class="step__no">Capability</p>
+            <h3>What a frontier model can do</h3>
+            <p>By September 2026 the best model measured could finish tasks that take a person around forty hours: some six hundred times longer. Since 2024 that length has doubled about every three and a half months.</p>
+          </article>
+
+          <article class="step" data-step="3">
+            <p class="step__no">Price</p>
+            <h3>What that first level now costs</h3>
+            <p>The ability GPT-4 launched with now sells for $0.50 per million tokens, less than a hundredth of its first price. Most of that fall came in the first eighteen months. The floor has held near there since, and has even edged up as the cheapest models were retired.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="ask-sources">
+        <details class="pc-data">
+          <summary>Chart data and sources</summary>
+          <div class="pc-data__tables" id="ask-table"></div>
+          <div class="pc-data__notes" id="ask-notes">
+            <p><strong>Task length.</strong> METR’s 50% time horizon: the length of software task, measured by how long it takes a skilled person, that a model completes half the time. Each point is the model that held the record when it was released. Figures for GPT-4o, o1, GPT-5 and every model from Claude Opus 4.5 onward come from METR’s <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" rel="noopener">Q4 2026 capability update</a>; the other points come from its <a href="https://metr.org/time-horizons/" rel="noopener">Time Horizon 1.1 data</a>. The two sets agree closely where they overlap. The uncertainty on the newest models is very wide: METR’s 95% interval for the latest record runs from 13 hours to more than 2,600.</p>
+            <p><strong>Price.</strong> The lowest list price per million output tokens, standard tier, from OpenAI, Google or Anthropic, for a model on general sale that day which scores at or above the original GPT-4 on the LMArena text leaderboard and GPQA Diamond. Prices and retirement dates are from each company’s published pricing pages, launch notes and changelogs; the choice of models through 2024 follows <a href="https://epoch.ai/data-insights/llm-inference-price-trends" rel="noopener">Epoch AI’s price-trend analysis</a>. Two things are left out on purpose. Gemini 1.5 Flash-8B, at $0.15 from October 2024 to September 2025, only marginally matched GPT-4. Gemini 2.5 Flash-Lite, at $0.40, has been closed to new customers since September 2026.</p>
+            <p><strong>What this does not show.</strong> A list price per token is not the cost of a finished task: newer models spend reasoning tokens that are billed as output. And the price of the most capable model has not fallen at all. Compiled December 2026.</p>
+          </div>
+        </details>
+      </div>
+
+      <section class="why">
+        <p class="chapter"><span class="chapter__no">00 · I</span><span class="chapter__word">Mind</span></p>
+        <div class="why__body">
+          <p class="lit ask-q">Then what is our own worth?</p>
+          <p class="lit">The mind has always been our principal instrument of advancement. Now it asks something of us in return: to rekindle what it means to be human. And humility, held in common, becomes less a virtue than a necessity.</p>
+        </div>
+      </section>
+
+      <section class="why">
+        <p class="chapter"><span class="chapter__no">00 · II</span><span class="chapter__word">Cosmos</span></p>
+        <div class="why__body">
+          <p class="lit">Which is why we must see with our own eyes what the cosmos is made of, so we do not forget where we came from.</p>
+        </div>
+      </section>
+
+      <section class="why">
+        <p class="chapter"><span class="chapter__no">00 · III</span><span class="chapter__word">Earth</span></p>
+        <div class="why__body">
+          <p class="lit">And in the same breath, we can ask how the advances in automation might serve the way we live down here on Earth. Beginning with the plainest freedom of all: never having to wonder whether there will be food on the table.</p>
+        </div>
+      </section>
+
+      <section class="why">
+        <p class="chapter"><span class="chapter__no">00 · IV</span><span class="chapter__word">Open</span></p>
+        <div class="why__body">
+          <p class="lit">Which is why I have chosen to open-source, completely, two projects that share this aim: to better know thyself by seeing the cosmos, and to find a shared purpose down on Earth in the advent of off-grid, automated, green living spaces.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
          PROJECT 01 — THE 16″ GREGORIAN BINOSCOPE
          ============================================================ -->
     <article class="project project--bino" id="binoscope">
