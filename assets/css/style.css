@@ -852,6 +852,19 @@ svg { display: block; }
   transition: transform 0.6s var(--ease);
 }
 .card:hover .card__plate span { transform: translateY(-4px) scale(1.04); }
+.card__plate--pic { background: #fff; color: inherit; text-decoration: none; }
+.card__plate--pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  object-fit: contain;
+  transition: transform 0.6s var(--ease);
+}
+a.card__plate--pic img { padding-bottom: 46px; }
+.card:hover .card__plate--pic img { transform: scale(1.04); }
+.card__plate .card__open { position: absolute; right: 10px; bottom: 10px; font-size: 0.62rem; letter-spacing: 0.06em; }
 .card__body {
   display: flex;
   flex-direction: column;
