@@ -284,6 +284,48 @@ svg { display: block; }
 .light__step--right { justify-content: flex-end; }
 .light__step--left .light__copy, .light__step--right .light__copy { max-width: 25rem; }
 .light__copy .how__sum { margin-top: 24px; }
+.plate__link { margin-top: 18px; font-size: 0.94rem; }
+.plate__link a { padding-bottom: 3px; text-decoration: none; border-bottom: 1px solid var(--accent); }
+.plate__link a:hover { color: var(--accent); }
+.source {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(72px, 14vh, 140px);
+}
+.source h3 {
+  margin: 16px 0 18px;
+  font: 300 clamp(2.2rem, 4.3vw, 4.1rem) / 1 var(--serif);
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.03em;
+}
+.source__lead > p:not(.step__no) { max-width: 26rem; color: var(--muted); font-size: 1.08rem; }
+.source__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--night);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.source__btn:hover { background: var(--accent); }
+.source__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(18px, 3vw, 40px); align-content: start; }
+.source__list a {
+  display: block;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: border-color 0.3s ease;
+}
+.source__list a:hover { border-color: var(--accent); }
+.source__list strong { display: block; font-weight: 500; }
+.source__list span { color: var(--muted); font-size: 0.92rem; }
 .descent { height: 460vh; }
 .descent__line {
   padding: 30vh var(--pad) 0 66vw;
@@ -960,6 +1002,7 @@ a.card__plate--pic img { padding-bottom: 46px; }
   .step.is-active::before { transform: scaleY(1); }
   .step:last-child { margin-bottom: 0; }
 
+  .source { grid-template-columns: 1fr; }
   .sheet__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet__cell--title { grid-row: auto; min-height: 150px; }
 
