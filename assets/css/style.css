@@ -972,14 +972,14 @@ a.card__plate--pic img { padding-bottom: 46px; }
   .beat__copy::before {
     content: "";
     position: absolute;
-    inset: -90px calc(var(--pad) * -1) -12vh;
+    inset: -100px calc(var(--pad) * -1);
     z-index: -1;
-    background: linear-gradient(to bottom, transparent, rgba(5, 7, 12, 0.88) 34%);
+    background: linear-gradient(to bottom, transparent, rgba(5, 7, 12, 0.3) 10%, rgba(5, 7, 12, 0.88) 28%, rgba(5, 7, 12, 0.88) 70%, rgba(5, 7, 12, 0.3) 89%, transparent);
   }
   .light__step--left, .light__step--right { align-items: flex-end; padding-bottom: 9vh; }
   .light__step--left .light__copy, .light__step--right .light__copy { max-width: none; }
   .descent__line { padding: 74vh var(--pad) 0; text-align: center; }
-  .light__copy::before { inset: -70px calc(var(--pad) * -1) -90px; background: linear-gradient(to bottom, transparent, rgba(5, 7, 12, 0.9) 30%); }
+  .light__copy::before { inset: -100px calc(var(--pad) * -1); background: linear-gradient(to bottom, transparent, rgba(5, 7, 12, 0.3) 10%, rgba(5, 7, 12, 0.88) 28%, rgba(5, 7, 12, 0.88) 70%, rgba(5, 7, 12, 0.3) 89%, transparent); }
   .plate__side { flex-basis: 100%; }
 
   .why { grid-template-columns: 1fr; }
