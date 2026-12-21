@@ -203,13 +203,89 @@ svg { display: block; }
   margin-bottom: -100lvh;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
   background:
     radial-gradient(90% 70% at 78% 8%, rgba(56, 78, 150, 0.2), transparent 70%),
     radial-gradient(70% 60% at 8% 92%, rgba(120, 72, 48, 0.1), transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
-.sky canvas { width: 100%; height: 100%; display: block; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- The stage: film, cutaway, and the fall to Earth ---------- */
+#film, .optic, .earth, .air, .cloud, .day { opacity: 0; }
+#film, .optic, .earth, .cloud { will-change: transform, opacity; }
+.optic { position: absolute; top: 0; left: 0; width: 1000px; height: 440px; transform-origin: 0 0; }
+.optic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.optic__rays {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--r, 0%) - 5%), transparent var(--r, 0%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--r, 0%) - 5%), transparent var(--r, 0%));
+}
+.earth {
+  position: absolute;
+  top: 0; left: 50%;
+  width: max(125vw, 170vh);
+  max-width: none;
+  height: auto;
+  transform-origin: 50% 40%;
+}
+.is-falling .earth { opacity: 1; }
+.air { position: absolute; inset: 0; background: linear-gradient(to bottom, #2f6fb4, #7fb0d9 55%, #c4d9e2); }
+.cloud { position: absolute; top: 0; left: 50%; width: max(150vw, 190vh); max-width: none; height: auto; }
+.day { position: absolute; inset: 0; background: var(--day); }
+
+.key { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.beat, .light__step, .descent { position: relative; }
+.beat {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  margin-bottom: 55vh;
+  padding: 0 var(--pad);
+}
+.beat--right { justify-content: flex-end; }
+.beat__copy { max-width: 25rem; }
+.beat__copy h3,
+.light__copy h3 {
+  margin: 16px 0 18px;
+  font: 300 clamp(2.2rem, 4.3vw, 4.1rem) / 1 var(--serif);
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.03em;
+}
+.beat__copy p:not(.step__no),
+.light__copy p:not(.step__no):not(.chapter) {
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.light__step {
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  margin-bottom: 40vh;
+  padding: 0 var(--pad) 7vh;
+}
+.light__copy { position: relative; max-width: 34rem; }
+.light__copy::before {
+  content: "";
+  position: absolute;
+  inset: -90px -160px -120px calc(var(--pad) * -1);
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(5, 7, 12, 0.92) 30%, transparent);
+}
+.light__copy .how__sum { margin-top: 24px; }
+.descent { height: 460vh; }
+.descent__line {
+  padding-top: 26vh;
+  text-align: center;
+  font: italic 300 clamp(2.2rem, 5vw, 4.6rem) / 1 var(--serif);
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
+}
+
+/* Title on the left, instrument on the right */
+.plate--bino { justify-content: flex-end; }
+.plate--bino .plate__foot { flex-direction: column; align-items: flex-start; }
+.plate--bino .plate__title { font-size: clamp(2.7rem, 7.4vw, 8.2rem); }
+.plate--bino .plate__side { flex-basis: auto; max-width: 25rem; }
 
 /* ---------- Plate (each project's opening screen) ---------- */
 .plate {
@@ -286,17 +362,6 @@ svg { display: block; }
   transition: opacity 1.1s ease 0.45s, transform 1.1s var(--ease) 0.45s;
 }
 .js .is-in .plate__side { opacity: 1; transform: none; }
-
-/* Binoscope plate: instrument floats in the sky, title anchored below */
-.plate--bino { justify-content: flex-end; }
-.plate--bino .plate__art {
-  position: absolute;
-  top: clamp(72px, 11svh, 108px);
-  left: 50%;
-  width: min(1120px, 94vw, 116svh);
-  transform: translateX(-50%);
-  z-index: -1;
-}
 
 /* Dosing plate: title above, machine standing on the floor line */
 .plate--dose { justify-content: space-between; gap: clamp(28px, 5vh, 60px); padding-bottom: 0; }
@@ -506,46 +571,6 @@ svg { display: block; }
 .dg[data-step]:not([data-step="0"]) [data-part].on { opacity: 1; }
 .dg [data-part] .hl { transition: stroke 0.6s ease, fill 0.6s ease; }
 
-/* Binoscope diagram */
-.dg--bino .mirror {
-  fill: none;
-  stroke: var(--glass);
-  stroke-width: calc(2.6px * var(--k));
-  stroke-linecap: round;
-}
-.dg--bino .glass { fill: var(--glass); fill-opacity: 0.16; }
-.dg--bino .on .mirror { stroke: #fff; }
-.dg--bino .ray {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.25px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.dg--bino .ray-glow {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 7px;
-  stroke-opacity: 0.1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.dg--bino .ray-static {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: calc(1px * var(--k));
-  stroke-opacity: 0.8;
-}
-.dg--bino .photon { fill: #fff3dc; }
-.dg--bino .eye { fill: var(--bg); stroke: var(--fg); stroke-width: 1.3px; }
-.dg--bino .on .eye { fill: var(--accent); stroke: var(--accent); }
-.dg--bino .focus { stroke: var(--accent); stroke-width: 1.2px; fill: none; }
-.dg--bino [data-part="scale"] { opacity: 0 !important; }
-.dg--bino[data-step="5"] [data-part="scale"] { opacity: 1 !important; }
-.dg--bino[data-step="5"] [data-part="dim"] { opacity: 1 !important; }
-.dg--bino .dim text { fill: var(--accent); }
-.dg--bino .dim .s { stroke: var(--accent); }
-
 /* Dosing diagram */
 .dg--dose .tank { fill: rgba(255, 255, 255, 0.5); stroke: var(--fg); stroke-width: 1.3px; }
 .dg--dose .fluid { opacity: 0.82; }
@@ -596,41 +621,7 @@ svg { display: block; }
   100% { transform: translateY(46px); opacity: 0; }
 }
 
-/* ---------- Hero art: binoscope ---------- */
-.bh { --dx: 0px; --dy: 0px; }
-.bh .ring { fill: none; stroke: var(--fg); stroke-width: 1.2px; }
-.bh .ring-thin { fill: none; stroke: var(--fg); stroke-opacity: 0.4; stroke-width: 0.8px; }
-.bh .tick { stroke: var(--fg); stroke-opacity: 0.45; stroke-width: 0.9px; }
-.bh .vane { stroke: var(--fg); stroke-opacity: 0.55; stroke-width: 1.1px; }
-.bh .hub { fill: var(--bg); stroke: var(--fg); stroke-opacity: 0.6; stroke-width: 1px; }
-.bh .cl { fill: none; stroke: var(--fg); stroke-opacity: 0.22; stroke-width: 0.8px; stroke-dasharray: 16 5 2 5; }
-.bh .refl { transform: translate(var(--dx), var(--dy)); transition: transform 0.6s var(--ease); }
-.bh .refl circle { fill: #fff; }
-.bh .sheen {
-  fill: none;
-  stroke: url(#bh-sheen);
-  stroke-width: 2.4px;
-  stroke-linecap: round;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spin 46s linear infinite;
-}
-.bh .scope:nth-of-type(2) .sheen { animation-duration: 58s; animation-direction: reverse; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.bh .draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.is-in .bh .draw { animation: draw 2.4s var(--ease) 0.2s forwards; }
-html:not(.js) .bh .draw { stroke-dashoffset: 0; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.bh .dim .s { fill: none; stroke: var(--accent); stroke-width: 1px; }
-.bh .dim text {
-  fill: var(--accent);
-  font: 500 12px var(--mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
 
 /* ---------- Hero art: dosing machine ---------- */
 .dh text {
@@ -709,19 +700,6 @@ html:not(.js) .bh .draw { stroke-dashoffset: 0; }
 @keyframes pulse { 50% { opacity: 0.3; } }
 
 /* ---------- Transitions between acts ---------- */
-.dawn {
-  height: 120vh;
-  background: linear-gradient(
-    to bottom,
-    #05070c 0%, #080d1d 18%, #131b3c 36%, #2f2c58 50%,
-    #7a4a66 62%, #cf8163 72%, #f1bd85 81%, #f3e2c2 90%, #e6eae0 100%
-  );
-  background: linear-gradient(
-    in oklab to bottom,
-    #05070c 0%, #080d1d 18%, #131b3c 36%, #2f2c58 50%,
-    #7a4a66 62%, #cf8163 72%, #f1bd85 81%, #f3e2c2 90%, #e6eae0 100%
-  );
-}
 .dusk {
   height: 46vh;
   background: linear-gradient(to bottom, var(--day), var(--paper));
@@ -920,10 +898,12 @@ html:not(.js) .bh .draw { stroke-dashoffset: 0; }
   .rail__name { display: none; }
   .plate__cue { display: none; }
 
-  .plate--bino .plate__art { width: 138vw; top: clamp(84px, 15svh, 150px); }
   .plate--dose .plate__art { width: 116%; margin-left: -9%; }
   .dg .lbl, .dg .dim, .dg [data-part="scale"] { display: none; }
-  .bh .dim { display: none; }
+
+  .beat { align-items: flex-end; margin-bottom: 40vh; padding-bottom: 9vh; }
+  .beat__copy { max-width: none; }
+  .light__copy::before { inset: -70px calc(var(--pad) * -1) -90px; background: linear-gradient(to bottom, transparent, rgba(5, 7, 12, 0.9) 30%); }
   .plate__side { flex-basis: 100%; }
 
   .why { grid-template-columns: 1fr; }
@@ -974,7 +954,7 @@ html:not(.js) .bh .draw { stroke-dashoffset: 0; }
 
 /* ---------- Print ---------- */
 @media print {
-  .rail, .sky, .dawn, .dusk, .plate__cue { display: none; }
+  .rail, .sky, .descent, .dusk, .plate__cue { display: none; }
   .js .reveal, .js .plate__side, .js .plate__art { opacity: 1; transform: none; }
   .js .line > span { transform: none; }
   .lit .w { opacity: 1; }

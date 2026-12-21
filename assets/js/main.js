@@ -218,235 +218,141 @@
   }
 
   /* ---------------------------------------------------------------------
-     Hero art — binoscope, seen from the front
+     The stage: a ray-traced film of the binoscope, scrubbed by scrolling,
+     then its cutaway, then the fall from orbit to the ground
      --------------------------------------------------------------------- */
-  function buildBinoHero(host) {
-    const W = 1000, H = 600, cy = 262, R = 236, cxs = [258, 742];
-    const root = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'bh' }, host);
-    const defs = el('defs', null, root);
-    const mg = el('radialGradient', { id: 'bh-mirror', cx: '0.36', cy: '0.3', r: '0.85' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#22345a' }, mg);
-    el('stop', { offset: '0.5', 'stop-color': '#0c1426' }, mg);
-    el('stop', { offset: '1', 'stop-color': '#05080f' }, mg);
-    const sg = el('linearGradient', { id: 'bh-sheen', x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#f2b866', 'stop-opacity': '0' }, sg);
-    el('stop', { offset: '0.5', 'stop-color': '#ffe2b0', 'stop-opacity': '0.95' }, sg);
-    el('stop', { offset: '1', 'stop-color': '#f2b866', 'stop-opacity': '0' }, sg);
+  const FILM = {
+    wide: { dir: 'assets/film/wide/', n: 120, w: 1600, h: 900 },
+    tall: { dir: 'assets/film/tall/', n: 60, w: 720, h: 1200 },
+  };
 
-    // Centre lines, as on a drawing
-    el('line', { class: 'cl', x1: 0, y1: cy, x2: W, y2: cy }, root);
+  function initStage() {
+    const stage = $('#stage'), film = $('#film'), optic = $('#optic');
+    const article = stage.parentElement;
+    const [earth, air, day, sky] = ['.earth', '.air', '.day', '#sky'].map((q) => $(q, stage));
+    const clouds = $$('.cloud', stage), ctx = film.getContext('2d');
+    const start = { t: 0, o: 0, s: 0, r: 0, fx: 0.5, fy: 0.5, z: 1, d: 0 };
+    const names = Object.keys(start);
 
-    const rand = rng(16);
-    cxs.forEach((cx, idx) => {
-      const g = el('g', { class: 'scope' }, root);
-      el('line', { class: 'cl', x1: cx, y1: cy - R - 22, x2: cx, y2: cy + R + 22 }, g);
-      el('clipPath', { id: `bh-clip-${idx}` }, defs).appendChild(el('circle', { cx, cy, r: 210 }));
-
-      // Primary mirror, reflecting the sky
-      el('circle', { cx, cy, r: 211, fill: 'url(#bh-mirror)' }, g);
-      const refl = el('g', { 'clip-path': `url(#bh-clip-${idx})` }, g);
-      const inner = el('g', { class: 'refl' }, refl);
-      for (let i = 0; i < 46; i++) {
-        const rr = Math.sqrt(rand()) * 225, a = rand() * Math.PI * 2;
-        el('circle', {
-          cx: (cx + Math.cos(a) * rr).toFixed(1), cy: (cy + Math.sin(a) * rr).toFixed(1),
-          r: (0.5 + Math.pow(rand(), 3) * 1.5).toFixed(2), opacity: (0.25 + rand() * 0.6).toFixed(2),
-        }, inner);
-      }
-      el('circle', { class: 'ring-thin', cx, cy, r: 211 }, g);
-
-      // Slow travelling highlight on the mirror's edge
-      const a0 = -150 * Math.PI / 180, a1 = -80 * Math.PI / 180, rs = 211;
-      const sheen = el('path', {
-        class: 'sheen',
-        d: `M ${cx + rs * Math.cos(a0)} ${cy + rs * Math.sin(a0)} A ${rs} ${rs} 0 0 1 ${cx + rs * Math.cos(a1)} ${cy + rs * Math.sin(a1)}`,
-      }, g);
-      sheen.style.transformBox = 'view-box';
-      sheen.style.transformOrigin = `${cx}px ${cy}px`;
-
-      // Spider vanes and secondary housing
-      for (let k = 0; k < 4; k++) {
-        const a = Math.PI / 4 + (k * Math.PI) / 2;
-        el('line', {
-          class: 'vane',
-          x1: cx + Math.cos(a) * 38, y1: cy + Math.sin(a) * 38,
-          x2: cx + Math.cos(a) * 227, y2: cy + Math.sin(a) * 227,
-        }, g);
-      }
-      el('circle', { class: 'hub', cx, cy, r: 38 }, g);
-      el('circle', { class: 'ring-thin', cx, cy, r: 30 }, g);
-
-      // Tube
-      el('circle', { class: 'ring draw', cx, cy, r: R, pathLength: 1, transform: `rotate(-90 ${cx} ${cy})` }, g);
-      el('circle', { class: 'ring-thin', cx, cy, r: R - 8 }, g);
-      for (let k = 0; k < 120; k++) {
-        const a = (k / 120) * Math.PI * 2;
-        const r1 = R + 5, r2 = R + (k % 5 === 0 ? 14 : 9);
-        el('line', {
-          class: 'tick',
-          x1: (cx + Math.cos(a) * r1).toFixed(1), y1: (cy + Math.sin(a) * r1).toFixed(1),
-          x2: (cx + Math.cos(a) * r2).toFixed(1), y2: (cy + Math.sin(a) * r2).toFixed(1),
-        }, g);
-      }
+    // Each marker sets some values; the rest carry over from the one before
+    let prev = start;
+    const keys = $$('.key', article).map((node) => {
+      const v = { ...prev };
+      names.forEach((n) => { if (node.dataset[n] !== undefined) v[n] = parseFloat(node.dataset[n]); });
+      prev = v;
+      return { node, v, end: node.dataset.end !== undefined };
     });
 
-    // One dimension, the one that matters
-    const dim = el('g', { class: 'dim' }, root);
-    const dy = cy - R - 34, x1 = cxs[0] - 211, x2 = cxs[0] + 211;
-    el('path', { class: 's', d: `M ${x1} ${dy - 7} V ${dy + 7} M ${x2} ${dy - 7} V ${dy + 7} M ${x1} ${dy} H ${cxs[0] - 96} M ${cxs[0] + 96} ${dy} H ${x2}` }, dim);
-    el('path', { class: 's', d: `M ${x1 + 9} ${dy - 4} L ${x1} ${dy} L ${x1 + 9} ${dy + 4} M ${x2 - 9} ${dy - 4} L ${x2} ${dy} L ${x2 - 9} ${dy + 4}` }, dim);
-    el('text', { x: cxs[0], y: dy + 4, 'text-anchor': 'middle' }, dim, 'Ø 16 in · 406 mm');
-    el('text', { x: cxs[1], y: dy + 4, 'text-anchor': 'middle' }, dim, '× 2');
+    const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+    let set = null, imgs = [], drawn = null, loading = false, W = 0, H = 0;
+    let now = { ...start }, goal = { ...start }, raf = 0, near = false;
 
-    // Reflections drift against the pointer for a little depth
-    if (!reduce && window.matchMedia('(hover: hover)').matches) {
-      const plate = host.closest('.plate');
-      plate.addEventListener('pointermove', (e) => {
-        const r = plate.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-        root.style.setProperty('--dx', `${(-nx * 26).toFixed(1)}px`);
-        root.style.setProperty('--dy', `${(-ny * 20).toFixed(1)}px`);
+    // Coarse frames first, so scrubbing works long before everything has arrived
+    function load() {
+      const mine = set, list = imgs, order = [], seen = new Set();
+      [8, 4, 2, 1].forEach((step) => {
+        for (let i = 0; i < mine.n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
       });
+      const next = () => {
+        if (mine !== set || !order.length) return;
+        const i = order.shift(), im = new Image();
+        im.decoding = 'async';
+        im.onload = () => { list[i] = im; wake(); next(); };
+        im.onerror = next;
+        im.src = `${mine.dir}${String(i).padStart(3, '0')}.webp`;
+      };
+      for (let c = 0; c < 6; c++) next();
     }
-  }
 
-  /* ---------------------------------------------------------------------
-     Diagram — binoscope optical layout, ray-traced from real geometry
-     --------------------------------------------------------------------- */
-  function buildBinoDiagram(host) {
-    const W = 900, H = 900;
-    const R = 100, f = 560, yV = 822, yF = yV - f, ySec = 172, yT = 640, b = 134, sag = 12;
-    const tubes = [{ cx: 300, g: 1 }, { cx: 600, g: -1 }];
-    const root = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'dg dg--bino', 'data-step': '0' }, host);
-
-    // Geometry of one ray: sky → primary → (prime focus) → secondary → tertiary → eyepiece
-    function trace(cx, g, d) {
-      const p0 = [cx + d, 26];
-      const p1 = [cx + d, yV - sag * (d / R) * (d / R)];
-      const k = (p1[1] - ySec) / (p1[1] - yF);
-      const p2 = [p1[0] + (cx - p1[0]) * k, ySec];
-      const fv = [cx, yT + b];
-      const u = (yT - p2[1] + g * (p2[0] - cx)) / (fv[1] - p2[1] + g * (p2[0] - cx));
-      const p3 = [p2[0] + (fv[0] - p2[0]) * u, p2[1] + (fv[1] - p2[1]) * u];
-      const p4 = [cx + g * b, yT];
-      return [p0, p1, p2, p3, p4];
+    function measure() {
+      W = stage.clientWidth; H = stage.clientHeight;
+      const want = W / H < 1 ? FILM.tall : FILM.wide;
+      if (want !== set) { set = want; imgs = []; drawn = null; if (loading) load(); }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const k = Math.min(dpr, Math.max(set.w / W, set.h / H));
+      film.width = Math.round(W * k); film.height = Math.round(H * k);
+      drawn = null;
     }
-    const dist = (a, c) => Math.hypot(a[0] - c[0], a[1] - c[1]);
-    const pathOf = (pts) => 'M ' + pts.map((p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' L ');
 
-    function instrument(parent, live) {
-      const rays = [];
-      el('line', { class: 'cl', x1: 64, y1: yT, x2: W - 64, y2: yT }, parent);
-      tubes.forEach(({ cx, g }) => {
-        el('line', { class: 'cl', x1: cx, y1: 96, x2: cx, y2: 872 }, parent);
+    function nearest(i) {
+      for (let k = 0; k < set.n; k++) {
+        if (imgs[i - k]) return imgs[i - k];
+        if (imgs[i + k]) return imgs[i + k];
+      }
+      return null;
+    }
 
-        // Truss and upper cage
-        const st = el('g', null, parent);
-        el('path', { class: 's s-faint', d: `M ${cx - 120} 792 L ${cx + 112} 226 M ${cx + 120} 792 L ${cx - 112} 226` }, st);
-        el('path', { class: 's', d: `M ${cx - 120} 792 L ${cx - 112} 226 M ${cx + 120} 792 L ${cx + 112} 226` }, st);
-        el('rect', { class: 's', x: cx - 112, y: 122, width: 224, height: 104, rx: 3 }, st);
-        el('path', { class: 's s-faint', d: `M ${cx - 112} 130 H ${cx + 112} M ${cx - 112} 218 H ${cx + 112}` }, st);
-        el('rect', { class: 's', x: cx - 120, y: 792, width: 240, height: 66, rx: 3 }, st);
+    function paint(v) {
+      // Instrument
+      const im = nearest(Math.round(clamp(v.t) * (set.n - 1)));
+      const gone = smooth(0.4, 0.56, v.d);
+      film.style.opacity = (v.o * (1 - gone)).toFixed(3);
+      film.style.transform = v.d > 0 ? `translate3d(0,${(-smooth(0.22, 0.6, v.d) * 46).toFixed(2)}%,0)` : '';
+      if (im && im !== drawn && v.o > 0.01) {
+        const k = Math.max(film.width / set.w, film.height / set.h);
+        const w = set.w * k, h = set.h * k;
+        ctx.clearRect(0, 0, film.width, film.height);
+        ctx.drawImage(im, (film.width - w) / 2, (film.height - h) / 2, w, h);
+        drawn = im;
+      }
 
-        // Primary
-        const pr = el('g', { 'data-part': 'primary' }, parent);
-        el('path', { class: 'glass', d: `M ${cx - R} ${yV - sag} Q ${cx} ${yV + sag} ${cx + R} ${yV - sag} V ${yV + 22} H ${cx - R} Z` }, pr);
-        el('path', { class: 'mirror', d: `M ${cx - R} ${yV - sag} Q ${cx} ${yV + sag} ${cx + R} ${yV - sag}` }, pr);
+      // Cutaway: put the point (fx, fy) of the picture near the middle of the screen
+      optic.style.opacity = v.s.toFixed(3);
+      if (v.s > 0.002) {
+        const tall = W < H, base = tall ? W * 1.12 : Math.min(W * 1.06, H * 1.62), bw = base * (tall ? v.z * 1.12 : v.z);
+        optic.style.transform = `translate3d(${(W * 0.5 - v.fx * bw).toFixed(1)}px,${(H * (tall ? 0.34 : 0.41) - v.fy * bw * 0.44).toFixed(1)}px,0) scale(${(bw / 1000).toFixed(4)})`;
+        optic.style.setProperty('--r', `${(v.r * 100).toFixed(2)}%`);
+      }
 
-        // Secondary on its spider
-        const sc = el('g', { 'data-part': 'secondary' }, parent);
-        el('path', { class: 's s-faint', d: `M ${cx - 112} 158 H ${cx + 112}` }, sc);
-        el('rect', { class: 's s-bg', x: cx - 22, y: 150, width: 44, height: 16, rx: 2 }, sc);
-        el('path', { class: 'mirror', d: `M ${cx - 22} ${ySec + 3} Q ${cx} ${ySec - 3} ${cx + 22} ${ySec + 3}` }, sc);
-        el('path', { class: 'focus', d: `M ${cx - 6} ${yF} H ${cx + 6} M ${cx} ${yF - 6} V ${yF + 6}` }, sc);
-
-        // Tertiary flat
-        const te = el('g', { 'data-part': 'tertiary' }, parent);
-        el('path', { class: 'mirror', d: `M ${cx - g * 12} ${yT - 12} L ${cx + g * 12} ${yT + 12}` }, te);
-
-        // Light
-        [-92, -52, 52, 92].forEach((d) => {
-          const pts = trace(cx, g, d);
-          const dstr = pathOf(pts);
-          if (!live) { el('path', { class: 'ray-static', d: dstr }, parent); return; }
-          const glow = el('path', { class: 'ray-glow', d: dstr }, parent);
-          const core = el('path', { class: 'ray', d: dstr }, parent);
-          const head = el('circle', { class: 'photon', r: 2.4, opacity: 0 }, parent);
-          const s01 = dist(pts[0], pts[1]), s12 = dist(pts[1], pts[2]), s23 = dist(pts[2], pts[3]), s34 = dist(pts[3], pts[4]);
-          const toF = dist(pts[1], [cx, yF]);
-          const len = s01 + s12 + s23 + s34;
-          [glow, core].forEach((p) => { p.style.strokeDasharray = `${len} ${len}`; p.style.strokeDashoffset = len; });
-          rays.push({ glow, core, head, len, m1: s01 + toF, m2: s01 + s12 + s23 * 0.5 });
-        });
+      // Orbit → atmosphere → daylight
+      const d = v.d, rise = smooth(0, 0.42, d), fall = smooth(0.36, 0.78, d);
+      stage.classList.toggle('is-falling', d > 0.001);
+      sky.style.opacity = (1 - smooth(0.34, 0.6, d)).toFixed(3);
+      earth.style.transform = `translate3d(-50%,${((1 - rise) * 78 + 22 - fall * 50).toFixed(2)}vh,0) scale(${(1 + fall * 2.4).toFixed(4)})`;
+      air.style.opacity = smooth(0.5, 0.76, d).toFixed(3);
+      clouds.forEach((c, i) => {
+        const u = clamp((d - (0.46 + i * 0.13)) / 0.36);
+        c.style.opacity = u > 0 && u < 1 ? 1 : 0;
+        c.style.transform = `translate3d(-50%,${(110 - u * 260).toFixed(2)}vh,0) scale(${(i ? -1 : 1) * (1 + u * 0.35)},${1 + u * 0.35})`;
       });
-
-      // Eyepieces
-      const ey = el('g', { 'data-part': 'eyes' }, parent);
-      el('rect', { class: 's s-bg', x: 416, y: 616, width: 68, height: 48, rx: 7 }, ey);
-      tubes.forEach(({ cx, g }) => el('circle', { class: 'eye', cx: cx + g * b, cy: yT, r: 8 }, ey));
-      return rays;
+      day.style.opacity = smooth(0.8, 0.995, d).toFixed(3);
     }
 
-    const rays = instrument(el('g', null, root), true);
+    // Ease towards the scroll position so the camera glides instead of stepping
+    function loop() {
+      let moving = false;
+      names.forEach((n) => {
+        const gap = goal[n] - now[n];
+        if (reduce || Math.abs(gap) < 0.0004) now[n] = goal[n];
+        else { now[n] += gap * 0.16; moving = true; }
+      });
+      paint(now);
+      raf = moving ? requestAnimationFrame(loop) : 0;
+    }
+    function wake() { if (!raf && near) raf = requestAnimationFrame(loop); }
 
-    // Labels
-    const label = (part, lines, x, y, anchor, leader, dot) => {
-      const g = el('g', { 'data-part': part, class: 'lbl' }, root);
-      el('path', { class: 'leader', d: leader }, g);
-      if (dot) el('circle', { class: 'leader-dot', cx: dot[0], cy: dot[1], r: 2.2 }, g);
-      lines.forEach((t, i) => el('text', { x, y: y + i * 15, 'text-anchor': anchor, class: i ? 't-faint' : '' }, g, t));
-      return g;
-    };
-    const sl = el('g', { class: 'lbl' }, root);
-    el('text', { x: 450, y: 44, 'text-anchor': 'middle', class: 't-faint' }, sl, 'Starlight');
-    el('path', { class: 'leader', d: 'M 450 54 V 84 M 445 77 L 450 85 L 455 77' }, sl);
-    label('primary', ['Primary mirror', '16 in · sub-f/3'], 14, yV - 26, 'start', `M 14 ${yV - 2} H 196`, [200, yV - 2]);
-    label('secondary', ['Prime focus'], 14, yF - 10, 'start', `M 14 ${yF} H 286`, null);
-    label('secondary', ['Gregorian secondary', 'Concave'], W - 14, ySec - 26, 'end', `M ${W - 14} ${ySec - 2} H 626`, [622, ySec - 2]);
-    label('tertiary', ['Tertiary flat', 'Nasmyth fold'], W - 14, 574, 'end', `M ${W - 14} 598 H 654 L 616 632`, [614, 634]);
-    label('eyes', ['Eyepieces'], 450, 716, 'middle', 'M 450 698 V 668', null);
-    el('text', { x: W - 70, y: yT - 8, 'text-anchor': 'end', class: 't-faint lbl' }, root, 'Alt axis');
-
-    // Aperture dimension
-    const dim = el('g', { 'data-part': 'dim', class: 'dim' }, root);
-    el('path', { class: 's', d: 'M 200 92 V 108 M 400 92 V 108 M 200 100 H 400 M 208 96 L 200 100 L 208 104 M 392 96 L 400 100 L 392 104' }, dim);
-    el('text', { x: 300, y: 86, 'text-anchor': 'middle' }, dim, '16 in · 406 mm');
-
-    // Scale model inset (step 5)
-    const inset = el('g', { 'data-part': 'scale' }, root);
-    el('rect', { class: 's s-bg', x: 730, y: 718, width: 158, height: 158, rx: 4 }, inset);
-    const mini = el('g', { transform: 'translate(730 718) scale(0.1755)', style: '--k: 4.4' }, inset);
-    instrument(mini, false);
-    el('text', { x: 888, y: 708, 'text-anchor': 'end' }, inset, 'Scale model first');
-
-    fitDiagram(root, `0 0 ${W} ${H}`, '164 14 572 868');
-
-    const parts = $$('[data-part]', root);
-    const stepParts = { 1: ['primary'], 2: ['secondary'], 3: ['tertiary'], 4: ['eyes'], 5: ['scale', 'dim', 'primary', 'secondary', 'tertiary', 'eyes'] };
-
-    return {
-      root,
-      step(n) {
-        root.dataset.step = n;
-        const on = stepParts[n] || [];
-        parts.forEach((p) => p.classList.toggle('on', on.includes(p.dataset.part)));
-      },
-      progress(t) {
-        for (const r of rays) {
-          const seg = t <= 1 ? r.m1 * t : t <= 2 ? r.m1 + (r.m2 - r.m1) * (t - 1) : r.m2 + (r.len - r.m2) * clamp(t - 2);
-          const off = r.len - seg;
-          r.core.style.strokeDashoffset = off;
-          r.glow.style.strokeDashoffset = off;
-          if (seg > 1 && seg < r.len - 1) {
-            const pt = r.core.getPointAtLength(seg);
-            r.head.setAttribute('cx', pt.x); r.head.setAttribute('cy', pt.y);
-            r.head.setAttribute('opacity', 1);
-          } else {
-            r.head.setAttribute('opacity', 0);
-          }
-        }
-      },
-    };
+    measure();
+    window.addEventListener('resize', () => { measure(); wake(); });
+    frameFns.push((vh) => {
+      const r = article.getBoundingClientRect();
+      near = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
+      if (!loading && r.top < vh * 3 && r.bottom > -vh) {
+        loading = true;
+        $$('img[data-src]', stage).forEach((im) => { im.src = im.dataset.src; });
+        load();
+      }
+      if (!near) return;
+      // A marker is reached when it crosses mid-screen (the last one, at the bottom edge)
+      const y = keys.map((k) => k.node.getBoundingClientRect().top - (k.end ? vh : vh * 0.5));
+      let i = 0;
+      while (i < keys.length - 1 && y[i + 1] <= 0) i++;
+      const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+      let u = a === b ? 0 : clamp(-y[i] / (y[i + 1] - y[i]));
+      const e = reduce ? Math.round(u) : u * u * (3 - 2 * u);
+      goal = {};
+      names.forEach((n) => { goal[n] = a.v[n] + (b.v[n] - a.v[n]) * (n === 'd' ? u : e); });
+      wake();
+    });
   }
 
   /* ---------------------------------------------------------------------
@@ -751,11 +657,10 @@
   function boot() {
     const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
     safe(() => buildAskArt($('#ask-art')));
-    safe(() => buildBinoHero($('#bino-hero')));
     safe(() => buildDoseHero($('#dose-hero')));
-    safe(() => scrolly($('#bino-how'), buildBinoDiagram($('#bino-diagram'))));
     safe(() => scrolly($('#dose-how'), buildDoseDiagram($('#dose-diagram'))));
     safe(initSky);
+    safe(initStage);
     safe(initLit);
     safe(initCounts);
     safe(initRail);

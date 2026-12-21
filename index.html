@@ -94,11 +94,23 @@
          PROJECT 01 — THE 16″ GREGORIAN BINOSCOPE
          ============================================================ -->
     <article class="project project--bino" id="binoscope">
-      <div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
+      <!-- One pinned stage. Everything below scrolls over it; the .key markers tell it what to show. -->
+      <div class="sky" id="stage" aria-hidden="true">
+        <canvas id="sky"></canvas>
+        <div class="optic" id="optic">
+          <img data-src="assets/img/cutaway.webp" alt="" width="2400" height="1056">
+          <img class="optic__rays" data-src="assets/img/cutaway-light.webp" alt="" width="2400" height="1056">
+        </div>
+        <canvas id="film"></canvas>
+        <img class="earth" data-src="assets/img/earth.webp" alt="" width="2400" height="1200">
+        <div class="air"></div>
+        <img class="cloud cloud--1" data-src="assets/img/clouds.webp" alt="" width="1600" height="900">
+        <img class="cloud cloud--2" data-src="assets/img/clouds.webp" alt="" width="1600" height="900">
+        <div class="day"></div>
+      </div>
 
       <header class="plate plate--bino">
-        <div class="plate__art" id="bino-hero" aria-hidden="true"></div>
-
+        <i class="key" style="top:50%" data-t="0" data-o="1"></i>
         <div class="plate__foot">
           <h2 class="plate__title">
             <span class="line"><span>The 16″ Gregorian</span></span>
@@ -106,18 +118,13 @@
           </h2>
           <div class="plate__side">
             <p class="plate__lede">Two sixteen-inch telescopes, joined, so the night sky can be seen the way everything else is seen: upright, and with both eyes open.</p>
-            <dl class="specs">
-              <div><dt>Aperture</dt><dd>2 × 16 in</dd></div>
-              <div><dt>Design</dt><dd>Gregorian</dd></div>
-              <div><dt>Focus</dt><dd>Nasmyth</dd></div>
-            </dl>
           </div>
         </div>
-
         <a class="plate__cue" href="#bino-why" aria-label="Scroll to why this project exists"><span>Scroll</span><i></i></a>
       </header>
 
       <section class="why" id="bino-why">
+        <i class="key" style="top:24%" data-t="0.03" data-o="0.14"></i><i class="key" style="top:88%" data-t="0.08" data-o="0.14"></i>
         <p class="chapter"><span class="chapter__no">01 · A</span><span class="chapter__word">Why</span></p>
         <div class="why__body">
           <p class="lit">A large telescope asks you to close one eye and accept an image that is upside down. A small pair of binoculars gives you the opposite: both eyes open, the world the right way up, and barely two inches of glass to collect it with.</p>
@@ -125,62 +132,64 @@
         </div>
       </section>
 
-      <section class="how" id="bino-how">
-        <div class="how__stage">
-          <div class="how__figure" id="bino-diagram" role="img" aria-label="Optical layout of the binoscope: starlight enters two tubes, reflects from each concave primary mirror through a prime focus to a concave Gregorian secondary, then off a flat tertiary mirror to a pair of eyepieces between the tubes."></div>
-        </div>
-        <div class="how__steps">
-          <header class="how__intro">
-            <p class="chapter"><span class="chapter__no">01 · B</span><span class="chapter__word">How</span></p>
-            <p class="how__sum">Three mirrors per eye. Follow the light from the sky to the eyepiece.</p>
-          </header>
-
-          <article class="step" data-step="1">
-            <p class="step__no">Step 1</p>
-            <h3>A fast sixteen-inch primary</h3>
-            <p>Each side begins with a 16-inch concave primary mirror with a focal ratio under f/3. A primary that fast keeps the instrument short and the central obstruction small, so more of the light that enters actually reaches the eye.</p>
-          </article>
-
-          <article class="step" data-step="2">
-            <p class="step__no">Step 2</p>
-            <h3>A concave Gregorian secondary</h3>
-            <p>The light crosses the prime focus and carries on to a second concave mirror. This is James Gregory’s layout from 1663, and its defining property is the reason it was chosen here: the image it delivers is upright.</p>
-          </article>
-
-          <article class="step" data-step="3">
-            <p class="step__no">Step 3</p>
-            <h3>A Nasmyth tertiary flat</h3>
-            <p>A small flat mirror folds each converging beam out through the side of its tube, Nasmyth-style, bringing the focus to the observer at the back of the instrument rather than somewhere up in the air.</p>
-          </article>
-
-          <article class="step" data-step="4">
-            <p class="step__no">Step 4</p>
-            <h3>Two of everything, one image</h3>
-            <p>Both optical trains have to deliver the same field, at the same focus, spaced to match the distance between a person’s eyes. Most of the engineering lives here: alignment that can be adjusted, and then trusted.</p>
-          </article>
-
-          <article class="step" data-step="5">
-            <p class="step__no">Step 5</p>
-            <h3>Proven small first</h3>
-            <p>Before any sixteen-inch glass is committed, a scaled-down model verifies the optical system. The first milestone is not a telescope. It is proof that the design is feasible.</p>
-          </article>
-        </div>
+      <section class="beat beat--left">
+        <i class="key" style="top:50%" data-t="0.2" data-o="1"></i>
+        <div class="beat__copy reveal"><p class="step__no">Aperture</p><h3>Two sixteen-inch eyes</h3><p>A pair of 406 mm mirrors, side by side in carbon fibre. Together they gather as much light as a single mirror 575 mm across.</p></div>
+      </section>
+      <section class="beat beat--right">
+        <i class="key" style="top:50%" data-t="0.42" data-o="1"></i>
+        <div class="beat__copy reveal"><p class="step__no">Balance</p><h3>From the horizon, straight up</h3><p>The telescope turns on its own centre of gravity, so all 92 kilograms of it stay in balance at every angle, from the horizon to the zenith.</p></div>
+      </section>
+      <section class="beat beat--left">
+        <i class="key" style="top:50%" data-t="0.64" data-o="1"></i>
+        <div class="beat__copy reveal"><p class="step__no">View</p><h3>Both eyes open</h3><p>Two eyepieces, set at a comfortable 45 degrees and adjustable from 56 to 76 mm apart. The view through them is upright and reads the right way round.</p></div>
+      </section>
+      <section class="beat beat--right">
+        <i class="key" style="top:50%" data-t="0.82" data-o="1"></i><i class="key" style="top:104%" data-t="0.86" data-o="0"></i>
+        <div class="beat__copy reveal"><p class="step__no">Mount</p><h3>Steady underfoot</h3><p>A raked twin fork on a powered pier brings the eyepieces to the observer. Three outriggers level it wherever the sky is dark enough.</p></div>
+      </section>
+      <section class="light" id="bino-how">
+        <header class="light__step light__step--intro">
+          <i class="key" style="top:50%" data-s="1" data-r="0" data-fx="0.5" data-fy="0.5" data-z="1" data-o="0"></i>
+          <div class="light__copy"><p class="chapter"><span class="chapter__no">01 · B</span><span class="chapter__word">How</span></p>
+          <p class="how__sum">Six mirrors for each eye. Here it is cut open, so you can follow the light from the sky to the eyepiece.</p></div>
+        </header>
+        <article class="light__step">
+          <i class="key" style="top:50%" data-s="1" data-o="0" data-r="0.73" data-fx="0.62" data-fy="0.42" data-z="1.45"></i>
+          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 1</p><h3>A fast sixteen-inch primary</h3><p>Starlight runs the length of the tube and lands on a 406 mm concave mirror. At f/2 it is steeply curved, which keeps the whole instrument short.</p></div>
+        </article>
+        <article class="light__step">
+          <i class="key" style="top:50%" data-s="1" data-o="0" data-r="0.75" data-fx="0.36" data-fy="0.42" data-z="1.6"></i>
+          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 2</p><h3>A concave secondary</h3><p>The light crosses at a focus, spreads again, and meets a second concave mirror. This is James Gregory’s layout from 1663, and it is the reason the image arrives upright.</p></div>
+        </article>
+        <article class="light__step">
+          <i class="key" style="top:50%" data-s="1" data-o="0" data-r="0.82" data-fx="0.72" data-fy="0.42" data-z="1.8"></i>
+          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 3</p><h3>Across the bridge</h3><p>The beam returns through the centre of the primary. One flat mirror turns it towards the middle of the instrument, and another turns it back towards you.</p></div>
+        </article>
+        <article class="light__step">
+          <i class="key" style="top:50%" data-s="1" data-o="0" data-r="1.06" data-fx="0.77" data-fy="0.5" data-z="2.1"></i>
+          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 4</p><h3>Two beams, one view</h3><p>A last pair of small mirrors lifts each beam 45 degrees into its eyepiece. Both sides must land on the same point of sky, so every mirror that matters can be adjusted.</p></div>
+        </article>
       </section>
 
       <section class="sheet" aria-label="Binoscope specification">
+        <i class="key" style="top:0%" data-s="0.0" data-r="1.06" data-fx="0.5" data-fy="0.5" data-z="1" data-o="0" data-t="0.9"></i>
         <div class="sheet__grid reveal">
           <div class="sheet__cell sheet__cell--title"><span>Project 01</span><strong>The 16″ Gregorian Binoscope</strong></div>
           <div class="sheet__cell"><span>Aperture</span><strong>2 × 16 in (406 mm)</strong></div>
-          <div class="sheet__cell"><span>Optical design</span><strong>Gregorian, Nasmyth focus</strong></div>
-          <div class="sheet__cell"><span>Primary</span><strong>Concave, sub-f/3</strong></div>
+          <div class="sheet__cell"><span>Optical design</span><strong>Gregorian, six mirrors a side</strong></div>
+          <div class="sheet__cell"><span>Focal ratio</span><strong>f/13, from an f/2 primary</strong></div>
           <div class="sheet__cell"><span>Image</span><strong>Upright, both eyes</strong></div>
+          <div class="sheet__cell"><span>Mass</span><strong>92 kg telescope, 249 kg complete</strong></div>
           <div class="sheet__cell"><span>Status</span><strong><i class="dot"></i>In development</strong></div>
-          <div class="sheet__cell"><span>Documentation</span><strong>In preparation</strong></div>
         </div>
       </section>
-    </article>
 
-    <div class="dawn" aria-hidden="true"></div>
+      <section class="descent" aria-label="From space back down to Earth">
+        <i class="key" style="top:9%" data-t="0.93" data-o="1" data-d="0"></i><i class="key" style="top:38%" data-t="1" data-o="1" data-d="0.33"></i><i class="key" style="top:100%" data-t="1" data-o="1" data-d="1" data-end="1"></i>
+        <p class="descent__line reveal">Then look down.</p>
+      </section>
+    </article>
 
     <!-- ============================================================
          PROJECT 02 — THE NUTRIENT DOSING MACHINE
