@@ -231,7 +231,7 @@
     const article = stage.parentElement;
     const [earth, air, day, sky] = ['.earth', '.air', '.day', '#sky'].map((q) => $(q, stage));
     const clouds = $$('.cloud', stage), ctx = film.getContext('2d');
-    const start = { t: 0, o: 0, s: 0, r: 0, fx: 0.5, fy: 0.5, z: 1, d: 0 };
+    const start = { t: 0, o: 0, s: 0, r: 0, fx: 0.5, m: 0.5, fy: 0.5, z: 1, d: 0 };
     const names = Object.keys(start);
 
     // Each marker sets some values; the rest carry over from the one before
@@ -299,8 +299,8 @@
       // Cutaway: put the point (fx, fy) of the picture near the middle of the screen
       optic.style.opacity = v.s.toFixed(3);
       if (v.s > 0.002) {
-        const tall = W < H, base = tall ? W * 1.12 : Math.min(W * 1.06, H * 1.62), bw = base * (tall ? v.z * 1.12 : v.z);
-        optic.style.transform = `translate3d(${(W * 0.5 - v.fx * bw).toFixed(1)}px,${(H * (tall ? 0.34 : 0.41) - v.fy * bw * 0.44).toFixed(1)}px,0) scale(${(bw / 1000).toFixed(4)})`;
+        const tall = W < H, base = tall ? W * 1.12 : Math.min(W * 1.06, H * 1.62), bw = base * (tall ? v.z * 1.12 : v.z), fx = tall ? v.m : v.fx;
+        optic.style.transform = `translate3d(${(W * 0.5 - fx * bw).toFixed(1)}px,${(H * (tall ? 0.34 : 0.42 + 0.08 * clamp((v.z - 1) * 2.5)) - v.fy * bw * 0.44).toFixed(1)}px,0) scale(${(bw / 1000).toFixed(4)})`;
         optic.style.setProperty('--r', `${(v.r * 100).toFixed(2)}%`);
       }
 
