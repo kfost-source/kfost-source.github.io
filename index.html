@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurt Foster — The 16″ Gregorian Binoscope · The Nutrient Dosing Machine</title>
+  <meta name="description" content="Two one-off engineered prototypes, explained from the why to the how: a 16-inch Gregorian binoscope and a gravity-fed nutrient dosing machine.">
+  <meta name="theme-color" content="#05070c">
+  <meta property="og:title" content="Kurt Foster — Two engineered prototypes">
+  <meta property="og:description" content="The 16″ Gregorian Binoscope and the Nutrient Dosing Machine: why each exists, and how each is built.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kfost.com/">
+  <link rel="canonical" href="https://kfost.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to about</a>
+
+  <nav class="rail" aria-label="Projects">
+    <a class="rail__item" href="#binoscope" data-target="binoscope">
+      <span class="rail__no">01</span>
+      <span class="rail__name">Binoscope</span>
+      <span class="rail__bar"><i></i></span>
+    </a>
+    <a class="rail__item" href="#dosing" data-target="dosing">
+      <span class="rail__no">02</span>
+      <span class="rail__name">Dosing Machine</span>
+      <span class="rail__bar"><i></i></span>
+    </a>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">Two engineered prototypes: the 16-inch Gregorian Binoscope and the Nutrient Dosing Machine</h1>
+
+    <!-- ============================================================
+         PROJECT 01 — THE 16″ GREGORIAN BINOSCOPE
+         ============================================================ -->
+    <article class="project project--bino" id="binoscope">
+      <div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
+
+      <header class="plate plate--bino">
+        <div class="plate__art" id="bino-hero" aria-hidden="true"></div>
+
+        <div class="plate__foot">
+          <h2 class="plate__title">
+            <span class="line"><span>The 16″ Gregorian</span></span>
+            <span class="line"><span><em>Binoscope</em></span></span>
+          </h2>
+          <div class="plate__side">
+            <p class="plate__lede">Two sixteen-inch telescopes, joined, so the night sky can be seen the way everything else is seen: upright, and with both eyes open.</p>
+            <dl class="specs">
+              <div><dt>Aperture</dt><dd>2 × 16 in</dd></div>
+              <div><dt>Design</dt><dd>Gregorian</dd></div>
+              <div><dt>Focus</dt><dd>Nasmyth</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <a class="plate__cue" href="#bino-why" aria-label="Scroll to why this project exists"><span>Scroll</span><i></i></a>
+      </header>
+
+      <section class="why" id="bino-why">
+        <p class="chapter"><span class="chapter__no">01 · A</span><span class="chapter__word">Why</span></p>
+        <div class="why__body">
+          <p class="lit">A large telescope asks you to close one eye and accept an image that is upside down. A small pair of binoculars gives you the opposite: both eyes open, the world the right way up, and barely two inches of glass to collect it with.</p>
+          <p class="lit">This project is an attempt to have both. Two sixteen-inch mirrors, each gathering roughly three thousand times the light of a dark-adapted eye, arranged so the view arrives upright and in stereo, exactly like the binoculars in a coat pocket.</p>
+        </div>
+      </section>
+
+      <section class="how" id="bino-how">
+        <div class="how__stage">
+          <div class="how__figure" id="bino-diagram" role="img" aria-label="Optical layout of the binoscope: starlight enters two tubes, reflects from each concave primary mirror through a prime focus to a concave Gregorian secondary, then off a flat tertiary mirror to a pair of eyepieces between the tubes."></div>
+        </div>
+        <div class="how__steps">
+          <header class="how__intro">
+            <p class="chapter"><span class="chapter__no">01 · B</span><span class="chapter__word">How</span></p>
+            <p class="how__sum">Three mirrors per eye. Follow the light from the sky to the eyepiece.</p>
+          </header>
+
+          <article class="step" data-step="1">
+            <p class="step__no">Step 1</p>
+            <h3>A fast sixteen-inch primary</h3>
+            <p>Each side begins with a 16-inch concave primary mirror with a focal ratio under f/3. A primary that fast keeps the instrument short and the central obstruction small, so more of the light that enters actually reaches the eye.</p>
+          </article>
+
+          <article class="step" data-step="2">
+            <p class="step__no">Step 2</p>
+            <h3>A concave Gregorian secondary</h3>
+            <p>The light crosses the prime focus and carries on to a second concave mirror. This is James Gregory’s layout from 1663, and its defining property is the reason it was chosen here: the image it delivers is upright.</p>
+          </article>
+
+          <article class="step" data-step="3">
+            <p class="step__no">Step 3</p>
+            <h3>A Nasmyth tertiary flat</h3>
+            <p>A small flat mirror folds each converging beam out through the side of its tube, Nasmyth-style, bringing the focus to the observer at the back of the instrument rather than somewhere up in the air.</p>
+          </article>
+
+          <article class="step" data-step="4">
+            <p class="step__no">Step 4</p>
+            <h3>Two of everything, one image</h3>
+            <p>Both optical trains have to deliver the same field, at the same focus, spaced to match the distance between a person’s eyes. Most of the engineering lives here: alignment that can be adjusted, and then trusted.</p>
+          </article>
+
+          <article class="step" data-step="5">
+            <p class="step__no">Step 5</p>
+            <h3>Proven small first</h3>
+            <p>Before any sixteen-inch glass is committed, a scaled-down model verifies the optical system. The first milestone is not a telescope. It is proof that the design is feasible.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet" aria-label="Binoscope specification">
+        <div class="sheet__grid reveal">
+          <div class="sheet__cell sheet__cell--title"><span>Project 01</span><strong>The 16″ Gregorian Binoscope</strong></div>
+          <div class="sheet__cell"><span>Aperture</span><strong>2 × 16 in (406 mm)</strong></div>
+          <div class="sheet__cell"><span>Optical design</span><strong>Gregorian, Nasmyth focus</strong></div>
+          <div class="sheet__cell"><span>Primary</span><strong>Concave, sub-f/3</strong></div>
+          <div class="sheet__cell"><span>Image</span><strong>Upright, both eyes</strong></div>
+          <div class="sheet__cell"><span>Status</span><strong><i class="dot"></i>In development</strong></div>
+          <div class="sheet__cell"><span>Documentation</span><strong>In preparation</strong></div>
+        </div>
+      </section>
+    </article>
+
+    <div class="dawn" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         PROJECT 02 — THE NUTRIENT DOSING MACHINE
+         ============================================================ -->
+    <article class="project project--dose" id="dosing">
+      <header class="plate plate--dose">
+        <div class="plate__foot">
+          <h2 class="plate__title">
+            <span class="line"><span>The Nutrient</span></span>
+            <span class="line"><span><em>Dosing Machine</em></span></span>
+          </h2>
+          <div class="plate__side">
+            <p class="plate__lede">A gravity-fed machine that delivers small, exact doses of nutrient, by itself, every time, built to the standard of industrial equipment.</p>
+            <dl class="specs">
+              <div><dt>Method</dt><dd>Gravity-fed</dd></div>
+              <div><dt>Assembly</dt><dd>700+ parts</dd></div>
+              <div><dt>Target</dt><dd>UL compliance</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="plate__art" id="dose-hero" aria-hidden="true"></div>
+      </header>
+
+      <section class="why" id="dose-why">
+        <p class="chapter"><span class="chapter__no">02 · A</span><span class="chapter__word">Why</span></p>
+        <div class="why__body">
+          <p class="lit">Plants do not feed on a schedule that suits people. A nutrient solution drifts hour by hour, and correcting it by hand is exactly the kind of careful, repetitive work that people are bad at and machines are good at.</p>
+          <p class="lit">So this machine does one thing: it meters out small, exact doses, by gravity, without being asked. It is built the way industrial equipment is built, because the hard part of dosing is never the first dose. It is the ten-thousandth.</p>
+        </div>
+      </section>
+
+      <section class="how how--flip" id="dose-how">
+        <div class="how__stage">
+          <div class="how__figure" id="dose-diagram" role="img" aria-label="Process diagram of the dosing machine: three elevated reservoirs feed by gravity through solenoid valves into a manifold, with a controller cabinet wired to each valve."></div>
+        </div>
+        <div class="how__steps">
+          <header class="how__intro">
+            <p class="chapter"><span class="chapter__no">02 · B</span><span class="chapter__word">How</span></p>
+            <p class="how__sum">Reservoirs above, valves below, and a controller that never gets bored. Follow the liquid down.</p>
+          </header>
+
+          <article class="step" data-step="1">
+            <p class="step__no">Step 1</p>
+            <h3>Gravity does the pumping</h3>
+            <p>The concentrates sit in reservoirs above the point of delivery. The liquid is moved by its own weight, which leaves no pump to prime, wear out, or calibrate around.</p>
+          </article>
+
+          <article class="step" data-step="2">
+            <p class="step__no">Step 2</p>
+            <h3>Valves do the measuring</h3>
+            <p>Each line is opened for a controlled interval and closed again. The size of a dose becomes a question of timing and head height: things that can be measured, modelled, and repeated.</p>
+          </article>
+
+          <article class="step" data-step="3">
+            <p class="step__no">Step 3</p>
+            <h3>Wired like a machine tool</h3>
+            <p>The electrical system is drawn to machine-tool standards. Every wire is numbered and every device appears on a schematic, with UL compliance as the target from the start rather than an afterthought.</p>
+          </article>
+
+          <article class="step" data-step="4">
+            <p class="step__no">Step 4</p>
+            <h3><span class="count" data-count="700">700</span>+ parts, one assembly</h3>
+            <p>The main CAD assembly holds more than seven hundred parts. Each one was designed, sourced or made, and fitted by the same pair of hands.</p>
+          </article>
+
+          <article class="step" data-step="5">
+            <p class="step__no">Step 5</p>
+            <h3>Tested until it fails</h3>
+            <p>The machine is run long-term, under stressful conditions, on purpose. With hundreds of components something will eventually give out. The goal of this phase is to find out what, now, rather than later.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet" aria-label="Dosing machine specification">
+        <div class="sheet__grid reveal">
+          <div class="sheet__cell sheet__cell--title"><span>Project 02</span><strong>The Nutrient Dosing Machine</strong></div>
+          <div class="sheet__cell"><span>Method</span><strong>Gravity-fed metering</strong></div>
+          <div class="sheet__cell"><span>Main assembly</span><strong>700+ parts</strong></div>
+          <div class="sheet__cell"><span>Electrical</span><strong>Machine-tool grade schematic</strong></div>
+          <div class="sheet__cell"><span>Compliance target</span><strong>UL</strong></div>
+          <div class="sheet__cell"><span>Status</span><strong><i class="dot"></i>Build &amp; long-term test</strong></div>
+          <div class="sheet__cell"><span>Documentation</span><strong>In preparation</strong></div>
+        </div>
+      </section>
+    </article>
+
+    <div class="dusk" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         ABOUT — shown only after both projects
+         ============================================================ -->
+    <section class="about" id="about">
+      <div class="about__inner">
+        <header class="about__head reveal">
+          <p class="label">Made by</p>
+          <h2>Kurt Foster</h2>
+          <p>I designed, built, and tested both of the projects above. What follows is the short version of where I have studied and worked.</p>
+        </header>
+
+        <section class="ledger" aria-labelledby="edu-h">
+          <h3 class="label reveal" id="edu-h">Education</h3>
+          <ol class="ledger__list">
+            <li class="entry reveal">
+              <p class="entry__when">2016 — 2018</p>
+              <div class="entry__what">
+                <h4>Associate of Applied Science</h4>
+                <p>Industrial Automation Technology</p>
+                <p class="entry__where">Linn-Benton Community College</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="ledger" aria-labelledby="work-h">
+          <h3 class="label reveal" id="work-h">Work history</h3>
+          <ol class="ledger__list">
+            <li class="entry entry--placeholder reveal">
+              <p class="entry__when">Year — Year</p>
+              <div class="entry__what">
+                <h4>Position title</h4>
+                <p>Company name</p>
+                <p class="entry__where">Placeholder · details to be added</p>
+              </div>
+            </li>
+            <li class="entry entry--placeholder reveal">
+              <p class="entry__when">Year — Year</p>
+              <div class="entry__what">
+                <h4>Position title</h4>
+                <p>Company name</p>
+                <p class="entry__where">Placeholder · details to be added</p>
+              </div>
+            </li>
+            <li class="entry entry--placeholder reveal">
+              <p class="entry__when">Year — Year</p>
+              <div class="entry__what">
+                <h4>Position title</h4>
+                <p>Company name</p>
+                <p class="entry__where">Placeholder · details to be added</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="archive" aria-labelledby="arch-h">
+        <div class="archive__head reveal">
+          <h3 class="label" id="arch-h">Archived projects</h3>
+          <p>Earlier work, kept for the record.</p>
+        </div>
+        <ul class="cards">
+          <li class="card reveal" tabindex="0">
+            <div class="card__inner">
+              <div class="card__plate" aria-hidden="true"><span>A–01</span></div>
+              <div class="card__body">
+                <p class="card__tag"><i></i>Archived</p>
+                <h4>Archived project one</h4>
+                <p>Placeholder. A short summary of this project will go here.</p>
+                <p class="card__meta"><span>Year</span><span>Category</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="card reveal" tabindex="0">
+            <div class="card__inner">
+              <div class="card__plate" aria-hidden="true"><span>A–02</span></div>
+              <div class="card__body">
+                <p class="card__tag"><i></i>Archived</p>
+                <h4>Archived project two</h4>
+                <p>Placeholder. A short summary of this project will go here.</p>
+                <p class="card__meta"><span>Year</span><span>Category</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="card reveal" tabindex="0">
+            <div class="card__inner">
+              <div class="card__plate" aria-hidden="true"><span>A–03</span></div>
+              <div class="card__body">
+                <p class="card__tag"><i></i>Archived</p>
+                <h4>Archived project three</h4>
+                <p>Placeholder. A short summary of this project will go here.</p>
+                <p class="card__meta"><span>Year</span><span>Category</span></p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <p>© <span id="year">2026</span> Kurt Foster</p>
+        <p><a href="#binoscope">Back to the top</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <noscript><style>.plate__art,.how__stage{display:none}</style></noscript>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
