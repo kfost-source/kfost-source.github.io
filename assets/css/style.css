@@ -280,6 +280,7 @@ svg { display: block; }
   background: radial-gradient(closest-side, rgba(5, 7, 12, 0.92) 30%, transparent);
 }
 .light__step--left, .light__step--right { align-items: center; padding-bottom: 0; }
+.light__step--left .light__copy::before, .light__step--right .light__copy::before { right: calc(var(--pad) * -1); }
 .light__step--right { justify-content: flex-end; }
 .light__step--left .light__copy, .light__step--right .light__copy { max-width: 25rem; }
 .light__copy .how__sum { margin-top: 24px; }
