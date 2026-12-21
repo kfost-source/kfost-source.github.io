@@ -215,9 +215,17 @@ svg { display: block; }
 #film, .optic, .earth, .cloud { will-change: transform, opacity; }
 .optic { position: absolute; top: 0; left: 0; width: 1000px; height: 440px; transform-origin: 0 0; }
 .optic img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.optic__rays {
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--r, 0%) - 5%), transparent var(--r, 0%));
-  mask-image: linear-gradient(90deg, #000 calc(var(--r, 0%) - 5%), transparent var(--r, 0%));
+.beam {
+  --to: 90deg;
+  -webkit-mask-image: linear-gradient(var(--to), #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%));
+  mask-image: linear-gradient(var(--to), #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%));
+}
+.beam--b { --to: 270deg; }
+.beam--d {
+  -webkit-mask-image: radial-gradient(ellipse 30% 50% at 78% 24%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)),
+    radial-gradient(ellipse 30% 50% at 78% 76%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%));
+  mask-image: radial-gradient(ellipse 30% 50% at 78% 24%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)),
+    radial-gradient(ellipse 30% 50% at 78% 76%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%));
 }
 .earth {
   position: absolute;
