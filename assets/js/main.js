@@ -177,53 +177,16 @@
   }
 
   /* ---------------------------------------------------------------------
-     Welcome: a few still stars that thicken towards the first project,
-     and a thread of light that follows the reader down to it
-     --------------------------------------------------------------------- */
-  function initWelcome() {
-    const host = $('#welcome'), canvas = $('#welcome-stars');
-    const cords = $$('.welcome__cord', host);
-    let lw = 0, lh = 0;
-    const draw = () => {
-      const w = host.clientWidth, h = host.clientHeight;
-      if (!w || (w === lw && Math.abs(h - lh) < 120)) return;
-      lw = w; lh = h;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2), ctx = canvas.getContext('2d'), rand = rng(2016);
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((w * h) / 4200);
-      for (let i = 0; i < n; i++) {
-        const v = Math.pow(rand(), 0.42), size = 0.35 + Math.pow(rand(), 5) * 1.6, tint = rand();
-        const c = tint < 0.14 ? '255,214,170' : tint < 0.34 ? '184,208,255' : '240,238,230';
-        const x = rand() * w, y = v * h, o = (0.2 + rand() * 0.6) * (0.35 + 0.65 * v);
-        if (size > 1.2) {
-          ctx.fillStyle = `rgba(${c},${o * 0.12})`;
-          ctx.beginPath(); ctx.arc(x, y, size * 3.4, 0, 6.2832); ctx.fill();
-        }
-        ctx.fillStyle = `rgba(${c},${o})`;
-        ctx.beginPath(); ctx.arc(x, y, size, 0, 6.2832); ctx.fill();
-      }
-    };
-    draw();
-    window.addEventListener('resize', draw);
-    frameFns.push((vh) => {
-      cords.forEach((c) => {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty('--p', reduce ? 1 : clamp((vh * 0.72 - r.top) / r.height).toFixed(4));
-      });
-    });
-  }
-
-  /* ---------------------------------------------------------------------
      Film: a ray-traced sequence painted on a canvas, one frame at a time
      --------------------------------------------------------------------- */
   function createFilm(canvas, stage, sets, wake) {
     const ctx = canvas.getContext('2d');
-    let set = null, imgs = [], drawn = null, loading = false;
+    let set = null, imgs = [], drawn = null, loading = false, got = 0;
 
     // Coarse frames first, so scrubbing works long before everything has arrived
     function load() {
       const mine = set, list = imgs, order = [], seen = new Set();
+      if (mine.first !== undefined) { seen.add(mine.first); order.push(mine.first); }
       [8, 4, 2, 1].forEach((step) => {
         for (let i = 0; i < mine.n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
       });
@@ -231,7 +194,9 @@
         if (mine !== set || !order.length) return;
         const i = order.shift(), im = new Image();
         im.decoding = 'async';
-        im.onload = () => { list[i] = im; wake(); next(); };
+        const keep = () => { list[i] = im; if (mine === set) got++; wake(); next(); };
+        // The opening plays by itself, so its pictures are decoded before they are needed
+        im.onload = () => { if (mine.first !== undefined && im.decode) im.decode().then(keep, keep); else keep(); };
         im.onerror = next;
         im.src = `${mine.dir}${String(i).padStart(3, '0')}.webp`;
       };
@@ -248,10 +213,12 @@
 
     return {
       start() { if (!loading) { loading = true; load(); } },
+      share: () => got / set.n,
+      size: () => set,
       measure() {
         const W = stage.clientWidth, H = stage.clientHeight;
         const want = W / H < 1 ? sets.tall : sets.wide;
-        if (want !== set) { set = want; imgs = []; if (loading) load(); }
+        if (want !== set) { set = want; imgs = []; got = 0; if (loading) load(); }
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const k = Math.min(dpr, Math.max(set.w / W, set.h / H));
         canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
@@ -272,7 +239,8 @@
 
   /* ---------------------------------------------------------------------
      A pinned stage. The .key markers in its article say what it shows; each sets
-     some values, and the rest carry over from the one before
+     some values, and the rest carry over from the one before. Names in `linear` follow the
+     scroll evenly; the others ease in and out of each marker
      --------------------------------------------------------------------- */
   function createStage(stage, start, onLoad, onPaint, linear = '') {
     const article = stage.parentElement, names = Object.keys(start);
@@ -311,29 +279,134 @@
       const u = a === b ? 0 : clamp(-y[i] / (y[i + 1] - y[i]));
       const e = reduce ? Math.round(u) : u * u * (3 - 2 * u);
       goal = {};
-      names.forEach((n) => { goal[n] = a.v[n] + (b.v[n] - a.v[n]) * (n === linear ? u : e); });
+      names.forEach((n) => { goal[n] = a.v[n] + (b.v[n] - a.v[n]) * (linear.includes(n) ? (reduce && n === 'b' ? e : u) : e); });
       wake();
     });
     return wake;
   }
 
   /* ---------------------------------------------------------------------
-     Binoscope: the film, then its cutaway, then the fall from orbit to the ground
+     Opening: the finished binoscope comes apart into its parts, then floats there
+     until scrolling puts it back together
+     --------------------------------------------------------------------- */
+  function createBuild(stage, smooth, wake) {
+    const host = $('#build'), glow = $('.glow', stage), count = $('#count'), total = +count.dataset.n;
+    const film = createFilm($('.film', host), stage, {
+      wide: { dir: 'assets/film/build-wide/', n: 96, w: 1600, h: 900, first: 95 },
+      tall: { dir: 'assets/film/build-tall/', n: 48, w: 720, h: 1200, first: 47 },
+    }, () => { if (!began && film.share() > 0.5) begin(); wake(); });
+    // Where each named part is in the picture (percent), at even steps through the first quarter
+    const AT = {
+      wide: [
+        { m2: [75.9, 14.0], tube: [70.3, 22.9], m1: [52.6, 47.8], az: [59.0, 71.6], pier: [59.0, 85.8], bridge: [38.9, 66.4] },
+        { m2: [76.2, 13.7], tube: [70.5, 22.6], m1: [52.7, 47.6], az: [59.1, 71.6], pier: [59.1, 85.9], bridge: [39.0, 66.3] },
+        { m2: [77.0, 12.6], tube: [71.2, 21.7], m1: [53.2, 47.2], az: [59.5, 71.6], pier: [59.5, 86.0], bridge: [39.3, 66.1] },
+        { m2: [78.1, 11.0], tube: [72.2, 20.4], m1: [53.9, 46.6], az: [60.2, 71.4], pier: [60.2, 85.1], bridge: [39.9, 65.8] },
+        { m2: [79.7, 8.8], tube: [73.6, 18.6], m1: [54.9, 45.9], az: [61.1, 70.6], pier: [61.1, 82.6], bridge: [40.6, 65.4] },
+      ],
+      tall: [
+        { m2: [54.6, 16.8], tube: [47.6, 22.2], az: [48.9, 48.6] },
+        { m2: [54.7, 16.7], tube: [47.6, 22.0], az: [49.0, 48.6] },
+        { m2: [54.9, 16.2], tube: [47.8, 21.7], az: [49.1, 48.6] },
+        { m2: [55.2, 15.5], tube: [47.9, 21.1], az: [49.3, 48.5] },
+        { m2: [55.6, 14.5], tube: [48.2, 20.3], az: [49.6, 48.0] },
+      ],
+    };
+    const RUN = { wide: { m2: 84, tube: 96, m1: 236, az: 190, pier: 150, bridge: -70 }, tall: { m2: -34, tube: -44, az: 84 } };
+    const tags = $$('.tag', stage).map((p) => {
+      const s = document.createElement('span');
+      s.textContent = p.textContent; p.textContent = ''; p.appendChild(s);
+      return { p, id: p.dataset.a };
+    });
+    let W = 0, H = 0, b = 0, show = 1, open = reduce ? 1 : 0, began = reduce, t0 = 0, raf = 0, shape = 'wide';
+    let px = 0, py = 0, sx = 0, sy = 0;
+    if (reduce) $('#hero').classList.add('is-open');
+
+    function begin() { began = true; t0 = performance.now(); $('#hero').classList.add('is-open'); run(); }
+    function run() { if (!raf && !reduce) raf = requestAnimationFrame(tick); }
+    function tick(now) {
+      raf = 0;
+      if (open < 1 && began) {
+        const u = clamp((now - t0) / 3600);
+        open = u >= 1 ? 1 : 1 - Math.pow(1 - u * u * (3 - 2 * u), 1.9);
+        count.textContent = Math.max(1, Math.round(total * open)).toLocaleString('en-US');
+      }
+      draw(now);
+      if (show > 0 && b < 1 && stage.getBoundingClientRect().bottom > 0) run();
+    }
+
+    function draw(now) {
+      const apart = open * (1 - b);
+      film.paint(1 - apart, show);
+      glow.style.opacity = (show * smooth(0, 1, apart)).toFixed(3);
+      if (show <= 0) return;
+      // Adrift: a slow sway and a little parallax, gone by the time it is whole
+      sx += (px - sx) * 0.05; sy += (py - sy) * 0.05;
+      const t = now / 1000, m = reduce ? 0 : apart;
+      const dx = (sx * -18 + Math.sin(t * 0.31) * 7) * m, dy = (sy * -14 + Math.sin(t * 0.43) * 9) * m;
+      const big = 1 + 0.03 * m, turn = Math.sin(t * 0.23) * 0.009 * m;
+      host.style.transform = m > 0.001 ? `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${big.toFixed(4)}) rotate(${turn.toFixed(5)}rad)` : '';
+      const vis = smooth(0.86, 1, open) * (1 - smooth(0.05, 0.2, b));
+      const set = film.size(), k = Math.max(W / set.w, H / set.h), w = set.w * k, h = set.h * k;
+      const rows = AT[shape], f = clamp(b * 4) * (rows.length - 1), i = Math.min(rows.length - 2, Math.floor(f)), g = f - i;
+      tags.forEach(({ p, id }, n) => {
+        const at = rows[i][id], to = rows[i + 1][id];
+        if (!at || vis <= 0) { p.style.opacity = 0; return; }
+        // The names sway with their parts but stay level, so the text keeps sharp
+        const u = ((at[0] + (to[0] - at[0]) * g) / 100 - 0.5) * w * big, v = ((at[1] + (to[1] - at[1]) * g) / 100 - 0.5) * h * big;
+        const x = W / 2 + dx + u - v * turn, y = H / 2 + dy + v + u * turn;
+        p.style.opacity = 1;
+        p.style.setProperty('--in', clamp(vis * 1.8 - n * 0.14).toFixed(3));
+        p.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      });
+    }
+
+    if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => { px = e.clientX / window.innerWidth - 0.5; py = e.clientY / window.innerHeight - 0.5; }, { passive: true });
+    }
+    return {
+      start: film.start,
+      share: film.share,
+      measure() {
+        film.measure();
+        W = stage.clientWidth; H = stage.clientHeight; shape = W / H < 1 ? 'tall' : 'wide';
+        tags.forEach(({ p, id }) => {
+          const r = RUN[shape][id];
+          p.classList.toggle('tag--off', !r);
+          p.classList.toggle('tag--left', r < 0);
+          p.style.setProperty('--run', `${Math.abs(r || 0) * (shape === 'wide' ? clamp(W / 1440, 0.6, 1.3) : 1)}px`);
+        });
+      },
+      paint(to, opacity) { b = to; show = opacity; draw(performance.now()); if (show > 0 && b < 1) run(); },
+    };
+  }
+
+  /* ---------------------------------------------------------------------
+     Binoscope: it assembles, then the film, then its cutaway, then the fall from orbit to the ground
      --------------------------------------------------------------------- */
   function initBinoStage() {
     const stage = $('#stage'), canvas = $('#film'), optic = $('#optic');
     const [earth, air, day, sky] = ['.earth', '.air', '.day', '#sky'].map((q) => $(q, stage));
     const beams = $$('.beam', stage), clouds = $$('.cloud', stage);
     const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
-    let W = 0, H = 0, wake = () => {};
+    let W = 0, H = 0, rest = false, wake = () => {};
     const film = createFilm(canvas, stage, {
       wide: { dir: 'assets/film/wide/', n: 120, w: 1600, h: 900 },
       tall: { dir: 'assets/film/tall/', n: 60, w: 720, h: 1200 },
     }, () => wake());
+    const build = createBuild(stage, smooth, () => wake());
 
     function paint(v) {
-      // Instrument
-      film.paint(v.t, v.o * (1 - smooth(0.4, 0.56, v.d)));
+      // Instrument: in pieces until b reaches 1, where both films hold the same picture
+      const whole = v.b >= 0.9995 && film.share() > 0;
+      build.paint(v.b, !whole && v.b < 1 ? 1 : whole ? 0 : v.o);
+      film.paint(v.t, whole ? v.o * (1 - smooth(0.4, 0.56, v.d)) : 0);
+      // The rest of the pictures wait until the opening has what it needs
+      if (!rest && (v.b > 0.3 || build.share() > 0.98)) {
+        rest = true;
+        $$('img[data-src]', stage).forEach((im) => { im.src = im.dataset.src; });
+        film.start();
+      }
       canvas.style.transform = v.d > 0 ? `translate3d(0,${(-smooth(0.22, 0.6, v.d) * 46).toFixed(2)}%,0)` : '';
 
       // Cutaway: put the point (fx, fy) of the picture near the middle of the screen
@@ -364,13 +437,10 @@
       day.style.opacity = smooth(0.8, 0.995, d).toFixed(3);
     }
 
-    const measure = () => { W = stage.clientWidth; H = stage.clientHeight; film.measure(); };
+    const measure = () => { W = stage.clientWidth; H = stage.clientHeight; film.measure(); build.measure(); };
     measure();
     window.addEventListener('resize', () => { measure(); wake(); });
-    wake = createStage(stage, { t: 0, o: 0, s: 0, r: 0, fx: 0.5, m: 0.5, fy: 0.5, z: 1, d: 0 }, () => {
-      $$('img[data-src]', stage).forEach((im) => { im.src = im.dataset.src; });
-      film.start();
-    }, paint, 'd');
+    wake = createStage(stage, { b: 0, t: 0, o: 1, s: 0, r: 0, fx: 0.5, m: 0.5, fy: 0.5, z: 1, d: 0 }, build.start, paint, 'db');
   }
 
   /* ---------------------------------------------------------------------
@@ -393,7 +463,7 @@
      --------------------------------------------------------------------- */
   function initRail() {
     const rail = $('.rail');
-    const about = $('#about');
+    const about = $('#about'), hero = $('#hero');
     const items = $$('.rail__item', rail).map((a) => ({ a, bar: $('.rail__bar', a), target: document.getElementById(a.dataset.target) }));
     frameFns.push((vh) => {
       items.forEach(({ a, bar, target }) => {
@@ -401,7 +471,7 @@
         bar.style.setProperty('--p', clamp(-r.top / Math.max(1, r.height - vh)).toFixed(4));
         a.classList.toggle('is-current', r.top <= vh * 0.5 && r.bottom > vh * 0.5);
       });
-      rail.classList.toggle('is-hidden', about.getBoundingClientRect().top < vh * 0.7);
+      rail.classList.toggle('is-hidden', about.getBoundingClientRect().top < vh * 0.7 || hero.getBoundingClientRect().bottom > vh * 0.45);
     });
   }
 
@@ -410,7 +480,6 @@
      --------------------------------------------------------------------- */
   function boot() {
     const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
-    safe(initWelcome);
     safe(initSky);
     safe(initBinoStage);
     safe(initDoseStage);

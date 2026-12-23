@@ -13,7 +13,9 @@
   <link rel="canonical" href="https://kfost.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3.3.3">
+  <link rel="preload" href="assets/film/build-wide/095.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" href="assets/film/build-tall/047.webp" as="image" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.4.0">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -36,45 +38,11 @@
     <h1 class="sr-only">Two engineered prototypes: the 16-inch Gregorian Binoscope and the Nutrient Dosing Machine</h1>
 
     <!-- ============================================================
-         WELCOME — who this is, briefly, then down into the work
+         NIGHT — one sky, from the first screen to the fall back to Earth
          ============================================================ -->
-    <section class="welcome" id="welcome" aria-label="Welcome">
-      <canvas class="welcome__stars" id="welcome-stars" aria-hidden="true"></canvas>
-
-      <div class="welcome__intro">
-        <div class="welcome__words reveal">
-          <p class="welcome__name">Kurt Foster</p>
-          <h2 class="welcome__line">Welcome. I like to prototype large <span class="nb">electro-mechanical</span> assemblies and open-source them.</h2>
-        </div>
-
-        <dl class="welcome__facts">
-          <div class="reveal">
-            <dt>Background</dt>
-            <dd><strong>Industrial automation</strong><span>What I trained in, and the trade I have worked in since.</span></dd>
-          </div>
-          <div class="reveal">
-            <dt>Experience</dt>
-            <dd><strong>Industrial Maintenance Technician</strong><span>For companies like HP, Tesla and Coca-Cola, to name a few.</span></dd>
-          </div>
-          <div class="reveal">
-            <dt>Now</dt>
-            <dd><strong>Still learning</strong><span>I am currently pursuing further studies.</span></dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="welcome__thread" id="welcome-thread">
-        <span class="welcome__cord" aria-hidden="true"><i></i></span>
-        <p class="welcome__next reveal">Here are two of them. <br>The first begins with something a little ‘out there’.</p>
-        <span class="welcome__cord welcome__cord--star" aria-hidden="true"><i></i></span>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PROJECT 01 — THE 16″ GREGORIAN BINOSCOPE
-         ============================================================ -->
-    <article class="project project--bino" id="binoscope">
-      <!-- One pinned stage. Everything below scrolls over it; the .key markers tell it what to show. -->
+    <div class="project project--bino" id="night">
+      <!-- One pinned stage. Everything below scrolls over it; the .key markers tell it what to show.
+           It opens on the binoscope blown apart, which scrolling puts together. -->
       <div class="sky" id="stage" aria-hidden="true">
         <canvas id="sky"></canvas>
         <div class="optic" id="optic">
@@ -84,6 +52,18 @@
           <img class="beam beam--c" data-src="assets/img/beam-c.webp" alt="" width="2400" height="1056">
           <img class="beam beam--d" data-src="assets/img/beam-d.webp" alt="" width="2400" height="1056">
         </div>
+        <div class="glow"></div>
+        <div class="build" id="build">
+          <canvas class="film" id="build-film"></canvas>
+        </div>
+        <div class="tags" id="tags">
+          <p class="tag" data-a="m2">Secondary mirrors</p>
+          <p class="tag" data-a="tube">Carbon-fiber tubes</p>
+          <p class="tag" data-a="m1">Primary mirrors, 406 mm</p>
+          <p class="tag" data-a="az">Worm drive</p>
+          <p class="tag" data-a="pier">Lifting column</p>
+          <p class="tag" data-a="bridge">Optics bridge</p>
+        </div>
         <canvas class="film" id="film"></canvas>
         <img class="earth" data-src="assets/img/earth.webp" alt="" width="2400" height="1200">
         <div class="air"></div>
@@ -92,6 +72,47 @@
         <div class="day"></div>
       </div>
 
+      <!-- ==========================================================
+           WELCOME — who this is, while the first machine comes together
+           ========================================================== -->
+      <section class="welcome" id="welcome" aria-label="Welcome">
+        <header class="hero" id="hero">
+          <i class="key" style="top:50%" data-b="0" data-t="0" data-o="1"></i>
+          <div class="hero__bar">
+            <p class="hero__name">Kurt Foster</p>
+            <a class="hero__git" href="https://github.com/kfost-source" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+          </div>
+          <h2 class="hero__line"><em>Welcome.</em> I like to prototype large <span class="nb">electro-mechanical</span> assemblies and <span class="nb">open-source them.</span></h2>
+          <div class="hero__foot">
+            <p class="hero__count"><strong id="count" data-n="1876">1,876</strong><span>modeled parts. <br>Scroll to put them together.</span></p>
+          </div>
+        </header>
+
+        <dl class="facts">
+          <div class="fact"><div class="fact__copy reveal">
+            <dt>Background</dt>
+            <dd><strong>Industrial automation</strong><span>What I trained in, and the trade I have worked in since.</span></dd>
+          </div></div>
+          <div class="fact"><div class="fact__copy reveal">
+            <dt>Experience</dt>
+            <dd><strong>Industrial Maintenance Technician</strong><span>For companies like HP, Tesla and Coca-Cola, to name a few.</span></dd>
+          </div></div>
+          <div class="fact"><div class="fact__copy reveal">
+            <dt>Now</dt>
+            <dd><strong>Still learning</strong><span>I am currently pursuing further studies.</span></dd>
+          </div></div>
+        </dl>
+
+        <div class="welcome__next">
+          <i class="key" style="top:44%" data-b="1" data-t="0" data-o="1"></i>
+          <p class="reveal">Here are two of them. <br>The first begins with something a little ‘out there’.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PROJECT 01 — THE 16″ GREGORIAN BINOSCOPE
+           ============================================================ -->
+      <article id="binoscope">
       <header class="plate plate--stage">
         <i class="key" style="top:50%" data-t="0" data-o="1"></i>
         <div class="plate__foot">
@@ -192,6 +213,7 @@
         <p class="descent__line reveal">Keep scrolling to explore a different kind of machine.</p>
       </section>
     </article>
+    </div>
 
     <!-- ============================================================
          PROJECT 02 — THE NUTRIENT DOSING MACHINE
@@ -311,6 +333,6 @@
   </main>
 
   <noscript><style>.plate__art,.sky{display:none}</style></noscript>
-  <script src="assets/js/main.js?v=3.3.3" defer></script>
+  <script src="assets/js/main.js?v=3.4.0" defer></script>
 </body>
 </html>
