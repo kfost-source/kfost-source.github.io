@@ -406,30 +406,6 @@
   }
 
   /* ---------------------------------------------------------------------
-     Archive cards: tilt toward the pointer
-     --------------------------------------------------------------------- */
-  function initCards() {
-    if (reduce || !window.matchMedia('(hover: hover)').matches) return;
-    $$('.card').forEach((card) => {
-      const inner = $('.card__inner', card);
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.classList.add('is-tilting');
-        inner.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
-        inner.style.setProperty('--rx', `${((0.5 - y) * 9).toFixed(2)}deg`);
-        inner.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-        inner.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-      });
-      card.addEventListener('pointerleave', () => {
-        card.classList.remove('is-tilting');
-        inner.style.setProperty('--rx', '0deg');
-        inner.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  /* ---------------------------------------------------------------------
      Boot
      --------------------------------------------------------------------- */
   function boot() {
@@ -440,10 +416,7 @@
     safe(initDoseStage);
     safe(initLit);
     safe(initRail);
-    safe(initCards);
     safe(initReveal);
-    const y = $('#year');
-    if (y) y.textContent = new Date().getFullYear();
     requestFrame();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestFrame);
   }
