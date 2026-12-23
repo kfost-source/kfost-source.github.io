@@ -561,46 +561,31 @@ svg { display: block; }
   color: var(--fg);
   padding: clamp(60px, 12vh, 140px) var(--pad) 0;
 }
-.about__inner { max-width: 760px; margin: 0 auto; }
 .label {
   color: var(--faint);
   font: 500 0.68rem/1 var(--mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.about__head h2 {
-  margin-top: 18px;
-  font: 400 clamp(1.9rem, 3.4vw, 2.6rem) / 1.05 var(--serif);
+.credit { max-width: 60rem; margin: 0 auto; padding: clamp(20px, 6vh, 70px) 0; text-align: center; }
+.credit__line {
+  font: 300 clamp(1.6rem, 3.1vw, 2.75rem) / 1.32 var(--serif);
   font-variation-settings: "opsz" 72;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.about__head p:not(.label) {
-  max-width: 34em;
-  margin-top: 16px;
-  color: var(--muted);
+.credit__span { margin-top: 22px; color: var(--muted); font-size: 1.02rem; }
+/* The Claude mark and lettering, set as a word in the sentence */
+.claude {
+  white-space: nowrap;
+  padding: 0 0.04em 0.06em;
+  color: var(--fg);
+  border-bottom: 2px solid rgba(217, 119, 87, 0.4);
+  transition: border-color 0.3s ease;
 }
-
-.ledger { margin-top: clamp(56px, 9vh, 96px); }
-.ledger__list { margin-top: 18px; border-top: 1px solid var(--line); }
-.entry {
-  display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
-  gap: 8px 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-.entry__when {
-  padding-top: 0.28rem;
-  color: var(--muted);
-  font: 400 0.78rem/1.4 var(--mono);
-  letter-spacing: 0.06em;
-}
-.entry__what h4 { font: 500 1.02rem/1.35 var(--sans); }
-.entry__what p { color: var(--muted); }
-.entry__where { margin-top: 4px; font-size: 0.9rem; }
-.entry--placeholder .entry__what h4,
-.entry--placeholder .entry__what p,
-.entry--placeholder .entry__when { color: var(--faint); }
+.claude:hover { border-color: #d97757; }
+.claude svg { display: inline-block; width: auto; height: 0.88em; vertical-align: -0.09em; }
+.claude__mark { fill: #d97757; }
 
 .archive {
   max-width: 1180px;
@@ -769,7 +754,6 @@ a.card__plate--pic img { padding-bottom: 46px; }
   .sheet__cell--title { grid-row: auto; min-height: 150px; }
 
   .cards { grid-template-columns: 1fr; max-width: 520px; }
-  .entry { grid-template-columns: 1fr; }
 }
 
 @media (min-width: 901px) and (max-height: 720px) {
