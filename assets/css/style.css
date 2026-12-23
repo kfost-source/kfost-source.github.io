@@ -786,10 +786,9 @@ svg { display: block; }
 }
 
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  .hero__line { max-width: 10.4em; margin-top: auto; font-size: clamp(2.05rem, min(9.2vw, 5.4vh), 4.4rem); }
+  .hero__line { max-width: 9.4em; margin-top: auto; font-size: clamp(2.05rem, min(9.2vw, 5.4vh), 4.4rem); }
   .hero__foot { margin-top: 22px; }
   .hero__bar { min-height: 64px; }
-  .hero__name { margin-right: auto; }
   .hero::after {
     content: "";
     position: absolute;
@@ -807,4 +806,5 @@ svg { display: block; }
 }
 @media (max-width: 600px) {
   .hero__line { max-width: 8.3em; }
+  .hero__name { margin-right: auto; }
 }
