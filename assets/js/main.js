@@ -177,34 +177,40 @@
   }
 
   /* ---------------------------------------------------------------------
-     Opening question — a curve settling toward zero
+     Welcome: a few still stars that thicken towards the first project,
+     and a thread of light that follows the reader down to it
      --------------------------------------------------------------------- */
-  function buildAskArt(host) {
-    const root = el('svg', { class: 'aa' }, host);
+  function initWelcome() {
+    const host = $('#welcome'), canvas = $('#welcome-stars');
+    const cords = $$('.welcome__cord', host);
+    let lw = 0, lh = 0;
     const draw = () => {
       const w = host.clientWidth, h = host.clientHeight;
-      if (!w || !h) return;
-      while (root.firstChild) root.removeChild(root.firstChild);
-      root.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      const pad = Math.max(20, Math.min(56, w * 0.04));
-      const y0 = Math.round(h * (w < 700 ? 0.46 : 0.4)), top = Math.max(84, h * 0.1);
-      let d = '';
-      for (let i = 0; i <= 120; i++) {
-        const u = i / 120;
-        const x = pad + u * (w - pad * 2);
-        const y = y0 - 3 - (y0 - 3 - top) * Math.exp(-5.2 * u);
-        d += `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)} `;
+      if (!w || (w === lw && Math.abs(h - lh) < 120)) return;
+      lw = w; lh = h;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), ctx = canvas.getContext('2d'), rand = rng(2016);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round((w * h) / 4200);
+      for (let i = 0; i < n; i++) {
+        const v = Math.pow(rand(), 0.42), size = 0.35 + Math.pow(rand(), 5) * 1.6, tint = rand();
+        const c = tint < 0.14 ? '255,214,170' : tint < 0.34 ? '184,208,255' : '240,238,230';
+        const x = rand() * w, y = v * h, o = (0.2 + rand() * 0.6) * (0.35 + 0.65 * v);
+        if (size > 1.2) {
+          ctx.fillStyle = `rgba(${c},${o * 0.12})`;
+          ctx.beginPath(); ctx.arc(x, y, size * 3.4, 0, 6.2832); ctx.fill();
+        }
+        ctx.fillStyle = `rgba(${c},${o})`;
+        ctx.beginPath(); ctx.arc(x, y, size, 0, 6.2832); ctx.fill();
       }
-      el('line', { class: 'aa__zero', x1: pad, y1: y0, x2: w - pad, y2: y0 }, root);
-      el('path', { class: 'aa__glow draw', d, pathLength: 1 }, root);
-      el('path', { class: 'aa__curve draw', d, pathLength: 1 }, root);
-      el('text', { class: 'aa__label', x: pad, y: y0 + 18 }, root, '0');
     };
     draw();
-    let rt = 0, lw = host.clientWidth;
-    window.addEventListener('resize', () => {
-      clearTimeout(rt);
-      rt = setTimeout(() => { if (host.clientWidth !== lw) { lw = host.clientWidth; draw(); } }, 150);
+    window.addEventListener('resize', draw);
+    frameFns.push((vh) => {
+      cords.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--p', reduce ? 1 : clamp((vh * 0.72 - r.top) / r.height).toFixed(4));
+      });
     });
   }
 
@@ -428,7 +434,7 @@
      --------------------------------------------------------------------- */
   function boot() {
     const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
-    safe(() => buildAskArt($('#ask-art')));
+    safe(initWelcome);
     safe(initSky);
     safe(initBinoStage);
     safe(initDoseStage);

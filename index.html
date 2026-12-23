@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://kfost.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3.3.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.3.1">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -36,58 +36,38 @@
     <h1 class="sr-only">Two engineered prototypes: the 16-inch Gregorian Binoscope and the Nutrient Dosing Machine</h1>
 
     <!-- ============================================================
-         PROLOGUE — the question that the two projects answer
+         WELCOME — who this is, briefly, then down into the work
          ============================================================ -->
-    <section class="prologue" id="question" aria-label="An opening question">
-      <header class="plate plate--ask">
-        <div class="plate__art" id="ask-art" aria-hidden="true"></div>
+    <section class="welcome" id="welcome" aria-label="Welcome">
+      <canvas class="welcome__stars" id="welcome-stars" aria-hidden="true"></canvas>
 
-        <div class="plate__foot">
-          <div>
-            <p class="ask__eyebrow">A question, before the work</p>
-            <h2 class="plate__title">
-              <span class="line"><span>If the price of</span></span>
-              <span class="line"><span>intelligence is</span></span>
-              <span class="line"><span><em>approaching zero,</em></span></span>
-            </h2>
+      <div class="welcome__intro">
+        <div class="welcome__words reveal">
+          <p class="welcome__name">Kurt Foster</p>
+          <h2 class="welcome__line">Welcome. I like to prototype large <span class="nb">electro-mechanical</span> assemblies and open-source them.</h2>
+        </div>
+
+        <dl class="welcome__facts">
+          <div class="reveal">
+            <dt>Background</dt>
+            <dd><strong>Industrial automation</strong><span>What I trained in, and the trade I have worked in since.</span></dd>
           </div>
-          <div class="plate__side">
-            <p class="plate__lede">Since 2023, the price of a given level of AI performance has fallen about 47% per quarter, or 13× per year.</p>
-            <p class="ask__cite">Source · <a href="https://epoch.ai/publications/the-plunging-price-of-thought" rel="noopener">Epoch AI, “The plunging price of thought,” September 2026</a></p>
+          <div class="reveal">
+            <dt>Experience</dt>
+            <dd><strong>Industrial Maintenance Technician</strong><span>For companies like HP, Tesla and Coca-Cola, to name a few.</span></dd>
           </div>
-        </div>
+          <div class="reveal">
+            <dt>Now</dt>
+            <dd><strong>Still learning</strong><span>I am currently pursuing further studies.</span></dd>
+          </div>
+        </dl>
+      </div>
 
-        <a class="plate__cue" href="#ask-mind" aria-label="Scroll on"><span>Scroll</span><i></i></a>
-      </header>
-
-      <section class="why" id="ask-mind">
-        <p class="chapter"><span class="chapter__no">00 · I</span><span class="chapter__word">Mind</span></p>
-        <div class="why__body">
-          <p class="lit ask-q">Then what is our own worth?</p>
-          <p class="lit">The mind has always been our principal instrument of advancement. Now it asks something of us in return: to rekindle what it means to be human. And humility, held in common, becomes less a virtue than a necessity.</p>
-        </div>
-      </section>
-
-      <section class="why">
-        <p class="chapter"><span class="chapter__no">00 · II</span><span class="chapter__word">Cosmos</span></p>
-        <div class="why__body">
-          <p class="lit">Which is why we must see with our own eyes what the cosmos is made of, so we do not forget where we came from.</p>
-        </div>
-      </section>
-
-      <section class="why">
-        <p class="chapter"><span class="chapter__no">00 · III</span><span class="chapter__word">Earth</span></p>
-        <div class="why__body">
-          <p class="lit">And in the same breath, we can ask how the advances in automation might serve the way we live down here on Earth. Beginning with the plainest freedom of all: never having to wonder whether there will be food on the table.</p>
-        </div>
-      </section>
-
-      <section class="why">
-        <p class="chapter"><span class="chapter__no">00 · IV</span><span class="chapter__word">Open</span></p>
-        <div class="why__body">
-          <p class="lit">Which is why I have chosen to open-source, completely, two projects that share this aim: to better know thyself by seeing the cosmos, and to find a shared purpose down on Earth in the advent of off-grid, automated, green living spaces.</p>
-        </div>
-      </section>
+      <div class="welcome__thread" id="welcome-thread">
+        <span class="welcome__cord" aria-hidden="true"><i></i></span>
+        <p class="welcome__next reveal">Here are two of them. <br>The first begins with the sky.</p>
+        <span class="welcome__cord welcome__cord--star" aria-hidden="true"><i></i></span>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -458,6 +438,6 @@
   </main>
 
   <noscript><style>.plate__art,.sky{display:none}</style></noscript>
-  <script src="assets/js/main.js?v=3.3.0" defer></script>
+  <script src="assets/js/main.js?v=3.3.1" defer></script>
 </body>
 </html>

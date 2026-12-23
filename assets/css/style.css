@@ -798,68 +798,100 @@ a.card__plate--pic img { padding-bottom: 46px; }
 }
 
 /* ==========================================================================
-   Prologue — the opening question (added ahead of the two projects)
+   Welcome — a quiet introduction ahead of the two projects
    ========================================================================== */
-.prologue {
-  --bg: var(--night);
+.welcome {
   --fg: #ece7db;
   --muted: rgba(236, 231, 219, 0.64);
-  --faint: rgba(236, 231, 219, 0.4);
+  --faint: rgba(236, 231, 219, 0.5);
   --line: rgba(236, 231, 219, 0.16);
   --accent: #f2b866;
   position: relative;
-  background: var(--bg);
+  background: var(--night);
   color: var(--fg);
 }
-/* Lets the first hint of the night sky arrive before the binoscope does */
-.prologue::after {
+/* The binoscope's sky begins to show before its project does */
+.welcome::before {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0;
+  inset: auto 0 0;
   height: 70vh;
   background: radial-gradient(90% 100% at 78% 100%, rgba(56, 78, 150, 0.2), transparent 70%);
-  pointer-events: none;
 }
-.prologue > * { position: relative; z-index: 1; }
-
-.plate--ask { justify-content: flex-end; }
-.plate--ask .plate__art { position: absolute; inset: 0; z-index: -1; }
-.ask__eyebrow {
-  margin-bottom: clamp(14px, 2.4vh, 26px);
+.welcome__stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.welcome__intro,
+.welcome__thread { position: relative; padding: 0 var(--pad); }
+.welcome__intro {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 110px;
+  padding-bottom: clamp(32px, 6vh, 64px);
+}
+.welcome__words { margin: auto 0; padding-bottom: clamp(40px, 7vh, 80px); }
+.welcome__name { color: var(--muted); font-size: 1rem; }
+.welcome__line {
+  max-width: 19em;
+  margin-top: 18px;
+  font: 300 clamp(1.8rem, 3.5vw, 3.2rem) / 1.16 var(--serif);
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.welcome__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+}
+.welcome__facts > div { padding-top: 18px; border-top: 1px solid var(--line); }
+.welcome__facts dt {
   color: var(--faint);
   font: 500 0.68rem/1 var(--mono);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.js .ask__eyebrow { opacity: 0; transition: opacity 1.1s ease 0.5s; }
-.js .is-in .ask__eyebrow { opacity: 1; }
-.js .line:nth-child(3) > span { transition-delay: 0.24s; }
+.welcome__facts dd { margin-top: 16px; }
+.welcome__facts strong { display: block; font-weight: 500; }
+.welcome__facts span { display: block; max-width: 24em; margin-top: 4px; color: var(--muted); font-size: 0.96rem; text-wrap: balance; }
+.welcome__line .nb { white-space: nowrap; }
 
-.aa { width: 100%; height: 100%; }
-.aa__zero { stroke: var(--fg); stroke-opacity: 0.22; stroke-width: 1px; }
-.aa__curve { fill: none; stroke: var(--accent); stroke-width: 1.4px; stroke-linecap: round; }
-.aa__glow { fill: none; stroke: var(--accent); stroke-opacity: 0.1; stroke-width: 9px; stroke-linecap: round; }
-.aa__label { fill: var(--faint); font: 500 11px var(--mono); letter-spacing: 0.12em; }
-.aa .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.is-in .aa .draw { animation: draw 3.4s var(--ease) 0.3s forwards; }
-html:not(.js) .aa .draw { stroke-dashoffset: 0; }
-
-.ask-q { font-style: italic; color: var(--accent); }
-.prologue .why + .why { padding-top: clamp(60px, 12vh, 150px); }
-
-.ask__cite {
-  margin-top: 1.4rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--faint);
-  font: 500 0.64rem/1.6 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* A thread of light, drawn by scrolling, that ends as a star */
+.welcome__thread { display: flex; flex-direction: column; align-items: center; gap: 34px; padding-top: 6vh; padding-bottom: 12vh; }
+.welcome__cord { position: relative; width: 1px; height: 34vh; background: rgba(236, 231, 219, 0.07); }
+.welcome__cord i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  transform: scaleY(var(--p, 1));
+  transform-origin: top;
 }
-.ask__cite a {
-  color: var(--muted);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  transition: color 0.3s ease, border-color 0.3s ease;
+.welcome__cord--star i { background: linear-gradient(to bottom, var(--accent), #fff6e6); }
+.welcome__cord--star::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 7%, rgba(255, 236, 204, 0.55) 12%, rgba(242, 184, 102, 0.16) 36%, transparent 70%);
+  opacity: calc((var(--p, 1) - 0.86) * 7.2);
 }
-.ask__cite a:hover { color: var(--fg); border-color: var(--accent); }
+.welcome__next {
+  max-width: 20em;
+  text-align: center;
+  font: italic 300 clamp(1.5rem, 2.6vw, 2.3rem) / 1.25 var(--serif);
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .welcome__intro { padding-top: 92px; }
+  .welcome__facts { grid-template-columns: 1fr; gap: 20px; }
+  .welcome__facts > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); padding-top: 16px; }
+  .welcome__facts dt { padding-top: 0.45rem; letter-spacing: 0.08em; }
+  .welcome__facts dd { margin-top: 0; }
+}
