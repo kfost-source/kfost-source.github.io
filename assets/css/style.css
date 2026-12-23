@@ -572,7 +572,7 @@ svg { display: block; }
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.credit__span { margin-top: 22px; color: var(--muted); font-size: 1.02rem; }
+.credit__span { margin-top: 24px; color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.7; text-wrap: balance; }
 /* The Claude mark and lettering, set as a word in the sentence */
 .claude {
   white-space: nowrap;
@@ -747,7 +747,7 @@ svg { display: block; }
 .fact {
   display: flex;
   align-items: center;
-  min-height: 88vh;
+  min-height: 110vh;
   padding: 0 var(--pad);
 }
 .fact__copy,
@@ -788,7 +788,8 @@ svg { display: block; }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .hero__line { max-width: 10.4em; margin-top: auto; font-size: clamp(2.05rem, min(9.2vw, 5.4vh), 4.4rem); }
   .hero__foot { margin-top: 22px; }
-  .hero__bar { min-height: 64px; justify-content: space-between; }
+  .hero__bar { min-height: 64px; }
+  .hero__name { margin-right: auto; }
   .hero::after {
     content: "";
     position: absolute;
