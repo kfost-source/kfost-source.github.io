@@ -778,10 +778,10 @@ svg { display: block; }
   padding: 0 var(--pad);
 }
 .welcome__next p {
-  max-width: 13em;
-  font: italic 300 clamp(1.7rem, 3vw, 2.8rem) / 1.2 var(--serif);
-  font-variation-settings: "opsz" 72;
-  letter-spacing: -0.015em;
+  max-width: 19em;
+  font: italic 300 clamp(1.3rem, 1.85vw, 1.75rem) / 1.42 var(--serif);
+  font-variation-settings: "opsz" 36;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 
