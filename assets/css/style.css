@@ -329,6 +329,13 @@ svg { display: block; }
 .source__list a:hover { border-color: var(--accent); }
 .source__list strong { display: block; font-weight: 500; }
 .source__list span { color: var(--muted); font-size: 0.92rem; }
+.source__note { grid-column: 1 / -1; border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: clamp(18px, 2.4vw, 30px); }
+.source__note h4 { margin: 0 0 0.6em; font: 500 1.08rem/1.3 var(--sans); }
+.source__note p, .source__note ul { max-width: 46rem; margin: 0 0 0.7em; color: var(--muted); }
+.source__note ul { padding-left: 1.2em; list-style: disc; }
+.source__note li { margin-bottom: 0.35em; }
+.source__note > :last-child { margin-bottom: 0; }
+.source__note strong { font-weight: 500; color: var(--fg); }
 .descent { height: 460vh; }
 .descent__line {
   padding: 30vh var(--pad) 0 66vw;
