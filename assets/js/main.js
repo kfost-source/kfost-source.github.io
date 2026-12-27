@@ -100,7 +100,6 @@
     const host = canvas.parentElement;
     const article = host.parentElement;
     const ctx = canvas.getContext('2d');
-    const rand = rng(1663);
     let w = 0, h = 0, stars = [], pole = { x: 0, y: 0 }, visible = true, raf = 0, shift = 0;
 
     function build() {
@@ -113,6 +112,8 @@
       const target = Math.min(620, Math.round((w * h) / 2300));
       const total = Math.min(5200, Math.round(target * (Math.PI * maxR * maxR) / (w * h)));
       stars = [];
+      const rand = rng(1663), again = rng(1610);
+      bright = 0;
       for (let i = 0; i < total; i++) {
         const tint = rand();
         stars.push({
@@ -124,7 +125,38 @@
           ph: rand() * Math.PI * 2,
           c: tint < 0.14 ? '255,214,170' : tint < 0.34 ? '184,208,255' : '240,238,230',
         });
+        const st = stars[i];
+        if (st.s < 0.95) continue;
+        // Chance puts bright stars in a row now and then, and a row reads as a flaw in the
+        // picture. Such a star gets another place, the best of a few
+        let best = inRow(st, 1e9);
+        for (let k = 0; best > 1 && k < 24; k++) {
+          const other = { r: Math.sqrt(again()) * maxR, a: again() * Math.PI * 2 }, n = inRow(other, best);
+          if (n < best) { best = n; st.r = other.r; st.a = other.a; }
+        }
+        bx[bright] = Math.cos(st.a) * st.r; by[bright++] = Math.sin(st.a) * st.r;
       }
+    }
+
+    // How many bright stars already stand in one line with this place and any neighbor. It
+    // stops counting at `enough`, where the place is no better than the one there is
+    const bx = new Float32Array(5200), by = new Float32Array(5200), nx = new Float32Array(400), ny = new Float32Array(400);
+    let bright = 0;
+    function inRow(st, enough) {
+      const x = Math.cos(st.a) * st.r, y = Math.sin(st.a) * st.r;
+      let m = 0, most = 0;
+      for (let i = 0; i < bright; i++) {
+        const dx = bx[i] - x, dy = by[i] - y, d = dx * dx + dy * dy;
+        if (d < 1300) return 99;
+        if (d < 176400 && m < 400) { nx[m] = dx; ny[m++] = dy; }
+      }
+      for (let i = 0; i < m && most < enough; i++) {
+        const ux = nx[i], uy = ny[i], wide = 10 * Math.sqrt(ux * ux + uy * uy);
+        let n = 0;
+        for (let j = 0; j < m; j++) { const off = ux * ny[j] - uy * nx[j]; if (off < wide && off > -wide) n++; }
+        if (n > most) most = n;
+      }
+      return most;
     }
 
     function draw(now) {
@@ -449,7 +481,7 @@
       const apart = open * (1 - b);
       film.paint(1 - apart, show);
       glow.style.opacity = (show * smooth(0, 1, apart)).toFixed(3);
-      if (show <= 0) return;
+      if (show <= 0) { tags.forEach(({ p }) => { p.style.opacity = 0; }); return; }
       // Adrift: a slow sway and a little parallax, gone by the time it is whole
       if (speed.behind) sway = sway < 0.01 ? 0 : sway * 0.96;
       sx += (px - sx) * 0.05; sy += (py - sy) * 0.05;
@@ -522,15 +554,13 @@
       }
       canvas.style.transform = v.d > 0 ? `translate3d(0,${(-smooth(0.22, 0.6, v.d) * 46).toFixed(2)}%,0)` : '';
 
-      // Cutaway: put the point (fx, fy) of the picture near the middle of the screen
+      // Cutaway: the whole instrument stays in view while the light finds its way through
       optic.style.opacity = v.s.toFixed(3);
       if (v.s > 0.002) {
-        const tall = W < H, base = tall ? W * 1.12 : Math.min(W * 1.06, H * 1.62), bw = base * (tall ? v.z * 1.12 : v.z), fx = tall ? v.m : v.fx;
-        optic.style.transform = `translate3d(${(W * 0.5 - fx * bw).toFixed(1)}px,${(H * (tall ? 0.34 : 0.42 + 0.08 * clamp((v.z - 1) * 2.5)) - v.fy * bw * 0.44).toFixed(1)}px,0) scale(${(bw / 1000).toFixed(4)})`;
-        // Four legs of the beam: in, off the primary, off the secondary, across the bridge.
-        // Each starts as the last one lands; the incoming light then dims so the cone reads.
+        // Five legs of the beam: in, off the primary, off the secondary, across the bridge, up into
+        // the eyepiece. Each starts as the last one lands; the incoming light then dims so the cone reads
         beams.forEach((b, i) => {
-          const p = clamp(v.r - i), [from, to] = [[0, 84], [28, 88], [24, 92], [0, 112]][i];
+          const p = clamp(v.r - i), [from, to] = [[0, 84], [28, 88], [24, 92], [50, 110], [77, 84]][i];
           b.style.setProperty('--p', `${(from + p * (to - from)).toFixed(2)}%`);
           b.style.opacity = p <= 0 ? 0 : i ? 1 : 1 - 0.45 * clamp(v.r - 1);
         });
@@ -555,10 +585,31 @@
     const share = () => { build.use(close && at < 1); film.use(close && at > 0.6); };
     const near = (on) => { close = on; share(); };
 
-    const measure = () => { W = stage.clientWidth; H = stage.clientHeight; film.measure(); build.measure(); };
+    // The cutaway gets all the room its captions leave: beside them, or above them on an upright
+    // screen, where each caption waits below the picture and fades as the next one takes its place
+    const how = $('#bino-how'), copies = $$('.light__copy', how);
+    const SHOWS = [0.185, 0.835]; // the part of the picture, from left to right, that has to be seen
+    let pin = 0;
+    function fit() {
+      const upright = window.matchMedia('(max-aspect-ratio: 1/1)').matches, span = SHOWS[1] - SHOWS[0];
+      const side = upright ? 8 : parseFloat(getComputedStyle(how).getPropertyValue('--gap')) || 24, top = 58;
+      const room = upright ? W - side * 2 : how.clientWidth - copies[1].offsetWidth - parseFloat(getComputedStyle(copies[1].parentElement).paddingRight) - side * 2.2;
+      const tall = upright ? H * 0.5 : Math.min(H, window.innerHeight) - top - 26;
+      const bw = Math.min(room / span, tall / 0.44), y = upright ? top + Math.max(0, H - 900) * 0.3 : top + (tall - bw * 0.44) / 2;
+      optic.style.transform = `translate3d(${(side + (room - span * bw) / 2 - SHOWS[0] * bw).toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(bw / 1000).toFixed(4)})`;
+      pin = upright ? Math.round(y + bw * 0.44 + 26) : 0;
+      how.style.setProperty('--pin', `${pin}px`);
+      if (!pin) copies.forEach((c) => { c.style.opacity = ''; });
+    }
+    frameFns.push(() => {
+      if (!pin || !close) return;
+      copies.forEach((c) => { const up = pin - c.getBoundingClientRect().top; c.style.opacity = up > 1 ? clamp(1 - up / 64).toFixed(3) : ''; });
+    });
+
+    const measure = () => { W = stage.clientWidth; H = stage.clientHeight; film.measure(); build.measure(); fit(); };
     measure();
     window.addEventListener('resize', () => { measure(); wake(); });
-    wake = createStage(stage, { b: 0, t: 0, o: 1, s: 0, r: 0, fx: 0.5, m: 0.5, fy: 0.5, z: 1, d: 0 }, build.start, paint, near, 'db');
+    wake = createStage(stage, { b: 0, t: 0, o: 1, s: 0, r: 0, d: 0 }, build.start, paint, near, 'db');
   }
 
   /* ---------------------------------------------------------------------

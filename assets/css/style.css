@@ -221,11 +221,16 @@ svg { display: block; }
   mask-image: linear-gradient(var(--to), #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%));
 }
 .beam--b { --to: 270deg; }
+/* Off the first flats, from both sides towards the middle */
 .beam--d {
-  -webkit-mask-image: radial-gradient(ellipse 30% 50% at 78% 24%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)),
-    radial-gradient(ellipse 30% 50% at 78% 76%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%));
-  mask-image: radial-gradient(ellipse 30% 50% at 78% 24%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)),
-    radial-gradient(ellipse 30% 50% at 78% 76%, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%));
+  -webkit-mask: linear-gradient(to bottom, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)) 0 0 / 100% 50% no-repeat,
+    linear-gradient(to top, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)) 0 100% / 100% 50% no-repeat;
+  mask: linear-gradient(to bottom, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)) 0 0 / 100% 50% no-repeat,
+    linear-gradient(to top, #000 calc(var(--p, 0%) - 12%), transparent var(--p, 0%)) 0 100% / 100% 50% no-repeat;
+}
+.beam--e {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p, 0%) - 2%), transparent var(--p, 0%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--p, 0%) - 2%), transparent var(--p, 0%));
 }
 .earth {
   position: absolute;
@@ -814,4 +819,24 @@ svg { display: block; }
 @media (max-width: 600px) {
   .hero__line { max-width: 8.3em; }
   .hero__name { margin-right: auto; }
+}
+
+/* ==========================================================================
+   The light path — the whole instrument stays in view, and nothing covers it.
+   Captions run beside it, or wait below it on an upright screen (main.js: fit)
+   ========================================================================== */
+#bino-how { --gap: clamp(16px, 2.6vw, 44px); }
+#bino-how .light__step { justify-content: flex-end; align-items: center; padding-bottom: 0; }
+#bino-how .light__copy { width: 30vw; max-width: 25rem; }
+#bino-how .light__copy::before { inset: -70px -48px; background: radial-gradient(closest-side, rgba(var(--veil), 0.78) 45%, transparent); }
+@media (max-aspect-ratio: 1/1) {
+  #bino-how .light__step { display: block; min-height: 0; height: 135vh; margin-bottom: 0; padding-bottom: 12vh; }
+  #bino-how .light__step:last-child { margin-bottom: 40vh; }
+  #bino-how .light__copy { position: sticky; top: var(--pin, 48vh); width: auto; max-width: 34rem; margin: 0 auto; }
+  #bino-how .light__copy::before { inset: -10px -50vw -36px; background: linear-gradient(to bottom, transparent, rgba(var(--veil), 0.78) 14%, rgba(var(--veil), 0.78) 82%, transparent); }
+  #bino-how .light__copy.reveal { transform: none; transition: none; opacity: 1; }
+}
+@media (max-height: 460px) and (min-aspect-ratio: 1/1) {
+  #bino-how .light__copy h3 { margin: 8px 0 10px; font-size: 1.7rem; }
+  #bino-how .light__copy p:not(.step__no):not(.chapter) { font-size: 0.92rem; line-height: 1.45; }
 }
