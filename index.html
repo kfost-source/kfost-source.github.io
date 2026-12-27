@@ -15,7 +15,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/film/build-wide/095.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" href="assets/film/build-tall/047.webp" as="image" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.5.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.5.5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -85,7 +85,7 @@
           </div>
           <h2 class="hero__line"><em>Welcome.</em> I design somewhat complex<span class="nb"> machines,</span> <span class="nb"> and open-source them.</span></h2>
           <div class="hero__foot">
-            <p class="hero__count"><strong id="count" data-n="2239">2,239</strong><span>Modeled CAD parts. <br>Scroll to put them together.</span></p>
+            <p class="hero__count"><strong id="count" data-n="2242">2,242</strong><span>Modeled CAD parts. <br>Scroll to put them together.</span></p>
           </div>
         </header>
 
@@ -197,7 +197,7 @@
           </div>
           <ul class="source__list">
             <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/model/GB16_Binocular_Telescope.FCStd" target="_blank" rel="noopener"><strong>FreeCAD model</strong><span>Every part, editable, 65 MB</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/model/GB16_Binocular_Telescope.blend" target="_blank" rel="noopener"><strong>Blender model</strong><span>Every part, in full color, 147 MB</span></a></li>
+            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/model/GB16_Binocular_Telescope.blend" target="_blank" rel="noopener"><strong>Blender model</strong><span>Every part, in full color, 148 MB</span></a></li>
             <li><a href="https://cad.onshape.com/documents/ae72c9f5a76668f6614a0d02/w/d2a8d6e21b5fc70117b09db9/e/56d3519a6bf9c42ca6bd2dcf" target="_blank" rel="noopener"><strong>Onshape model</strong><span>An earlier version, in the browser, no account needed</span></a></li>
             <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/cad" target="_blank" rel="noopener"><strong>CAD source</strong><span>Scripts, STEP file, parts list</span></a></li>
             <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/drawings" target="_blank" rel="noopener"><strong>Drawings</strong><span>Interface drawings, PDF</span></a></li>
@@ -208,7 +208,8 @@
           <aside class="source__note" aria-label="Safety note">
             <h4>Before you build it</h4>
             <p>No one has built this telescope yet. Its strength, weight and balance are calculated, not measured.</p>
-            <p>The safety shutoff is untested on real hardware. It is designed to switch both motors off when a clamp on the carbon cage is open or the red altitude lock is in. It does not hold the tube, so always push the red lock in before you take the cage off.</p>
+            <p>The safety shutoff is untested on real hardware. It is designed to switch both motors off when a clamp on the carbon cage is open or the red altitude lock is in. It does not hold the tube.</p>
+            <p>Only the cage or the red lock holds the tube, and the lock is calculated, not tested. Its stop carries 400 N·m, against 153 N·m from the bare tube resting on it, but a tube that drops onto it is roughly 480 N·m. So before you open any cage lever, level the tube, push the red lock in, turn it a quarter clockwise until it clicks, then turn the tube nose-up by hand until it rests on the pin.</p>
             <p>Two safety margins fall short of the design's own limits:</p>
             <ul>
               <li><strong>Lifting points:</strong> rated for 3.88 times the weight of the tube. The limit is 4.</li>
@@ -344,6 +345,6 @@
   </main>
 
   <noscript><style>.plate__art,.sky,.rail{display:none}</style></noscript>
-  <script src="assets/js/main.js?v=3.5.4" defer></script>
+  <script src="assets/js/main.js?v=3.5.5" defer></script>
 </body>
 </html>
