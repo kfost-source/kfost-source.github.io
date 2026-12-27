@@ -28,7 +28,7 @@
      One scroll loop for everything that follows the page position
      --------------------------------------------------------------------- */
   const frameFns = [];
-  let ticking = false;
+  let ticking = false, scrolled = -1e9;
   const requestFrame = () => {
     if (ticking) return;
     ticking = true;
@@ -38,7 +38,7 @@
       for (const fn of frameFns) fn(vh);
     });
   };
-  window.addEventListener('scroll', requestFrame, { passive: true });
+  window.addEventListener('scroll', () => { scrolled = performance.now(); requestFrame(); }, { passive: true });
   window.addEventListener('resize', requestFrame);
 
   /* ---------------------------------------------------------------------
@@ -148,8 +148,13 @@
       }
     }
 
+    let last = -1e9, pace = 48, seen = 0;
     function loop(now) {
-      draw(now);
+      // The stars turn so slowly that a few drawings a second look the same. A computer that
+      // is behind gets fewer still, which leaves its time for the telescope
+      const gap = now - seen; seen = now;
+      if (gap < 400) { pace += ((speed.behind ? 400 : gap > 24 ? 160 : 48) - pace) * 0.05; speed.late = Math.max(0, speed.late + (gap > 24 ? 1 : -0.25)); if (speed.late > 30) speed.behind = true; }
+      if (now - last >= pace && !(speed.behind && now - scrolled < 200)) { last = now; draw(now); }
       raf = visible && !reduce ? requestAnimationFrame(loop) : 0;
     }
     const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
@@ -179,60 +184,153 @@
   /* ---------------------------------------------------------------------
      Film: a ray-traced sequence painted on a canvas, one frame at a time
      --------------------------------------------------------------------- */
+  // Every picture comes in two sizes. The small ones arrive first and are always there to scrub
+  // through. Pictures are unpacked in the background just before they are needed, because
+  // unpacking one while drawing it stops the page for up to a tenth of a second on a slower
+  // computer. A quick computer shows the large ones all the way; any other shows the large
+  // one as soon as the scroll rests.
+  const speed = { cost: 0, n: 0, late: 0, behind: false, quick: () => speed.n > 5 && speed.cost < 22 && !speed.behind && (navigator.hardwareConcurrency || 4) >= 4 };
+
+  // Without a graphics chip to draw with, the processor paints every point of the screen itself
+  function checkSpeed() {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+      if (!gl) speed.behind = true;
+      else { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    } catch (err) { /* the frame times will tell */ }
+  }
+
   function createFilm(canvas, stage, sets, wake) {
-    const ctx = canvas.getContext('2d');
-    let set = null, imgs = [], drawn = null, loading = false, got = 0;
+    const ctx = canvas.getContext('2d'), unpack = 'createImageBitmap' in window;
+    const KEEP = [64, 20], COARSE = 8;
+    let set = null, turn = 0, loading = false, active = false, aim = 0, way = 1, shown = '', still = false, timer = 0;
+    // One shelf for the small pictures and one for the large: files, unpacked pictures, and those on their way
+    let lite, full;
+    const shelf = (dir, keep) => ({ dir, keep, files: [], got: 0, ready: new Map(), busy: new Set(), bad: new Set(), asked: new Set() });
+
+    const near = (i) => { const d = (i - aim) * way; return d < 0 ? -d * 3 : d; };
+    const name = (sh, i) => `${sh.dir}${String(i).padStart(3, '0')}.webp`;
+
+    function get(sh, i, then) {
+      const mine = turn, src = name(sh, i);
+      if (sh.asked.has(i)) { then(); return; }
+      sh.asked.add(i);
+      const done = (f) => {
+        if (mine !== turn) return;
+        sh.files[i] = f; sh.got++;
+        if (!unpack) sh.ready.set(i, f);
+        prepare(); wake(); then();
+      };
+      const lost = () => { if (mine === turn) then(); };
+      if (unpack) fetch(src).then((r) => { if (!r.ok) throw new Error(src); return r.blob(); }).then(done).catch(lost);
+      else { const im = new Image(); im.onload = () => done(im); im.onerror = lost; im.src = src; }
+    }
 
     // Coarse frames first, so scrubbing works long before everything has arrived
     function load() {
-      const mine = set, list = imgs, order = [], seen = new Set();
-      if (mine.first !== undefined) { seen.add(mine.first); order.push(mine.first); }
-      [8, 4, 2, 1].forEach((step) => {
-        for (let i = 0; i < mine.n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
-      });
-      const next = () => {
-        if (mine !== set || !order.length) return;
-        const i = order.shift(), im = new Image();
-        im.decoding = 'async';
-        const keep = () => { list[i] = im; if (mine === set) got++; wake(); next(); };
-        // The opening plays by itself, so its pictures are decoded before they are needed
-        im.onload = () => { if (mine.first !== undefined && im.decode) im.decode().then(keep, keep); else keep(); };
-        im.onerror = next;
-        im.src = `${mine.dir}${String(i).padStart(3, '0')}.webp`;
+      const mine = turn, order = [];
+      if (set.first !== undefined) order.push(set.first);
+      [8, 4, 2, 1].forEach((step) => { for (let i = 0; i < set.n; i += step) if (!order.includes(i)) order.push(i); });
+      const large = order.slice();
+      const next = (c) => {
+        if (mine !== turn) return;
+        if (order.length) get(lite, order.shift(), () => next(c));
+        else if (c < 3 && large.length && speed.quick() && unpack) get(full, large.shift(), () => next(c));
       };
-      for (let c = 0; c < 6; c++) next();
+      for (let c = 0; c < 6; c++) next(c);
     }
 
-    function nearest(i) {
-      for (let k = 0; k < set.n; k++) {
-        if (imgs[i - k]) return imgs[i - k];
-        if (imgs[i + k]) return imgs[i + k];
+    // Unpack the closest missing pictures, and let go of the ones furthest away
+    function fill(sh, most, reach) {
+      const spare = (i) => sh === lite && i % COARSE === 0;
+      if (sh.ready.size > sh.keep) {
+        const far = [...sh.ready.keys()].filter((i) => !spare(i)).sort((a, b) => near(b) - near(a));
+        while (sh.ready.size > sh.keep && far.length) { const i = far.shift(); sh.ready.get(i).close(); sh.ready.delete(i); }
       }
-      return null;
+      while (sh.busy.size < most) {
+        let best = -1, cost = Infinity;
+        for (let i = 0; i < set.n; i++) {
+          if (!sh.files[i] || sh.ready.has(i) || sh.busy.has(i) || sh.bad.has(i)) continue;
+          const c = near(i);
+          if (c > reach && !spare(i)) continue;
+          if (c < cost) { cost = c; best = i; }
+        }
+        if (best < 0) return;
+        const mine = turn, i = best, t = performance.now();
+        sh.busy.add(i);
+        createImageBitmap(sh.files[i]).then((im) => {
+          if (mine !== turn || !active) { im.close(); if (mine === turn) sh.busy.delete(i); return; }
+          const ms = (performance.now() - t) / (im.width * im.height / 1e6);
+          speed.cost += (ms - speed.cost) / Math.min(++speed.n, 12);
+          sh.busy.delete(i); sh.ready.set(i, im);
+          wake(); prepare();
+        }, () => { if (mine === turn) { sh.busy.delete(i); sh.bad.add(i); prepare(); } });
+      }
+    }
+
+    function prepare() {
+      if (!unpack || !active) return;
+      fill(lite, 2, 30);
+      if (speed.quick()) fill(full, 2, 10);
+      else if (still) { if (full.files[aim]) fill(full, 1, 0); else get(full, aim, () => {}); }
+    }
+
+    function drop() {
+      if (unpack) [lite, full].forEach((sh) => { if (sh) { sh.ready.forEach((im) => im.close()); sh.ready.clear(); } });
+      shown = '';
+    }
+
+    // The unpacked picture closest to i, never stepping back against the scroll
+    function pick(sh, i) {
+      let best = -1, gap = Infinity;
+      sh.ready.forEach((im, j) => { const d = Math.abs(j - i); if (d < gap || (d === gap && (j - i) * way < 0)) { gap = d; best = j; } });
+      return best;
     }
 
     return {
       start() { if (!loading) { loading = true; load(); } },
-      share: () => got / set.n,
+      share: () => lite.got / set.n,
+      ready: () => lite.ready.size > 0,
       size: () => set,
+      // Unpacked pictures take memory, so a film gives them back when it is far off the screen
+      use(on) { if (on === active) return; active = on; if (on) prepare(); else drop(); },
       measure() {
         const W = stage.clientWidth, H = stage.clientHeight;
         const want = W / H < 1 ? sets.tall : sets.wide;
-        if (want !== set) { set = want; imgs = []; got = 0; if (loading) load(); }
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const k = Math.min(dpr, Math.max(set.w / W, set.h / H));
-        canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
-        drawn = null;
+        if (want !== set) {
+          drop(); turn++; set = want; aim = set.first || 0;
+          lite = shelf(set.dir.replace('film/', 'film/lite/'), KEEP[0]); full = shelf(set.dir, KEEP[1]);
+          if (loading) load();
+        }
+        shown = '';
+        prepare();
       },
       paint(t, opacity) {
-        canvas.style.opacity = opacity.toFixed(3);
-        const im = nearest(Math.round(clamp(t) * (set.n - 1)));
-        if (!im || im === drawn || opacity <= 0.01) return;
-        const k = Math.max(canvas.width / set.w, canvas.height / set.h);
-        const w = set.w * k, h = set.h * k;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(im, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-        drawn = im;
+        const o = opacity.toFixed(3);
+        if (canvas.style.opacity !== o) canvas.style.opacity = o;
+        const i = Math.round(clamp(t) * (set.n - 1));
+        if (i !== aim) {
+          way = i > aim ? 1 : -1; aim = i; still = false;
+          clearTimeout(timer); timer = setTimeout(() => { still = true; prepare(); wake(); }, 140);
+          prepare();
+        }
+        if (opacity <= 0.01) return;
+        let sh = full, j = pick(full, i);
+        if (j < 0 || Math.abs(j - i) > (speed.quick() ? 1 : 0)) { sh = lite; j = pick(lite, i); }
+        if (j < 0) return;
+        const before = shown ? +shown.slice(1) : -1;
+        if (sh === lite && j !== i && before >= 0 && (j - before) * way < 0 && Math.abs(before - i) < COARSE) return;
+        const id = (sh === lite ? 'l' : 'f') + j;
+        if (id === shown) return;
+        const im = sh.ready.get(j), W = stage.clientWidth, H = stage.clientHeight;
+        // A small picture on a slower computer also gets a small canvas: fewer points to fill
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), slow = sh === lite && !speed.quick();
+        const k = Math.min(dpr, Math.max((slow ? im.width : set.w) / W, (slow ? im.height : set.h) / H));
+        const cw = Math.round(W * k), ch = Math.round(H * k);
+        if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; } else ctx.clearRect(0, 0, cw, ch);
+        const f = Math.max(cw / set.w, ch / set.h), w = set.w * f, h = set.h * f;
+        ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+        shown = id;
       },
     };
   }
@@ -242,7 +340,7 @@
      some values, and the rest carry over from the one before. Names in `linear` follow the
      scroll evenly; the others ease in and out of each marker
      --------------------------------------------------------------------- */
-  function createStage(stage, start, onLoad, onPaint, linear = '') {
+  function createStage(stage, start, onLoad, onPaint, onNear, linear = '') {
     const article = stage.parentElement, names = Object.keys(start);
     let prev = start;
     const keys = $$('.key', article).map((node) => {
@@ -254,21 +352,25 @@
     let now = { ...start }, goal = { ...start }, raf = 0, near = false, loaded = false;
 
     // Ease towards the scroll position so the camera glides instead of stepping
-    function loop() {
+    let last = 0;
+    function loop(t) {
+      const ease = 1 - Math.pow(0.84, clamp((t - last) / 16.7, 0.2, 6));
+      last = t;
       let moving = false;
       names.forEach((n) => {
         const gap = goal[n] - now[n];
         if (reduce || Math.abs(gap) < 0.0004) now[n] = goal[n];
-        else { now[n] += gap * 0.16; moving = true; }
+        else { now[n] += gap * ease; moving = true; }
       });
       onPaint(now);
       raf = moving ? requestAnimationFrame(loop) : 0;
     }
-    function wake() { if (!raf && near) raf = requestAnimationFrame(loop); }
+    function wake() { if (!raf && near) { last = performance.now() - 16.7; raf = requestAnimationFrame(loop); } }
 
     frameFns.push((vh) => {
       const r = article.getBoundingClientRect();
       near = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
+      onNear(r.top < vh * 2 && r.bottom > -vh);
       if (!loaded && r.top < vh * 3 && r.bottom > -vh) { loaded = true; onLoad(); }
       if (!near) return;
       // A marker is reached when it crosses mid-screen (the last one, at the bottom edge)
@@ -294,7 +396,7 @@
     const film = createFilm($('.film', host), stage, {
       wide: { dir: 'assets/film/build-wide/', n: 96, w: 1600, h: 900, first: 95 },
       tall: { dir: 'assets/film/build-tall/', n: 48, w: 720, h: 1200, first: 47 },
-    }, () => { if (!began && film.share() > 0.5) begin(); wake(); });
+    }, () => { ready(); wake(); });
     // Where each named part is in the picture (percent), at even steps through the first quarter
     const AT = {
       wide: [
@@ -318,16 +420,24 @@
       s.textContent = p.textContent; p.textContent = ''; p.appendChild(s);
       return { p, id: p.dataset.a };
     });
-    let W = 0, H = 0, b = 0, show = 1, open = reduce ? 1 : 0, began = reduce, t0 = 0, raf = 0, shape = 'wide';
-    let px = 0, py = 0, sx = 0, sy = 0;
+    let W = 0, H = 0, b = 0, show = 1, open = reduce ? 1 : 0, began = reduce, t0 = 0, length = 3600, raf = 0, shape = 'wide';
+    let px = 0, py = 0, sx = 0, sy = 0, sway = speed.behind ? 0 : 1;
     if (reduce) $('#hero').classList.add('is-open');
 
+    // It opens once half the pictures are here. On a slow connection it does not wait that long:
+    // after a few seconds, or as soon as someone scrolls, every eighth picture is enough
+    const born = performance.now();
+    function ready() {
+      if (began) return;
+      const s = film.share();
+      if (s > 0.5 || (s > 0.13 && (b > 0.01 || performance.now() - born > 3500))) { if (b > 0.01) length = 900; begin(); }
+    }
     function begin() { began = true; t0 = performance.now(); $('#hero').classList.add('is-open'); run(); }
     function run() { if (!raf && !reduce) raf = requestAnimationFrame(tick); }
     function tick(now) {
       raf = 0;
       if (open < 1 && began) {
-        const u = clamp((now - t0) / 3600);
+        const u = clamp((now - t0) / length);
         open = u >= 1 ? 1 : 1 - Math.pow(1 - u * u * (3 - 2 * u), 1.9);
         count.textContent = Math.max(1, Math.round(total * open)).toLocaleString('en-US');
       }
@@ -341,8 +451,9 @@
       glow.style.opacity = (show * smooth(0, 1, apart)).toFixed(3);
       if (show <= 0) return;
       // Adrift: a slow sway and a little parallax, gone by the time it is whole
+      if (speed.behind) sway = sway < 0.01 ? 0 : sway * 0.96;
       sx += (px - sx) * 0.05; sy += (py - sy) * 0.05;
-      const t = now / 1000, m = reduce ? 0 : apart;
+      const t = now / 1000, m = reduce ? 0 : apart * sway;
       const dx = (sx * -18 + Math.sin(t * 0.31) * 7) * m, dy = (sy * -14 + Math.sin(t * 0.43) * 9) * m;
       const big = 1 + 0.03 * m, turn = Math.sin(t * 0.23) * 0.009 * m;
       host.style.transform = m > 0.001 ? `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${big.toFixed(4)}) rotate(${turn.toFixed(5)}rad)` : '';
@@ -367,6 +478,7 @@
     return {
       start: film.start,
       share: film.share,
+      use: film.use,
       measure() {
         film.measure();
         W = stage.clientWidth; H = stage.clientHeight; shape = W / H < 1 ? 'tall' : 'wide';
@@ -377,7 +489,7 @@
           p.style.setProperty('--run', `${Math.abs(r || 0) * (shape === 'wide' ? clamp(W / 1440, 0.6, 1.3) : 1)}px`);
         });
       },
-      paint(to, opacity) { b = to; show = opacity; draw(performance.now()); if (show > 0 && b < 1) run(); },
+      paint(to, opacity) { b = to; show = opacity; ready(); draw(performance.now()); if (show > 0 && b < 1) run(); },
     };
   }
 
@@ -398,7 +510,8 @@
 
     function paint(v) {
       // Instrument: in pieces until b reaches 1, where both films hold the same picture
-      const whole = v.b >= 0.9995 && film.share() > 0;
+      at = v.b; share();
+      const whole = v.b >= 0.9995 && film.ready();
       build.paint(v.b, !whole && v.b < 1 ? 1 : whole ? 0 : v.o);
       film.paint(v.t, whole ? v.o * (1 - smooth(0.4, 0.56, v.d)) : 0);
       // The rest of the pictures wait until the opening has what it needs
@@ -437,10 +550,15 @@
       day.style.opacity = smooth(0.8, 0.995, d).toFixed(3);
     }
 
+    // Each film holds its unpacked frames only while it is on or close to its turn
+    let close = false, at = 0;
+    const share = () => { build.use(close && at < 1); film.use(close && at > 0.6); };
+    const near = (on) => { close = on; share(); };
+
     const measure = () => { W = stage.clientWidth; H = stage.clientHeight; film.measure(); build.measure(); };
     measure();
     window.addEventListener('resize', () => { measure(); wake(); });
-    wake = createStage(stage, { b: 0, t: 0, o: 1, s: 0, r: 0, fx: 0.5, m: 0.5, fy: 0.5, z: 1, d: 0 }, build.start, paint, 'db');
+    wake = createStage(stage, { b: 0, t: 0, o: 1, s: 0, r: 0, fx: 0.5, m: 0.5, fy: 0.5, z: 1, d: 0 }, build.start, paint, near, 'db');
   }
 
   /* ---------------------------------------------------------------------
@@ -455,7 +573,7 @@
     }, () => wake());
     film.measure();
     window.addEventListener('resize', () => { film.measure(); wake(); });
-    wake = createStage(stage, { t: 0, o: 0 }, film.start, (v) => film.paint(v.t, v.o));
+    wake = createStage(stage, { t: 0, o: 0 }, film.start, (v) => film.paint(v.t, v.o), film.use);
   }
 
   /* ---------------------------------------------------------------------
@@ -480,6 +598,7 @@
      --------------------------------------------------------------------- */
   function boot() {
     const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
+    safe(checkSpeed);
     safe(initSky);
     safe(initBinoStage);
     safe(initDoseStage);
