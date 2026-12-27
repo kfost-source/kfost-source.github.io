@@ -1,354 +1,199 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kfost.com</title>
-  <meta name="description" content="Two original machine designs, explained from the why to the how: a 16-inch Gregorian binoscope and a nutrient dosing machine that weighs, mixes and checks its own work.">
-  <meta name="theme-color" content="#05070c">
-  <meta property="og:title" content="kfost-source">
-  <meta property="og:description" content="The 16″ Gregorian Binoscope and the Nutrient Dosing Machine: why each exists, and how each is built.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kfost.com/">
-  <link rel="canonical" href="https://kfost.com/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/film/lite/build-wide/095.webp" as="fetch" crossorigin media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-  <link rel="preload" href="assets/film/lite/build-tall/047.webp" as="fetch" crossorigin media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=3.7.0">
-  <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kfost.com: open-source projects</title>
+<meta name="description" content="Open-source machines, software and game maps, with the full source on GitHub.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:title" content="kfost.com: open-source projects">
+<meta property="og:description" content="Open-source machines, software and game maps, with the full source on GitHub.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kfost.com/">
+<meta property="og:image" content="https://kfost.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kfost.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--panel:#151b23;--line:#3d444d;--ink:#f0f6fc;--dim:#9198a1;--link:#58a6ff;--go:#238636;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+svg{width:16px;height:16px;fill:currentColor;flex:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{background:#010409;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top a{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}
+.top img{width:28px;height:28px}.gh{width:20px;height:20px}
+.intro{padding:56px 0 40px}
+h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.intro p{margin:14px 0 0;color:var(--dim);font-size:1.125rem}
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.repo{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.shot{display:block;background:#010409}
+.shot img{display:block;width:100%;height:auto}
+.wide .shot img{height:100%;object-fit:cover}
+.body{display:flex;flex-direction:column;flex:1;padding:20px 24px}
+.wide .body{padding:32px;justify-content:center}
+h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:1.25rem;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.wide h2{font-size:1.5rem}
+.status{font-size:.75rem;font-weight:500;line-height:1.5;color:var(--warn);border:1px solid #9e6a03;border-radius:2em;padding:0 8px;white-space:nowrap}
+.body p{margin:8px 0 16px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:20px;font-size:.9375rem}
+.btn{background:var(--go);color:#fff;font-weight:600;border-radius:6px;padding:7px 16px}
+.btn:hover{background:#29903b;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:auto 0 0;padding:0;color:var(--dim);font-size:.8125rem}
+.wide .meta{margin-top:0}
+.meta li,.meta a{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.meta a{color:inherit}.meta a:hover{color:var(--link);text-decoration:none}
+.meta b{font-weight:600;color:var(--ink)}
+.meta i{width:12px;height:12px;border-radius:50%}
+footer{margin-top:56px;border-top:1px solid var(--line);color:var(--dim);font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:24px;padding-bottom:40px}
+@media(max-width:799px){.wrap{padding:0 16px}.intro{padding:36px 0 28px}.repos{grid-template-columns:minmax(0,1fr);gap:16px}.wide{display:flex}.wide .body,.body{padding:20px}.wide h2{font-size:1.25rem}.links a:not(.btn){padding:4px 0}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#about">Skip to the end</a>
-
-  <nav class="rail" aria-label="Projects">
-    <a class="rail__item" href="#binoscope" data-target="binoscope">
-      <span class="rail__no">01</span>
-      <span class="rail__name">Binoscope</span>
-      <span class="rail__bar"><i></i></span>
-    </a>
-    <a class="rail__item" href="#dosing" data-target="dosing">
-      <span class="rail__no">02</span>
-      <span class="rail__name">Dosing Machine</span>
-      <span class="rail__bar"><i></i></span>
-    </a>
-  </nav>
-
-  <main>
-    <h1 class="sr-only">Two engineered prototypes: the 16-inch Gregorian Binoscope and the Nutrient Dosing Machine</h1>
-
-    <!-- ============================================================
-         NIGHT — one sky, from the first screen to the fall back to Earth
-         ============================================================ -->
-    <div class="project project--bino" id="night">
-      <!-- One pinned stage. Everything below scrolls over it; the .key markers tell it what to show.
-           It opens on the binoscope blown apart, which scrolling puts together. -->
-      <div class="sky" id="stage" aria-hidden="true">
-        <canvas id="sky"></canvas>
-        <div class="optic" id="optic">
-          <img data-src="assets/img/cutaway.webp" alt="" width="2400" height="1056">
-          <img class="beam beam--a" data-src="assets/img/beam-a.webp" alt="" width="2400" height="1056">
-          <img class="beam beam--b" data-src="assets/img/beam-b.webp" alt="" width="2400" height="1056">
-          <img class="beam beam--c" data-src="assets/img/beam-c.webp" alt="" width="2400" height="1056">
-          <img class="beam beam--d" data-src="assets/img/beam-d.webp" alt="" width="2400" height="1056">
-          <img class="beam beam--e" data-src="assets/img/beam-e.webp" alt="" width="2400" height="1056">
-        </div>
-        <div class="glow"></div>
-        <div class="build" id="build">
-          <canvas class="film" id="build-film"></canvas>
-        </div>
-        <div class="tags" id="tags">
-          <p class="tag" data-a="m2">Secondary mirrors</p>
-          <p class="tag" data-a="tube">Carbon-fiber tubes</p>
-          <p class="tag" data-a="m1">Primary mirrors, 2 x 16" f/2</p>
-          <p class="tag" data-a="az">Worm drive</p>
-          <p class="tag" data-a="pier">Lifting column</p>
-          <p class="tag" data-a="bridge">Optics bridge</p>
-        </div>
-        <canvas class="film" id="film"></canvas>
-        <img class="earth" data-src="assets/img/earth.webp" alt="" width="2400" height="1200">
-        <div class="air"></div>
-        <img class="cloud cloud--1" data-src="assets/img/clouds.webp" alt="" width="1600" height="900">
-        <img class="cloud cloud--2" data-src="assets/img/clouds.webp" alt="" width="1600" height="900">
-        <div class="day"></div>
-      </div>
-
-      <!-- ==========================================================
-           WELCOME — who this is, while the first machine comes together
-           ========================================================== -->
-      <section class="welcome" id="welcome" aria-label="Welcome">
-        <header class="hero" id="hero">
-          <i class="key" style="top:50%" data-b="0" data-t="0" data-o="1"></i>
-          <div class="hero__bar">
-            <p class="hero__name">kfost.com</p>
-            <a class="hero__git" href="https://github.com/kfost-source" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-            <a class="hero__git" href="mailto:kfost.com-dev@protonmail.com" title="kfost.com-dev@protonmail.com"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="1.6"/><path d="M1.6 4.2 8 9l6.4-4.8"/></svg>Email</a>
-          </div>
-          <h2 class="hero__line"><em>Welcome.</em> I design somewhat complex<span class="nb"> machines,</span> <span class="nb"> and open-source them.</span></h2>
-          <div class="hero__foot">
-            <p class="hero__count"><strong id="count" data-n="2244">2,244</strong><span>Modeled CAD parts. <br>Scroll to put them together.</span></p>
-          </div>
-        </header>
-
-        <dl class="facts">
-          <div class="fact"><div class="fact__copy reveal">
-            <dt></dt>
-            <dd><strong></strong></dd>
-          </div></div>
-          <div class="fact"><div class="fact__copy reveal">
-            <dt>Is it crazy enough it just might work?</dt>
-            <dd><strong>Yes.</strong><span>Feel free to <br>reach out if you have any comments <br>or questions. Email at the top of the site.</span></dd>
-          </div></div>
-        </dl>
-
-        <div class="welcome__next">
-          <i class="key" style="top:44%" data-b="1" data-t="0" data-o="1"></i>
-          <p class="reveal">The telescope depicted here is fully open-sourced, meaning you can copy the design and build it yourself.</p>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           PROJECT 01 — THE 16″ GREGORIAN BINOSCOPE
-           ============================================================ -->
-      <article id="binoscope">
-      <header class="plate plate--stage">
-        <i class="key" style="top:50%" data-t="0" data-o="1"></i>
-        <div class="plate__foot">
-          <h2 class="plate__title">
-            <span class="line"><span>The 16″ Gregorian</span></span>
-            <span class="line"><span><em>Binoscope</em></span></span>
-          </h2>
-          <div class="plate__side">
-            <p class="plate__lede">Two sixteen-inch eyes on the sky. So the cosmos can be seen the way it was meant to: seated comfortably with both eyes wide open.</p>
-            <p class="plate__link"><a href="gb16-demo/" target="_blank" rel="noopener">Try the simulated go-to demo ↗</a></p>
-            <p class="plate__link"><a href="https://github.com/kfost-source/gb16-gregorian-binoscope" target="_blank" rel="noopener">Open source on GitHub ↗</a></p>
-          </div>
-        </div>
-        <a class="plate__cue" href="#bino-why" aria-label="Scroll to why this project exists"><span>Scroll</span><i></i></a>
-      </header>
-
-      <section class="why" id="bino-why">
-        <i class="key" style="top:24%" data-t="0.03" data-o="0.14"></i><i class="key" style="top:88%" data-t="0.08" data-o="0.14"></i>
-        <p class="chapter"><span class="chapter__no">01 · A</span><span class="chapter__word">The why</span></p>
-        <div class="why__body">
-          <p class="lit">Modern large telescopes force you to use just one eye standing on top of a ladder. Why not see with both eyes, while seated? An added benefit is that the image is upright, which means you see exactly as you would if your eyes were really that big, albeit slightly magnified.</p>
-          <p class="lit">Welcome to the future of visual amateur astronomy. Why force people to squint, when you can see the Universe in full fidelity.</p>
-        </div>
-      </section>
-
-      <section class="beat beat--left">
-        <i class="key" style="top:50%" data-t="0.2" data-o="1"></i>
-        <div class="beat__copy reveal"><p class="step__no">Big aperture.</p><h3>Two sixteen-inch eyes</h3><p>A pair of 406 mm concave mirrors. Each primary mirror collects 3,000 times more light than the typical eye that has adjusted to the dark.</p></div>
-      </section>
-      <section class="beat beat--right">
-        <i class="key" style="top:50%" data-t="0.42" data-o="1"></i>
-        <div class="beat__copy reveal"><p class="step__no">Easily balanced.</p><h3>From the horizon, to straight up</h3><p>The telescope turns on its own center of gravity, so every angle feels perfectly still, so you can focus on the things that matter. Where do you want to explore? With excellent dark sky conditions, you could be looking at a list of potentially north of hundreds of thousands of stars to choose from, not bad for sitting down.</p></div>
-      </section>
-      <section class="beat beat--left">
-        <i class="key" style="top:50%" data-t="0.64" data-o="1"></i>
-        <div class="beat__copy reveal"><p class="step__no">The view.</p><h3>Both eyes are fully open</h3><p>Two eyepieces, set at a comfortable 45 degrees and adjustable IPD from 54 to 76 mm apart. The view is upright, just as it is when you look up. The telescope is finally an extension, not a limitation.</p></div>
-      </section>
-      <section class="beat beat--right">
-        <i class="key" style="top:50%" data-t="0.82" data-o="1"></i><i class="key" style="top:104%" data-t="0.86" data-o="0"></i>
-        <div class="beat__copy reveal"><p class="step__no">A big fork for a cosmic appetite.</p><h3>Steady now...</h3><p>The raked twin fork on a powered adjustable height pier brings the eyepieces to the observer at practically any comfortable height, with an image as steady as a brain surgeons hand. Three outriggers can level it on a variety of surfaces.</p></div>
-      </section>
-      <section class="light" id="bino-how">
-        <header class="light__step light__step--intro">
-          <i class="key" style="top:50%" data-s="1" data-r="0" data-o="0"></i>
-          <div class="light__copy"><p class="chapter"><span class="chapter__no">01 · B</span><span class="chapter__word">The light path.</span></p>
-          <p class="how__sum">Six mirrors for each eye. Here it is cut open, so you can follow the light from the sky to the eyepiece.</p></div>
-        </header>
-        <article class="light__step light__step--right">
-          <i class="key" style="top:4%" data-r="0"></i><i class="key" style="top:60%" data-r="1.6"></i>
-          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 1</p><h3>A fast sixteen-inch primary</h3><p>Starlight runs the length of the tube and lands on a 406 mm concave mirror. At f/2 it is steeply curved, which keeps the whole instrument short.</p></div>
-        </article>
-        <article class="light__step light__step--left">
-          <i class="key" style="top:4%" data-r="1.6"></i><i class="key" style="top:60%" data-r="2.3"></i>
-          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 2</p><h3>A concave secondary</h3><p>The light crosses at a focus, spreads again, and meets a second concave mirror. This is James Gregory’s layout from 1663, and it is the reason the image arrives upright.</p></div>
-        </article>
-        <article class="light__step light__step--right">
-          <i class="key" style="top:4%" data-r="2.3"></i><i class="key" style="top:60%" data-r="4"></i>
-          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 3</p><h3>Across the bridge</h3><p>The beam returns through the center of the primary. One flat mirror turns it towards the middle of the instrument, and another turns it back towards you.</p></div>
-        </article>
-        <article class="light__step light__step--right">
-          <i class="key" style="top:4%" data-r="4"></i><i class="key" style="top:52%" data-r="5"></i><i class="key" style="top:100%" data-r="5"></i>
-          <div class="light__copy reveal"><p class="step__no">Mirror by mirror · 4</p><h3>Two beams, one view</h3><p>A last pair of small mirrors lifts each beam 45 degrees into its eyepiece. Both sides must land on the same point of sky, so every mirror that matters can be adjusted.</p></div>
-        </article>
-      </section>
-
-      <section class="sheet" aria-label="Binoscope specification">
-        <i class="key" style="top:0%" data-s="0.0" data-r="5" data-o="0" data-t="0.9"></i>
-        <div class="sheet__grid reveal">
-          <div class="sheet__cell sheet__cell--title"><span>Project 01</span><strong>The 16″ Gregorian Binoscope</strong></div>
-          <div class="sheet__cell"><span>Aperture</span><strong>2 × 16 in (406 mm)</strong></div>
-          <div class="sheet__cell"><span>Optical design</span><strong>Gregorian, six mirrors a side</strong></div>
-          <div class="sheet__cell"><span>Focal ratio</span><strong>f/13, from an f/2 primary</strong></div>
-          <div class="sheet__cell"><span>Image</span><strong>Upright, both eyes</strong></div>
-          <div class="sheet__cell"><span>Mass</span><strong>100.3 kg telescope, 260.3 kg with mount and base</strong></div>
-          <div class="sheet__cell"><span>Status</span><strong><i class="dot"></i>Design completed, seeking a first build</strong></div>
-        </div>
-      
-        <i class="key" style="top:calc(100% - 16vh)" data-t="0.9" data-o="0"></i>
-        <div class="source reveal" id="bino-source">
-          <div class="source__lead">
-            <p class="step__no">Open source</p>
-            <h3>“If I have seen further it is by standing on the shoulders of Giants.” </h3>
-            <p>In the spirit of a love of the cosmos, I've made the whole design free for use on GitHub. It's got FreeCAD, Blender, everything, study it, change it, build it, commercially or not.</p>
-            <a class="source__btn" href="https://github.com/kfost-source/gb16-gregorian-binoscope" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the project on GitHub</a>
-          </div>
-          <ul class="source__list">
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/model/GB16_Binocular_Telescope.FCStd" target="_blank" rel="noopener"><strong>FreeCAD model</strong><span>Every part, editable, 65 MB</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/model/GB16_Binocular_Telescope.blend" target="_blank" rel="noopener"><strong>Blender model</strong><span>Every part, in full color, 148 MB</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/model/GB16_Binocular_Telescope_STEP.zip" target="_blank" rel="noopener"><strong>STEP model</strong><span>For any CAD program, 56 MB zipped</span></a></li>
-            <li><a href="https://cad.onshape.com/documents/ae72c9f5a76668f6614a0d02/w/d2a8d6e21b5fc70117b09db9/e/56d3519a6bf9c42ca6bd2dcf" target="_blank" rel="noopener"><strong>Onshape model</strong><span>An earlier version, in the browser, no account needed</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/cad" target="_blank" rel="noopener"><strong>CAD source</strong><span>Scripts, parts list</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/drawings/revN" target="_blank" rel="noopener"><strong>Drawings</strong><span>Latest sheets, PDF</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/electronics" target="_blank" rel="noopener"><strong>Electronics</strong><span>KiCad controller board</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/firmware" target="_blank" rel="noopener"><strong>Firmware</strong><span>Motor protection, star alignment, sky camera</span></a></li>
-            <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/verification" target="_blank" rel="noopener"><strong>Verification</strong><span>Independent ray-trace report</span></a></li>
-          </ul>
-          <aside class="source__note" aria-label="Safety note">
-            <h4>Before you build it</h4>
-            <p>No one has built this telescope yet. Its strength, weight and balance are calculated, not measured.</p>
-            <p>The safety shutoff is untested on real hardware. It is designed to switch both motors off when a clamp on the carbon cage is open or the red altitude lock is in. It does not hold the tube.</p>
-            <p>Only the cage or the red lock holds the tube, and the lock is calculated, not tested. Its stop carries 400 N·m, against 153 N·m from the bare tube resting on it, but a tube that drops onto it is roughly 480 N·m. So before you open any cage lever, level the tube, push the red lock in, turn it a quarter clockwise until it clicks, then turn the tube nose-up by hand until it rests on the pin.</p>
-            <p>Two safety margins fall short of the design's own limits:</p>
-            <ul>
-              <li><strong>Lifting points:</strong> rated for 3.88 times the weight of the tube. The limit is 4.</li>
-              <li><strong>Altitude clutch, wet, in an 8 m/s gust with the rear cover off:</strong> holds 1.44 times the load. The limit is 1.5. With the cover on it only just meets 1.5.</li>
-            </ul>
-            <p>The glue joint of the carbon tubes is untested. Choose the glue and pull a test ring before you glue a tube. If you downloaded drawing 107 or 116 before December 27, 2026, download it again: the older sheets are wrong.</p>
-            <p>Do not put the housing on the original transfer cart while its cage is off, because the cart can tip. A cart with two more pads is designed for this, but not built.</p>
-            <p><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/docs/STATUS.md#safety-read-this-before-using-the-design" target="_blank" rel="noopener">Read the full safety status on GitHub ↗</a></p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="descent" aria-label="From space back down to Earth">
-        <i class="key" style="top:9%" data-t="0.93" data-o="1" data-d="0"></i><i class="key" style="top:38%" data-t="1" data-o="1" data-d="0.33"></i><i class="key" style="top:100%" data-t="1" data-o="1" data-d="1" data-end="1"></i>
-        <p class="descent__line reveal">Keep scrolling to explore a different kind of machine.</p>
-      </section>
-    </article>
-    </div>
-
-    <!-- ============================================================
-         PROJECT 02 — THE NUTRIENT DOSING MACHINE
-         ============================================================ -->
-    <article class="project project--dose" id="dosing">
-      <!-- Pinned like the binoscope's stage: one film, driven by the .key markers. -->
-      <div class="sky sky--day" id="dose-stage" aria-hidden="true">
-        <canvas class="film"></canvas>
-      </div>
-
-      <header class="plate plate--stage">
-        <i class="key" style="top:50%" data-t="0" data-o="1"></i>
-        <div class="plate__foot">
-          <h2 class="plate__title">
-            <span class="line"><span>The Nutrient</span></span>
-            <span class="line"><span><em>Dosing Machine</em></span></span>
-          </h2>
-          <div class="plate__side">
-            <p class="plate__lede">A cart that feeds a garden by itself. It weighs out each nutrient, mixes it to a recipe, checks its own work, and sends it to the crop.</p>
-            <p class="plate__link"><a href="https://github.com/kfost-source/nutrient-dosing-machine" target="_blank" rel="noopener">Open source on GitHub ↗</a></p>
-          </div>
-        </div>
-        <a class="plate__cue" href="#dose-why" aria-label="Scroll to why this project exists"><span>Scroll</span><i></i></a>
-      </header>
-
-      <section class="why" id="dose-why">
-        <i class="key" style="top:24%" data-t="0.0223" data-o="0.14"></i><i class="key" style="top:88%" data-t="0.0559" data-o="0.14"></i>
-        <p class="chapter"><span class="chapter__no">02 · A</span><span class="chapter__word">Why</span></p>
-        <div class="why__body">
-          <p class="lit">Plants do not feed on a schedule that suits people. A nutrient solution drifts hour by hour, and correcting it by hand is exactly the kind of careful, repetitive work that people are bad at and machines are good at.</p>
-          <p class="lit">So this machine does one thing: it weighs out small, exact doses, mixes them and checks the result, without being asked. It is designed the way industrial equipment is designed, because the hard part of dosing is never the first dose. It is the ten-thousandth.</p>
-        </div>
-      </section>
-
-      <section class="beat beat--left">
-        <i class="key" style="top:50%" data-t="0.1564" data-o="1"></i>
-        <div class="beat__copy reveal"><p class="step__no">Garden</p><h3>One cart, a whole garden</h3><p>A machine just under a meter long, sized for about 40 square meters of vegetables, herbs and fruit. It rolls through a doorway and runs on 24 volts.</p></div>
-      </section>
-      <section class="beat beat--right">
-        <i class="key" style="top:50%" data-t="0.2793" data-o="1"></i>
-        <div class="beat__copy reveal"><p class="step__no">Access</p><h3>Everything within reach</h3><p>The front door swings wide, the side window lifts and the drip tray slides out. The CAD model holds 1,924 separate solids, down to the threads on the screws.</p></div>
-      </section>
-      <section class="beat beat--left">
-        <i class="key" style="top:50%" data-t="0.4022" data-o="1"></i>
-        <div class="beat__copy reveal"><p class="step__no">Control</p><h3>Wired like a machine tool</h3><p>The controller, a 10.1-inch touchscreen and a hard-wired emergency stop share one cabinet. If the program ever hangs, a separate watchdog switches the pumps and valves off.</p></div>
-      </section>
-      <section class="beat beat--right">
-        <i class="key" style="top:50%" data-t="0.5251" data-o="1"></i>
-        <div class="beat__copy reveal"><p class="step__no">Crops</p><h3>Eight outlets, eight recipes</h3><p>Each outlet feeds one crop zone, from leafy greens to tomatoes, and every zone has a recipe of its own.</p></div>
-      </section>
-      <section class="light" id="dose-how">
-        <header class="light__step light__step--intro">
-          <i class="key" style="top:50%" data-t="0.6145" data-o="1"></i>
-          <div class="light__copy"><p class="chapter"><span class="chapter__no">02 · B</span><span class="chapter__word">How</span></p>
-          <p class="how__sum">Water, acid, three nutrients. Here the doors are open, so you can follow the liquid from the tap to the crop.</p></div>
-        </header>
-        <article class="light__step light__step--right">
-          <i class="key" style="top:50%" data-t="0.7039" data-o="1"></i>
-          <div class="light__copy reveal"><p class="step__no">Step by step · 1</p><h3>Water, by weight</h3><p>Up to 19 liters of water run into a mixing tank that stands on a scale. The machine weighs what arrived instead of trusting a timer.</p></div>
-        </article>
-        <article class="light__step light__step--left">
-          <i class="key" style="top:50%" data-t="0.7989" data-o="1"></i>
-          <div class="light__copy reveal"><p class="step__no">Step by step · 2</p><h3>One dose at a time</h3><p>Acid goes in first, then nutrients A, B and C, each from its own pump. The scale has to see one dose arrive before the next one starts.</p></div>
-        </article>
-        <article class="light__step light__step--right">
-          <i class="key" style="top:50%" data-t="0.8939" data-o="1"></i>
-          <div class="light__copy reveal"><p class="step__no">Step by step · 3</p><h3>Blended, then checked</h3><p>The batch is mixed at three times strength and blended with plain water on its way out. Two more probes check acidity and strength, and stop the delivery if either is wrong.</p></div>
-        </article>
-        <article class="light__step light__step--left">
-          <i class="key" style="top:50%" data-t="1" data-o="1"></i>
-          <div class="light__copy reveal"><p class="step__no">Step by step · 4</p><h3>Sent to one crop</h3><p>A motor valve opens for one crop at a time. A full batch makes 57 liters in about 35 minutes. Then the next crop gets its own recipe.</p></div>
-        </article>
-      </section>
-
-      <section class="sheet" aria-label="Dosing machine specification">
-        <i class="key" style="top:0%" data-o="0"></i>
-        <div class="sheet__grid reveal">
-          <div class="sheet__cell sheet__cell--title"><span>Project 02</span><strong>The Nutrient Dosing Machine</strong></div>
-          <div class="sheet__cell"><span>Version</span><strong>3.3.0</strong></div>
-          <div class="sheet__cell"><span>Outlets</span><strong>8 crop zones, plus a drain</strong></div>
-          <div class="sheet__cell"><span>Dosing</span><strong>Weighed, one pump at a time</strong></div>
-          <div class="sheet__cell"><span>Size</span><strong>997 × 610 × 1,080 mm</strong></div>
-          <div class="sheet__cell"><span>Mass</span><strong>About 162 kg empty, 221 kg full</strong></div>
-          <div class="sheet__cell"><span>Status</span><strong><i class="dot"></i>Design completed, seeking a first build</strong></div>
-        </div>
-
-        <div class="source reveal" id="dose-source">
-          <div class="source__lead">
-            <p class="step__no">Open source</p>
-            <h3>Build it, change it, improve it</h3>
-            <p>The whole design is on GitHub, free to study, change and build, commercially or not. No machine has been built from it yet, so start with the list of what to measure first.</p>
-            <a class="source__btn" href="https://github.com/kfost-source/nutrient-dosing-machine" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the project on GitHub</a>
-          </div>
-          <ul class="source__list">
-            <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/tree/main/v3/cad/layout-3" target="_blank" rel="noopener"><strong>3D model</strong><span>FreeCAD and STEP</span></a></li>
-            <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/tree/main/v3/drawings" target="_blank" rel="noopener"><strong>Build drawings</strong><span>88 sheets, PDF and STEP</span></a></li>
-            <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/tree/main/v3/electronics" target="_blank" rel="noopener"><strong>Electronics</strong><span>KiCad, ten circuit boards</span></a></li>
-            <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/tree/main/v3/controls" target="_blank" rel="noopener"><strong>Controls</strong><span>Program, simulator, touchscreen</span></a></li>
-            <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/blob/main/v3/v3_bom.csv" target="_blank" rel="noopener"><strong>Parts list</strong><span>Every part, with estimated prices</span></a></li>
-            <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/tree/main/v3/hazard" target="_blank" rel="noopener"><strong>Hazard study</strong><span>133 part faults, simulated</span></a></li>
-          </ul>
-        </div>
-      </section>
-    </article>
-
-    <div class="dusk" aria-hidden="true"></div>
-
-    <!-- ============================================================
-         ABOUT — shown only after both projects
-         ============================================================ -->
-    <section class="about" id="about">
-      <div class="credit reveal">
-        <p class="credit__line">Thank you for viewing my projects.</p>
-        <p class="credit__span"><a class="claude" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener" aria-label="Claude: read the Opus 5.6 announcement"><svg viewBox="0 0 573 125" fill="currentColor" aria-hidden="true"><path d="M200.168 110.625C190.376 110.625 181.647 108.688 173.98 104.813C166.355 100.896 160.397 95.4167 156.105 88.375C151.814 81.3333 149.668 73.25 149.668 64.125C149.668 54.4167 151.855 45.7917 156.23 38.25C160.647 30.7083 166.751 24.8542 174.543 20.6875C182.335 16.4792 191.189 14.375 201.105 14.375C207.064 14.375 213.001 15.0208 218.918 16.3125C224.876 17.5625 230.105 19.5208 234.605 22.1875V42.75H228.98C227.397 35.2083 224.293 29.7292 219.668 26.3125C215.085 22.8958 208.814 21.1875 200.855 21.1875C193.23 21.1875 186.897 22.8958 181.855 26.3125C176.814 29.7292 173.085 34.5 170.668 40.625C168.251 46.7083 167.043 53.7917 167.043 61.875C167.043 69.8333 168.397 76.9792 171.105 83.3125C173.814 89.6458 177.835 94.6458 183.168 98.3125C188.501 101.979 194.918 103.813 202.418 103.813C207.501 103.813 211.855 102.813 215.48 100.813C219.147 98.8125 222.23 96.0833 224.73 92.625C227.23 89.125 229.564 84.8333 231.73 79.75H237.605L233.605 102.313C229.272 105.104 224.105 107.188 218.105 108.563C212.105 109.938 206.126 110.625 200.168 110.625ZM243.168 103.938C245.626 103.646 247.543 103.271 248.918 102.813C250.335 102.313 251.355 101.646 251.98 100.813C252.605 99.9792 252.918 98.9167 252.918 97.625V29.5625L243.168 25.875V21.6875L262.793 14.375H267.793V97.625C267.793 98.9167 268.105 99.9792 268.73 100.813C269.355 101.646 270.355 102.313 271.73 102.813C273.147 103.271 275.085 103.646 277.543 103.938V109.375H243.168V103.938ZM300.355 110.625C296.772 110.625 293.605 109.958 290.855 108.625C288.105 107.292 285.96 105.417 284.418 103C282.918 100.583 282.168 97.7917 282.168 94.625C282.168 90 283.626 86.1875 286.543 83.1875C289.501 80.1458 294.043 77.75 300.168 76L322.855 69.5625V62.75C322.855 58.2917 321.793 54.9167 319.668 52.625C317.585 50.3333 314.48 49.1875 310.355 49.1875C306.73 49.1875 303.855 50.2917 301.73 52.5C299.647 54.7083 298.605 57.7083 298.605 61.5V67.125H288.48C287.272 66.375 286.335 65.3958 285.668 64.1875C285.043 62.9375 284.73 61.5625 284.73 60.0625C284.73 57.1042 285.876 54.3958 288.168 51.9375C290.46 49.4375 293.564 47.4583 297.48 46C301.397 44.5417 305.689 43.8125 310.355 43.8125C316.189 43.8125 321.147 44.6875 325.23 46.4375C329.314 48.1875 332.418 50.7708 334.543 54.1875C336.668 57.6042 337.73 61.7292 337.73 66.5625V96.25C337.73 97.7083 338.022 98.875 338.605 99.75C339.23 100.625 340.23 101.333 341.605 101.875C343.022 102.375 344.98 102.771 347.48 103.063V108.5C343.855 109.792 340.376 110.438 337.043 110.438C333.001 110.438 329.751 109.479 327.293 107.563C324.876 105.646 323.439 102.896 322.98 99.3125C319.939 103.063 316.522 105.896 312.73 107.813C308.939 109.688 304.814 110.625 300.355 110.625ZM307.668 100.625C310.335 100.625 312.98 100 315.605 98.75C318.272 97.4583 320.689 95.6667 322.855 93.375V75.3125L305.855 80.375C302.939 81.25 300.71 82.625 299.168 84.5C297.626 86.3333 296.855 88.5833 296.855 91.25C296.855 93.0833 297.314 94.7083 298.23 96.125C299.147 97.5417 300.418 98.6458 302.043 99.4375C303.71 100.229 305.585 100.625 307.668 100.625ZM376.543 110.625C369.876 110.625 364.814 108.938 361.355 105.563C357.897 102.146 356.168 97.1667 356.168 90.625V58.375L346.418 54.9375V50.75L366.105 43.8125H371.043V88.0625C371.043 92.0208 372.043 94.9583 374.043 96.875C376.043 98.7917 379.126 99.75 383.293 99.75C385.96 99.75 388.814 99.1458 391.855 97.9375C394.939 96.7292 397.814 95.0625 400.48 92.9375V58.375L390.73 54.9375V50.75L410.418 43.8125H415.355V92.5C415.355 93.9583 415.647 95.125 416.23 96C416.855 96.875 417.855 97.5625 419.23 98.0625C420.605 98.5625 422.564 98.9792 425.105 99.3125V104.75L405.418 110H400.48V98.9375C396.98 102.563 393.085 105.417 388.793 107.5C384.543 109.583 380.46 110.625 376.543 110.625ZM458.73 110.625C453.105 110.625 448.043 109.354 443.543 106.813C439.085 104.229 435.585 100.688 433.043 96.1875C430.501 91.6458 429.23 86.5625 429.23 80.9375C429.23 73.6042 430.751 67.125 433.793 61.5C436.876 55.875 441.189 51.5208 446.73 48.4375C452.272 45.3542 458.689 43.8125 465.98 43.8125C468.355 43.8125 470.772 44.0625 473.23 44.5625C475.73 45.0625 478.085 45.7708 480.293 46.6875V29.5625L470.543 25.875V21.6875L490.168 14.375H495.168V92.5C495.168 93.9583 495.46 95.125 496.043 96C496.668 96.875 497.668 97.5625 499.043 98.0625C500.418 98.5625 502.376 98.9792 504.918 99.3125V104.75L485.23 110H480.293V101.438C477.168 104.396 473.751 106.667 470.043 108.25C466.335 109.833 462.564 110.625 458.73 110.625ZM464.855 100.563C467.355 100.563 469.96 100.042 472.668 99C475.376 97.9167 477.918 96.4583 480.293 94.625V56C476.21 52.6667 471.751 51 466.918 51C462.168 51 458.126 52.125 454.793 54.375C451.46 56.625 448.939 59.7083 447.23 63.625C445.564 67.5417 444.73 71.9792 444.73 76.9375C444.73 81.6458 445.48 85.7708 446.98 89.3125C448.48 92.8542 450.73 95.625 453.73 97.625C456.772 99.5833 460.48 100.563 464.855 100.563ZM541.293 110.625C535.168 110.625 529.647 109.229 524.73 106.438C519.814 103.646 515.96 99.7708 513.168 94.8125C510.418 89.8125 509.043 84.1875 509.043 77.9375C509.043 71.6042 510.46 65.8333 513.293 60.625C516.126 55.4167 520.001 51.3125 524.918 48.3125C529.876 45.3125 535.376 43.8125 541.418 43.8125C546.001 43.8125 550.272 44.7708 554.23 46.6875C558.189 48.6042 561.501 51.2917 564.168 54.75C566.876 58.2083 568.668 62.1667 569.543 66.625L524.168 80.375C525.418 85.875 527.897 90.1875 531.605 93.3125C535.355 96.3958 539.96 97.9375 545.418 97.9375C550.001 97.9375 554.105 96.8542 557.73 94.6875C561.355 92.4792 564.564 89.1458 567.355 84.6875L572.168 86.1875C571.001 91.1042 568.939 95.4167 565.98 99.125C563.064 102.792 559.48 105.625 555.23 107.625C550.98 109.625 546.335 110.625 541.293 110.625ZM553.293 64.75C552.71 61.9583 551.751 59.5208 550.418 57.4375C549.126 55.3125 547.501 53.6875 545.543 52.5625C543.585 51.3958 541.397 50.8125 538.98 50.8125C535.939 50.8125 533.231 51.7083 530.856 53.5C528.481 55.2917 526.626 57.8333 525.293 61.125C523.96 64.375 523.293 68.1458 523.293 72.4375C523.293 73.1458 523.314 73.7083 523.355 74.125L553.293 64.75Z"/><path class="claude__mark" d="M54.375 118.75L56.125 111L58.125 101L59.75 93L61.25 83.125L62.125 79.875L62 79.625L61.375 79.75L53.875 90L42.5 105.375L33.5 114.875L31.375 115.75L27.625 113.875L28 110.375L30.125 107.375L42.5 91.5L50 81.625L54.875 76L54.75 75.25H54.5L21.5 96.75L15.625 97.5L13 95.125L13.375 91.25L14.625 90L24.5 83.125L49.125 69.375L49.5 68.125L49.125 67.5H47.875L43.75 67.25L29.75 66.875L17.625 66.375L5.75 65.75L2.75 65.125L0 61.375L0.25 59.5L2.75 57.875L6.375 58.125L14.25 58.75L26.125 59.5L34.75 60L47.5 61.375H49.5L49.75 60.5L49.125 60L48.625 59.5L36.25 51.25L23 42.5L16 37.375L12.25 34.75L10.375 32.375L9.625 27.125L13 23.375L17.625 23.75L18.75 24L23.375 27.625L33.25 35.25L46.25 44.875L48.125 46.375L49 45.875V45.5L48.125 44.125L41.125 31.375L33.625 18.375L30.25 13L29.375 9.75C29.0417 8.625 28.875 7.375 28.875 6L32.75 0.750006L34.875 0L40.125 0.750006L42.25 2.625L45.5 10L50.625 21.625L58.75 37.375L61.125 42.125L62.375 46.375L62.875 47.75H63.75V47L64.375 38L65.625 27.125L66.875 13.125L67.25 9.125L69.25 4.375L73.125 1.87501L76.125 3.25L78.625 6.875L78.25 9.125L76.875 18.75L73.875 33.875L72 44.125H73.125L74.375 42.75L79.5 36L88.125 25.25L91.875 21L96.375 16.25L99.25 14H104.625L108.5 19.875L106.75 26L101.25 33L96.625 38.875L90 47.75L86 54.875L86.375 55.375H87.25L102.125 52.125L110.25 50.75L119.75 49.125L124.125 51.125L124.625 53.125L122.875 57.375L112.625 59.875L100.625 62.25L82.75 66.5L82.5 66.625L82.75 67L90.75 67.75L94.25 68H102.75L118.5 69.125L122.625 71.875L125 75.125L124.625 77.75L118.25 80.875L109.75 78.875L89.75 74.125L83 72.5H82V73L87.75 78.625L98.125 88L111.25 100.125L111.875 103.125L110.25 105.625L108.5 105.375L97 96.625L92.5 92.75L82.5 84.375H81.875V85.25L84.125 88.625L96.375 107L97 112.625L96.125 114.375L92.875 115.5L89.5 114.875L82.25 104.875L74.875 93.5L68.875 83.375L68.25 83.875L64.625 121.625L63 123.5L59.25 125L56.125 122.625L54.375 118.75Z"/></svg></a> helped build and plan the animation work for this website.</p>
-      </div>
-    </section>
-  </main>
-
-  <noscript><style>.plate__art,.sky,.rail{display:none}</style></noscript>
-  <script src="assets/js/main.js?v=3.7.0" defer></script>
+<svg style="display:none" aria-hidden="true">
+<symbol id="gh" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+<symbol id="star" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/></symbol>
+<symbol id="fork" viewBox="0 0 16 16"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></symbol>
+</svg>
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/favicon.svg" alt="" width="28" height="28">kfost.com</a>
+  <a href="https://github.com/kfost-source"><svg class="gh"><use href="#gh"/></svg>GitHub</a>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Open-source machines, software and game maps</h1>
+    <p>Every project here has its full source on GitHub. Pictures of unbuilt designs are 3D renders.</p>
+  </div>
+  <div class="repos">
+<article class="repo wide" data-repo="gb16-gregorian-binoscope">
+  <a class="shot" href="https://github.com/kfost-source/gb16-gregorian-binoscope" tabindex="-1" aria-hidden="true"><img src="/assets/gb16-640.webp" srcset="/assets/gb16-640.webp 640w, /assets/gb16-1280.webp 1280w" sizes="(min-width:800px) 600px, 100vw" width="1280" height="800" alt="The GB-16 telescope in a mountain meadow at dusk" fetchpriority="high"></a>
+  <div class="body">
+    <h2><a href="https://github.com/kfost-source/gb16-gregorian-binoscope">gb16-gregorian-binoscope</a><span class="status">Design, not built</span></h2>
+    <p>A seated binocular telescope with two 16-inch mirrors, one for each eye. CAD, electronics, firmware and drawings.</p>
+    <div class="links"><a class=btn href="/gb16-demo/">Try the live demo</a><a href="https://cad.onshape.com/documents/ae72c9f5a76668f6614a0d02/w/d2a8d6e21b5fc70117b09db9/e/56d3519a6bf9c42ca6bd2dcf">3D model</a><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/tree/main/drawings">Drawings</a><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/blob/main/docs/STATUS.md">Status and safety</a></div>
+    <ul class="meta">
+      <li><i style="background:#3572A5"></i>Python</li>
+      <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/stargazers"><svg><use href="#star"/></svg><b data-stars>5</b> <span data-sw>stars</span></a></li>
+      <li><a href="https://github.com/kfost-source/gb16-gregorian-binoscope/forks"><svg><use href="#fork"/></svg><b data-forks>3</b> <span data-fw>forks</span></a></li>
+      <li>CERN-OHL-P-2.0</li>
+      <li>Updated <time datetime="2026-12-27">Dec 27, 2026</time></li>
+    </ul>
+  </div>
+</article>
+<article class="repo wide" data-repo="enriched-gravity">
+  <a class="shot" href="https://github.com/kfost-source/enriched-gravity" tabindex="-1" aria-hidden="true"><img src="/assets/enriched-gravity-640.webp" srcset="/assets/enriched-gravity-640.webp 640w, /assets/enriched-gravity-1280.webp 1280w" sizes="(min-width:800px) 600px, 100vw" width="1280" height="800" alt="The Enriched Gravity app showing a machine as a labeled 3D twin" loading="lazy" decoding="async"></a>
+  <div class="body">
+    <h2><a href="https://github.com/kfost-source/enriched-gravity">enriched-gravity</a></h2>
+    <p>A self-hosted hub for your own machines, with live dashboards and 3D digital twins. No cloud and no runtime dependencies.</p>
+    <div class="links"><a class=btn href="/eg-demo/">Try the live demo</a><a href="https://github.com/kfost-source/enriched-gravity#quick-start">Quick start</a><a href="https://github.com/kfost-source/enriched-gravity/blob/main/SECURITY.md">Security</a></div>
+    <ul class="meta">
+      <li><i style="background:#f1e05a"></i>JavaScript</li>
+      <li><a href="https://github.com/kfost-source/enriched-gravity/stargazers"><svg><use href="#star"/></svg><b data-stars>0</b> <span data-sw>stars</span></a></li>
+      <li><a href="https://github.com/kfost-source/enriched-gravity/forks"><svg><use href="#fork"/></svg><b data-forks>0</b> <span data-fw>forks</span></a></li>
+      <li>AGPL-3.0</li>
+      <li>Updated <time datetime="2026-12-27">Dec 27, 2026</time></li>
+    </ul>
+  </div>
+</article>
+<article class="repo" data-repo="nutrient-dosing-machine">
+  <a class="shot" href="https://github.com/kfost-source/nutrient-dosing-machine" tabindex="-1" aria-hidden="true"><img src="/assets/nutrient-dosing-machine-640.webp" srcset="/assets/nutrient-dosing-machine-640.webp 640w, /assets/nutrient-dosing-machine-1280.webp 1280w" sizes="(min-width:800px) 520px, 100vw" width="1280" height="720" alt="The Nutrient Dosing Machine, a wheeled cart with a touchscreen, in a greenhouse" loading="lazy" decoding="async"></a>
+  <div class="body">
+    <h2><a href="https://github.com/kfost-source/nutrient-dosing-machine">nutrient-dosing-machine</a><span class="status">Design, not built</span></h2>
+    <p>A cart that mixes and delivers nutrients for up to eight hydroponic crop zones.</p>
+    <div class="links"><a href="https://github.com/kfost-source/nutrient-dosing-machine/blob/main/v3/guides/building_guide.md">Building guide</a><a href="https://github.com/kfost-source/nutrient-dosing-machine/tree/main/v3/drawings">Drawings</a><a href="https://github.com/kfost-source/nutrient-dosing-machine/blob/main/v3/v3_bom.csv">Parts list</a></div>
+    <ul class="meta">
+      <li><i style="background:#3572A5"></i>Python</li>
+      <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/stargazers"><svg><use href="#star"/></svg><b data-stars>0</b> <span data-sw>stars</span></a></li>
+      <li><a href="https://github.com/kfost-source/nutrient-dosing-machine/forks"><svg><use href="#fork"/></svg><b data-forks>0</b> <span data-fw>forks</span></a></li>
+      <li>CERN-OHL-P-2.0</li>
+      <li>Updated <time datetime="2026-12-27">Dec 27, 2026</time></li>
+    </ul>
+  </div>
+</article>
+<article class="repo" data-repo="powdernest">
+  <a class="shot" href="https://github.com/kfost-source/powdernest" tabindex="-1" aria-hidden="true"><img src="/assets/powdernest-640.webp" srcset="/assets/powdernest-640.webp 640w, /assets/powdernest-1280.webp 1280w" sizes="(min-width:800px) 520px, 100vw" width="1280" height="720" alt="PowderNest showing a set of colored parts packed in a build volume" loading="lazy" decoding="async"></a>
+  <div class="body">
+    <h2><a href="https://github.com/kfost-source/powdernest">powdernest</a></h2>
+    <p>Packs 3D parts tightly into a powder-bed printer’s build volume, then checks the result voxel by voxel.</p>
+    <div class="links"><a href="https://github.com/kfost-source/powdernest/releases">Download</a><a href="https://github.com/kfost-source/powdernest/tree/main/docs">Docs</a></div>
+    <ul class="meta">
+      <li><i style="background:#dea584"></i>Rust</li>
+      <li><a href="https://github.com/kfost-source/powdernest/stargazers"><svg><use href="#star"/></svg><b data-stars>0</b> <span data-sw>stars</span></a></li>
+      <li><a href="https://github.com/kfost-source/powdernest/forks"><svg><use href="#fork"/></svg><b data-forks>0</b> <span data-fw>forks</span></a></li>
+      <li>MIT</li>
+      <li>Updated <time datetime="2026-12-22">Dec 22, 2026</time></li>
+    </ul>
+  </div>
+</article>
+<article class="repo" data-repo="source-engine-projects">
+  <a class="shot" href="https://github.com/kfost-source/source-engine-projects" tabindex="-1" aria-hidden="true"><img src="/assets/source-engine-640.webp" srcset="/assets/source-engine-640.webp 640w, /assets/source-engine-1280.webp 1280w" sizes="(min-width:800px) 520px, 100vw" width="1280" height="720" alt="Overview of the dm_perihelion map, a desert roadside stop" loading="lazy" decoding="async"></a>
+  <div class="body">
+    <h2><a href="https://github.com/kfost-source/source-engine-projects">source-engine-projects</a></h2>
+    <p>Multiplayer maps and gameplay mods for Counter-Strike: Source, with levels generated in Python.</p>
+    <div class="links"><a href="https://github.com/kfost-source/source-engine-projects/tree/main/maps/dm_perihelion">dm_perihelion</a><a href="https://github.com/kfost-source/source-engine-projects/tree/main/maps/dm_dyeworks">dm_dyeworks</a><a href="https://github.com/kfost-source/source-engine-projects/releases">Releases</a></div>
+    <ul class="meta">
+      <li><i style="background:#3572A5"></i>Python</li>
+      <li><a href="https://github.com/kfost-source/source-engine-projects/stargazers"><svg><use href="#star"/></svg><b data-stars>0</b> <span data-sw>stars</span></a></li>
+      <li><a href="https://github.com/kfost-source/source-engine-projects/forks"><svg><use href="#fork"/></svg><b data-forks>0</b> <span data-fw>forks</span></a></li>
+      <li>GPL-3.0</li>
+      <li>Updated <time datetime="2026-12-22">Dec 22, 2026</time></li>
+    </ul>
+  </div>
+</article>
+<article class="repo" data-repo="th01-tiny-house">
+  <a class="shot" href="https://github.com/kfost-source/th01-tiny-house" tabindex="-1" aria-hidden="true"><img src="/assets/tiny-house-640.webp" srcset="/assets/tiny-house-640.webp 640w, /assets/tiny-house-1280.webp 1280w" sizes="(min-width:800px) 520px, 100vw" width="1280" height="720" alt="The TH-01 tiny house on its trailer in a mountain meadow, with plants behind its largest window" loading="lazy" decoding="async"></a>
+  <div class="body">
+    <h2><a href="https://github.com/kfost-source/th01-tiny-house">th01-tiny-house</a><span class="status">Concept, do not build</span></h2>
+    <p>A towable tiny house for two, designed to grow food and make its own power.</p>
+    <div class="links"><a href="https://github.com/kfost-source/th01-tiny-house/blob/main/reports/gate-4/before-people.md">Open problems</a><a href="https://github.com/kfost-source/th01-tiny-house/blob/main/SAFETY.md">Safety</a></div>
+    <ul class="meta">
+      <li><i style="background:#3572A5"></i>Python</li>
+      <li><a href="https://github.com/kfost-source/th01-tiny-house/stargazers"><svg><use href="#star"/></svg><b data-stars>0</b> <span data-sw>stars</span></a></li>
+      <li><a href="https://github.com/kfost-source/th01-tiny-house/forks"><svg><use href="#fork"/></svg><b data-forks>0</b> <span data-fw>forks</span></a></li>
+      <li>CERN-OHL-S-2.0</li>
+      <li>Updated <time datetime="2026-12-27">Dec 27, 2026</time></li>
+    </ul>
+  </div>
+</article>
+  </div>
+</main>
+<footer><div class="wrap">
+  <a href="https://github.com/kfost-source">github.com/kfost-source</a>
+  <a href="https://github.com/kfost-source/kfost-source.github.io">Source of this site</a>
+  <a href="mailto:kfost.com-dev@protonmail.com">Contact</a>
+</div></footer>
+<script>
+// The counts in the HTML are a snapshot. This refreshes them from GitHub, at most once an hour per visitor.
+(async () => {
+  const KEY = 'repos', HOUR = 36e5;
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  try {
+    if (!saved || Date.now() - saved.at > HOUR) {
+      const r = await fetch('https://api.github.com/users/kfost-source/repos?per_page=100');
+      if (!r.ok) throw r.status;
+      saved = { at: Date.now(), repos: (await r.json()).map(x => [x.name, x.stargazers_count, x.forks_count, x.pushed_at]) };
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+    }
+  } catch {}
+  for (const [name, stars, forks, pushed] of saved?.repos ?? []) {
+    const card = document.querySelector(`[data-repo="${CSS.escape(name)}"]`);
+    if (!card) continue;
+    const set = (sel, text) => { card.querySelector(sel).textContent = text; };
+    set('[data-stars]', stars.toLocaleString('en-US')); set('[data-sw]', stars === 1 ? 'star' : 'stars');
+    set('[data-forks]', forks.toLocaleString('en-US')); set('[data-fw]', forks === 1 ? 'fork' : 'forks');
+    const time = card.querySelector('time');
+    time.dateTime = pushed;
+    time.textContent = new Date(pushed).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+})();
+</script>
 </body>
 </html>
