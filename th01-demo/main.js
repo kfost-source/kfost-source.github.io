@@ -37,11 +37,11 @@ async function model() {
     const g = new THREE.BufferGeometry(), u16 = new THREE.InterleavedBuffer(new Uint16Array(v.buffer), p.stride / 2), u8 = new THREE.InterleavedBuffer(v, p.stride), i8 = new THREE.InterleavedBuffer(new Int8Array(v.buffer), p.stride);
     g.setAttribute('position', new THREE.InterleavedBufferAttribute(u16, 3, 0, true)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(i.buffer), 1));
     if (k !== 'plant') g.setAttribute('normal', new THREE.InterleavedBufferAttribute(i8, 3, 8, true));
-    if (k === 'house') { g.setAttribute('uv', new THREE.InterleavedBufferAttribute(u16, 2, 6, true)); g.setAttribute('paint', new THREE.InterleavedBufferAttribute(u8, 3, 16, true)); g.setAttribute('kind', new THREE.InterleavedBufferAttribute(u8, 4, 20, true)); g.setAttribute('calm', new THREE.InterleavedBufferAttribute(u8, 4, 24, true)); }
+    if (p.stride === 28) { g.setAttribute('uv', new THREE.InterleavedBufferAttribute(u16, 2, 6, true)); g.setAttribute('paint', new THREE.InterleavedBufferAttribute(u8, 3, 16, true)); g.setAttribute('kind', new THREE.InterleavedBufferAttribute(u8, 4, 20, true)); g.setAttribute('calm', new THREE.InterleavedBufferAttribute(u8, 4, 24, true)); }
     if (k === 'plant') g.setAttribute('paint', new THREE.InterleavedBufferAttribute(u8, 3, 8, true));
     P[k] = { g, lo: p.lo, size: p.size };
   }
-  const f = q => new Float32Array(at(q).slice().buffer); tick(); return { P, ground: { ...H.ground, h: f(H.ground.h) }, trees: { ...H.trees, d: f(H.trees.d) } };
+  const f = q => new Float32Array(at(q).slice().buffer); tick(); return { P, walk: { ...H.walk, d: at(H.walk.d).slice() }, ground: { ...H.ground, h: f(H.ground.h) }, trees: { ...H.trees, d: f(H.trees.d) } };
 }
 const put = (p, m) => { const q = new THREE.Mesh(p.g, m); q.position.set(...p.lo); q.scale.setScalar(p.size); world.add(q); return q; };
 
@@ -123,7 +123,7 @@ radiance+=vCalm.rgb/PI*(.55+.45*rd.y+.25*sin(rd.x*5.+rd.z*3.))*(1.-day);`);
   };
   return m;
 }
-const paneMaterial = (full, band) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { full: { value: full }, band: { value: band }, has: { value: 1 }, eye, inside: IN }, vertexShader: 'varying vec3 p,n;void main(){vec4 w=vec4(position*scaleOf+moveOf,1.);p=w.xyz;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'.replace('scaleOf', 'SC').replace('moveOf', 'MV'), fragmentShader: SKY + `uniform vec3 eye;uniform float inside;varying vec3 p,n;
+const paneMaterial = (full, band, part) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { full: { value: full }, band: { value: band }, has: { value: 1 }, eye, inside: IN }, vertexShader: 'varying vec3 p,n;void main(){vec4 w=vec4(position*scaleOf+moveOf,1.);p=w.xyz;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'.replace('scaleOf', part.size.toFixed(6)).replace('moveOf', `vec3(${part.lo.map(v => v.toFixed(6))})`), fragmentShader: SKY + `uniform vec3 eye;uniform float inside;varying vec3 p,n;
 void main(){vec3 v=normalize(p-eye),m=normalize(n);float c=abs(dot(v,m)),f=.045+.80*pow(1.-c,5.);vec3 r=reflect(v,m);f*=1.-.85*inside;gl_FragColor=vec4(skyAt(r),f*1.15);${glsl.frag}}` });
 const IN = { value: 0 };
 
@@ -147,22 +147,27 @@ vec3 tint(float m){return mix(vec3(.80,.86,.78),vec3(1.24,1.12,1.0),smoothstep(.
   const mc = document.createElement('canvas'), mw = mask.image.width; mc.width = mc.height = mw; const mx = mc.getContext('2d', { willReadFrequently: true }); mx.drawImage(mask.image, 0, 0); const md = mx.getImageData(0, 0, mw, mw).data;
   grassMesh(U, (x, y) => { const a = Math.max(Math.abs(x - MID[0]), Math.abs(y - MID[1])) < 17, r = a ? 36 : 200, u = Math.min(mw - 1, ((x - MID[0]) / r + .5) * mw | 0), v = Math.min(mw - 1, (.5 - (y - MID[1]) / r) * mw | 0); return md[(v * mw + u) * 4 + (a ? 0 : 1)] / 255; });
   treeMesh(M.trees, trees); const dome = sky(full, band); dome.onBeforeRender = () => {};
-  const house = put(M.P.house, houseMaterial(L));
+  const hm = houseMaterial(L), house = put(M.P.house, hm);
+  // the two doors turn on their hinges: hinge place, how far they open, the middle of the doorway
+  for (const [k, x, y, a, c] of [['door1', 3.503, 1.182, 1.75, [3.93, 1.14]], ['door2', 7.232, -.338, -1.75, [7.19, 0]]]) { const g = new THREE.Group(); g.position.set(x, y, 0); world.add(g); for (const q of k === 'door2' ? [put(M.P[k], hm), 0] : [put(M.P[k], hm)]) if (q) { q.position.x -= x; q.position.y -= y; g.add(q); } doors.push({ g, a, c, u: 0 }); }
+  walk = M.walk;
   put(M.P.plant, new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'attribute vec3 paint;varying vec3 c;void main(){c=paint*paint*1.1;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 c;void main(){gl_FragColor=vec4(c,1.);${glsl.frag}}` }));
-  const pm = paneMaterial(full, band), pp = M.P.pane; pm.vertexShader = pm.vertexShader.replace('SC', pp.size.toFixed(6)).replace('MV', `vec3(${pp.lo.map(v => v.toFixed(6))})`); const pane = put(pp, pm); pane.renderOrder = 5;
-  parts = [house, pane]; window.TH = { cam, orbit, gl, scene, world, wake, frame, house };
+  const pp = M.P.pane, pm = paneMaterial(full, band, pp); const pane = put(pp, pm); pane.renderOrder = 5;
+  { const p2 = M.P.glass2, g2 = put(p2, paneMaterial(full, band, p2)), d = doors[1].g; g2.position.x -= d.position.x; g2.position.y -= d.position.y; g2.renderOrder = 5; d.add(g2); }
+  parts = [house, doors[0].g, doors[1].g, pane]; window.TH = { look: (x, y, z) => { const d = toWorld(x, y, z ?? cam.position.y).sub(cam.position).normalize(); roam.yaw = Math.atan2(-d.x, -d.z); roam.pitch = Math.asin(d.y); }, cam, orbit, gl, scene, world, wake, frame, house };
   cam.position.copy(toWorld(...HOME.p)); orbit.target.copy(toWorld(...HOME.t)); fit(); orbit.update(); resize();
   $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 700); wake(); requestAnimationFrame(loop);
 }
-let parts = [];
+let parts = [], walk = null; const doors = [];
 const fit = () => { if (innerWidth < innerHeight) { const t = orbit.target, d = cam.position.clone().sub(t); cam.position.copy(t).addScaledVector(d, Math.min(1.42, 22 / d.length())); } };
-function resize() { const w = innerWidth, h = innerHeight; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = (roam ? roam.wide ? 68 : 50 : 42) * (w < h ? 1.3 : 1); cam.updateProjectionMatrix(); wake(); }
+function resize() { const w = innerWidth, h = innerHeight; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = (roam ? roam.wide ? 68 : roam.walk ? 62 : 50 : 42) * (w < h ? 1.3 : 1); cam.updateProjectionMatrix(); wake(); }
 addEventListener('resize', resize);
 
 /* ---------------------------------------------------------------- drawing: only when something changed */
 const last = { p: new V3(), q: new THREE.Quaternion() }; let t0 = 0, glow = 0;
 function loop(t) { requestAnimationFrame(loop); const dt = Math.min(.1, (t - t0) / 1000); t0 = t; frame(dt); }
 function frame(dt, force) {
+  doorStep(dt);
   if (roam) roamStep(dt); else { if (fly) flyStep(); orbit.update(); const h = height(cam.position.x, -cam.position.z) + .3; if (cam.position.y < h) cam.position.y = h; }
   const p = cam.position; eye.value.set(p.x, -p.z, p.y);
   const inn = eye.value.x > .05 && eye.value.x < 7.35 && Math.abs(eye.value.y) < 1.15 && eye.value.z > (eye.value.x > 2.4 ? .9 : 1.9) && eye.value.z < 3.4 ? 1 : 0; glow += (inn - glow) * (force ? 1 : 1 - Math.exp(-dt * 4)); if (Math.abs(inn - glow) > .004) wake(1); else glow = inn;
@@ -176,28 +181,52 @@ let fly = null, roam = null; const ease = x => { x = Math.max(0, Math.min(1, x))
 function flyStep() { const u = ease((performance.now() - fly.t0) / fly.ms); cam.position.lerpVectors(fly.p0, fly.p1, u); orbit.target.lerpVectors(fly.a0, fly.a1, u); wake(); if (u >= 1) { fly = null; orbit.enabled = true; } }
 const ray = new THREE.Raycaster(), ndc = e => { const b = canvas.getBoundingClientRect(); return new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); };
 function sight(p) {                                    // the first thing along this line of sight: point and distance
-  ray.setFromCamera(p, cam); ray.near = 0; ray.far = 24; const h = ray.intersectObjects(parts.slice(0, 1), false)[0]; if (h) return { d: h.distance, p: h.point };
+  ray.setFromCamera(p, cam); ray.near = 0; ray.far = 24; const h = ray.intersectObjects(parts.slice(0, 3), true)[0]; if (h) return { d: h.distance, p: h.point };
   const r = ray.ray, t = r.direction.y < -.01 ? Math.min(24, (r.origin.y - height(r.origin.x, -r.origin.z)) / -r.direction.y) : 8; return { d: Math.max(.05, t), p: r.at(t, new V3()), far: true };
 }
 const roamDir = () => new V3(-Math.sin(roam.yaw) * Math.cos(roam.pitch), Math.sin(roam.pitch), -Math.cos(roam.yaw) * Math.cos(roam.pitch)), roamSide = () => new V3(Math.cos(roam.yaw), 0, -Math.sin(roam.yaw)), turnTo = (a, b) => ((b - a) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
-const press = i => ['vOrbit', 'vRoam', 'vIn'].forEach(k => $(k).setAttribute('aria-pressed', k === i));
+const press = i => ['vOrbit', 'vWalk', 'vRoam', 'vIn'].forEach(k => $(k).setAttribute('aria-pressed', k === i));
 const coarse = matchMedia('(pointer:coarse)').matches;
-function roamStart(wide) {
+function roamStart(wide, walking) {
   fly = null; orbit.enabled = false; const d = cam.getWorldDirection(new V3());
-  roam = { yaw: Math.atan2(-d.x, -d.z), pitch: Math.asin(Math.max(-1, Math.min(1, d.y))), v: new V3(), keys: new Set(), d: 3, at: 0, pts: new Map(), go: null, wide };
-  press(wide ? 'vIn' : 'vRoam'); $('tip').hidden = false; $('rooms').hidden = !wide; $('fly').hidden = wide; cam.near = .02;
-  $('tipT').textContent = wide ? 'Drag to look round.' : coarse ? 'Drag to look round. Pinch to fly in or out, drag with two fingers to slide. Double tap a part to go to it.' : 'Drag to look round. Scroll to fly to the pointer, or use W A S D, and Q and E for down and up. Hold Shift to go faster. Double-click a part to go to it.';
+  roam = { yaw: Math.atan2(-d.x, -d.z), pitch: Math.asin(Math.max(-1, Math.min(1, d.y))), v: new V3(), keys: new Set(), d: 3, at: 0, pts: new Map(), go: null, wide, walk: walking };
+  press(wide ? 'vIn' : walking ? 'vWalk' : 'vRoam'); for (const b of $('fly').children) { const [t, l] = FLY[b.dataset.f][walking ? 1 : 0]; b.textContent = t; b.setAttribute('aria-label', l); } $('tip').hidden = false; $('rooms').hidden = !wide; $('fly').hidden = wide; cam.near = .02;
+  $('tipT').textContent = wide ? 'Drag to look round.' : walking ? coarse ? 'Drag to look round, hold the buttons to walk. The doors open as you come near.' : 'Walk with W A S D or the arrow keys, drag to look round. Hold Shift to go faster. The doors open as you come near.' : coarse ? 'Drag to look round. Pinch to fly in or out, drag with two fingers to slide. Double tap a part to go to it.' : 'Drag to look round. Scroll to fly to the pointer, or use W A S D, and Q and E for down and up. Hold Shift to go faster. Double-click a part to go to it.';
   $('tipT').hidden = false; clearTimeout(tipOff); tipOff = setTimeout(() => $('tipT').hidden = true, 9000); resize(); canvas.focus({ preventScroll: true });
 }
 let tipOff = 0;
-const ROOMS = { Kitchen: [[4.35, .22, 2.42], [7.3, .12, 1.95]], Table: [[6.75, .02, 2.42], [2.6, .1, 1.85]], Bath: [[3.55, .1, 2.5], [2.2, -.45, 2.2]], Bed: [[1.75, .1, 3.0], [-.2, 0, 2.6]] };
+const FLY = { in: [['+', 'Fly forward'], ['▲', 'Walk forward']], out: [['−', 'Fly back'], ['▼', 'Walk back']], up: [['Up', 'Fly up'], ['◀', 'Turn left']], down: [['Down', 'Fly down'], ['▶', 'Turn right']] };
+const ROOMS = { Kitchen: [[4.35, .1, 2.42], [7.3, .35, 1.9]], Garden: [[5.55, .3, 2.45], [4.35, -1, 2.1]], Table: [[6.75, .02, 2.42], [2.6, .1, 1.85]], Bath: [[3.62, .28, 2.45], [2.6, -.75, 1.85]], Bed: [[1.75, .1, 3.0], [-.2, 0, 2.6]] };
 function room(n) { const [p, t] = ROOMS[n], a = toWorld(...p), d = toWorld(...t).sub(a).normalize(); cam.position.copy(a); roam.yaw = Math.atan2(-d.x, -d.z); roam.pitch = Math.asin(d.y); roam.go = null; roam.v.set(0, 0, 0); for (const b of $('rooms').children) b.setAttribute('aria-pressed', b.textContent === n); wake(); }
 for (const n of Object.keys(ROOMS)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => room(n); $('rooms').append(b); }
-$('vRoam').onclick = () => { if (roam?.wide) { roam = null; cam.position.copy(toWorld(9.6, -6.2, 2.6)); cam.lookAt(toWorld(4.6, 0, 1.8)); } if (!roam) roamStart(false); };
+$('vRoam').onclick = () => { if (roam?.wide || roam?.walk) { roam = null; cam.position.copy(toWorld(9.6, -6.2, 2.6)); cam.lookAt(toWorld(4.6, 0, 1.8)); } if (!roam) roamStart(false); };
+$('vWalk').onclick = () => { if (roam?.walk) return; roam = null; feet = { x: 10.6, y: -1.7, h: 0, z: 0, e: EYE, s: EYE }; cam.position.copy(toWorld(feet.x, feet.y, EYE)); cam.lookAt(toWorld(7.3, 0, 1.7)); roamStart(false, true); };
 $('vIn').onclick = () => { if (!roam?.wide) { roamStart(true); room('Kitchen'); glow = 1; } };
 $('vOrbit').onclick = () => { const was = roam; roam = null; cam.near = .05; press('vOrbit'); $('tip').hidden = true; cam.up.set(0, 1, 0); orbit.target.copy(toWorld(...HOME.t)); const d = cam.position.clone().sub(orbit.target);
-  if (!was || was.wide || d.length() < 5) { cam.position.copy(toWorld(...HOME.p)); fit(); } orbit.enabled = true; glow = 0; resize(); };
+  if (!was || was.wide || was.walk || d.length() < 5) { cam.position.copy(toWorld(...HOME.p)); fit(); } orbit.enabled = true; glow = 0; resize(); };
+/* ---------------------------------------------------------------- Walk: a person 1.75 m tall. The model brings a grid of 5 cm cells with the height a foot finds there and the free room above it */
+const EYE = 1.62; let feet = null;
+function ground(x, y, h) {                             // [height, free room] a step of at most 30 cm away from h, or null where a body does not fit
+  const W = walk, i = Math.floor((x - W.x) / W.c), j = Math.floor((y - W.y) / W.c), g = height(x, y); if (Math.hypot(x - MID[0], y - MID[1]) > 17) return null;
+  if (i < 0 || j < 0 || i >= W.nx || j >= W.ny) return h < .34 ? [g, 9] : null; const n = W.nx * W.ny, k = i * W.ny + j, z = W.d[n + k] / 100;
+  if (z && Math.abs(z - h) <= .32) return [z, W.d[2 * n + k] / 50]; return W.d[k] && h < .34 ? [g, W.d[k] / 50] : null;
+}
+function walkStep(dt) {
+  const r = roam, k = r.keys, a = (...q) => q.some(i => k.has(i)) ? 1 : 0; r.yaw += (a('ArrowLeft', 'up') - a('ArrowRight', 'down')) * 1.7 * dt;
+  const f = a('KeyW', 'ArrowUp', 'in') - a('KeyS', 'ArrowDown', 'out'), s = a('KeyD') - a('KeyA'), L = Math.hypot(f, s) || 1, v = 1.35 * (a('ShiftLeft', 'ShiftRight') ? 2 : 1), sn = Math.sin(r.yaw), cs = Math.cos(r.yaw);
+  const want = new V3((-sn * f + cs * s) / L * v, (cs * f + sn * s) / L * v, 0); r.v.lerp(want, 1 - Math.exp(-dt * 10)); if (r.v.lengthSq() < 1e-4) r.v.set(0, 0, 0);
+  let left = r.v.length() * dt; const dir = Math.atan2(r.v.y, r.v.x), p = feet;
+  while (left > 1e-5) { const l = Math.min(.03, left); left -= l; let ok = false;     // blocked: slide along whatever is in the way
+    for (const t of [0, .4, -.4, .8, -.8, 1.2, -1.2]) { const d = l * Math.cos(t), x = p.x + Math.cos(dir + t) * d, y = p.y + Math.sin(dir + t) * d, g = ground(x, y, p.h); if (g) { p.x = x; p.y = y; p.h = g[0]; p.e = Math.max(.75, Math.min(EYE, g[1] - .14)); ok = true; break; } }
+    if (!ok) { r.v.multiplyScalar(.5); break; } }
+  const q = 1 - Math.exp(-dt * 9); p.z += (p.h - p.z) * q; p.s += (p.e - p.s) * q;
+  if (Math.abs(p.h - p.z) > .001 || Math.abs(p.e - p.s) > .001 || r.v.lengthSq()) wake(2); cam.position.copy(toWorld(p.x, p.y, p.z + p.s)); cam.up.set(0, 1, 0); cam.lookAt(roamDir().add(cam.position));
+}
+function doorStep(dt) {                                // a door opens for a walker within 1.6 m and shuts behind them
+  for (const d of doors) { const on = roam?.walk && Math.hypot(feet.x - d.c[0], feet.y - d.c[1]) < 1.6 && Math.abs(feet.h - .8) < .95 ? 1 : 0; if (d.u === on) continue; d.u = Math.abs(on - d.u) < .002 ? on : d.u + (on - d.u) * (1 - Math.exp(-dt * 4)); d.g.rotation.z = d.a * d.u; wake(2); }
+}
 function roamStep(dt) {
+  if (roam.walk) return walkStep(dt);
   const r = roam, k = r.keys, f = roamDir(), s = roamSide(), a = i => k.has(i) ? 1 : 0; if (performance.now() - r.at > 260 && k.size) { r.d = sight(new THREE.Vector2(0, 0)).d; r.at = performance.now(); }
   const sp = Math.max(.25, Math.min(5, r.d * .7)) * (k.has('ShiftLeft') || k.has('ShiftRight') ? 2.6 : 1), want = new V3().addScaledVector(f, a('KeyW') + a('ArrowUp') + a('in') - a('KeyS') - a('ArrowDown') - a('out')).addScaledVector(s, a('KeyD') + a('ArrowRight') - a('KeyA') - a('ArrowLeft')); want.y += a('KeyE') + a('up') - a('KeyQ') - a('down');
   if (want.lengthSq()) { want.normalize().multiplyScalar(sp); r.go = null; } r.v.lerp(want, 1 - Math.exp(-dt * 9)); if (r.v.lengthSq() < 1e-6) r.v.set(0, 0, 0); cam.position.addScaledVector(r.v, dt);
@@ -205,15 +234,15 @@ function roamStep(dt) {
   const p = cam.position, x = p.x - MID[0], z = p.z + MID[1], R0 = Math.hypot(x, z); if (R0 > 19) { p.x = MID[0] + x * 19 / R0; p.z = z * 19 / R0 - MID[1]; } p.y = Math.min(11, Math.max(height(p.x, -p.z) + .12, p.y)); cam.up.set(0, 1, 0); cam.lookAt(f.add(p));
 }
 { const own = e => roam && e.target === canvas; let was = null, tap = 0, tapAt = [0, 0];
-  const goToSpot = e => { if (roam.wide) return; const h = sight(ndc(e)); if (h.far && h.d > 23) return; const d = h.p.clone().sub(cam.position), L = d.length(), n = d.normalize(); roam.go = { p: h.p.clone().addScaledVector(n, -Math.min(L, Math.max(.3, Math.min(1.2, L * .3)))), y: Math.atan2(-n.x, -n.z), t: Math.asin(n.y) }; };
-  canvas.addEventListener('pointerdown', e => { fly = null; if (!own(e)) return; canvas.setPointerCapture(e.pointerId); roam.go = null; roam.pts.set(e.pointerId, [e.clientX, e.clientY, !roam.wide && (e.button === 2 || e.shiftKey)]); was = null; roam.d = sight(ndc(e)).d; if (e.pointerType === 'touch' && roam.pts.size === 1) { const t = performance.now(); if (t - tap < 320 && Math.hypot(e.clientX - tapAt[0], e.clientY - tapAt[1]) < 30) goToSpot(e); tap = t; tapAt = [e.clientX, e.clientY]; } });
+  const goToSpot = e => { if (roam.wide || roam.walk) return; const h = sight(ndc(e)); if (h.far && h.d > 23) return; const d = h.p.clone().sub(cam.position), L = d.length(), n = d.normalize(); roam.go = { p: h.p.clone().addScaledVector(n, -Math.min(L, Math.max(.3, Math.min(1.2, L * .3)))), y: Math.atan2(-n.x, -n.z), t: Math.asin(n.y) }; };
+  canvas.addEventListener('pointerdown', e => { fly = null; if (!own(e)) return; canvas.setPointerCapture(e.pointerId); roam.go = null; roam.pts.set(e.pointerId, [e.clientX, e.clientY, !roam.wide && !roam.walk && (e.button === 2 || e.shiftKey)]); was = null; roam.d = sight(ndc(e)).d; if (e.pointerType === 'touch' && roam.pts.size === 1) { const t = performance.now(); if (t - tap < 320 && Math.hypot(e.clientX - tapAt[0], e.clientY - tapAt[1]) < 30) goToSpot(e); tap = t; tapAt = [e.clientX, e.clientY]; } });
   canvas.addEventListener('pointermove', e => { const q = roam?.pts.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1], w = 2 * Math.tan(cam.fov * R / 2) / innerHeight; q[0] = e.clientX; q[1] = e.clientY;
     const slide = (x, y) => { const u = new V3(0, 1, 0).applyQuaternion(cam.quaternion); cam.position.addScaledVector(roamSide(), -x * w * roam.d).addScaledVector(u, y * w * roam.d); };
-    if (roam.pts.size === 1 || roam.wide) { if (q[2]) slide(dx, dy); else { roam.yaw += dx * w * .95; roam.pitch = Math.max(-1.5, Math.min(1.5, roam.pitch + dy * w * .95)); } return; }
+    if (roam.pts.size === 1 || roam.wide || roam.walk) { if (q[2]) slide(dx, dy); else { roam.yaw += dx * w * .95; roam.pitch = Math.max(-1.5, Math.min(1.5, roam.pitch + dy * w * .95)); } return; }
     const P = [...roam.pts.values()], c = [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2], L = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]); if (was) { slide(c[0] - was.c[0], c[1] - was.c[1]); const m1 = Math.log(L / was.L) * roam.d; cam.position.addScaledVector(roamDir(), m1); roam.d = Math.max(.05, roam.d - m1); } was = { c, L }; });
   const up = e => { roam?.pts.delete(e.pointerId); was = null; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('contextmenu', e => { if (roam) e.preventDefault(); }); canvas.addEventListener('dblclick', e => { if (own(e) && !coarse) goToSpot(e); });
-  let seen = null, when = 0; canvas.addEventListener('wheel', e => { if (!roam) return; e.preventDefault(); if (roam.wide) return; const p = ndc(e), t = performance.now(); if (!seen || t - when > 160) seen = sight(p); when = t; const n = new V3(p.x, p.y, .5).unproject(cam).sub(cam.position).normalize(), k = Math.max(-1.2, Math.min(1.2, -(e.deltaMode ? e.deltaY * 30 : e.deltaY) / 100)); const from = roam.go && roam.go.y === undefined ? roam.go.p : cam.position, d = seen.d, s = k > 0 ? Math.min(d - .06, d * .22 * k) : Math.max(.08, d * .22) * k; roam.go = { p: from.clone().addScaledVector(n, s) }; seen.d = Math.max(.06, d - s); }, { passive: false });
+  let seen = null, when = 0; canvas.addEventListener('wheel', e => { if (!roam) return; e.preventDefault(); if (roam.wide || roam.walk) return; const p = ndc(e), t = performance.now(); if (!seen || t - when > 160) seen = sight(p); when = t; const n = new V3(p.x, p.y, .5).unproject(cam).sub(cam.position).normalize(), k = Math.max(-1.2, Math.min(1.2, -(e.deltaMode ? e.deltaY * 30 : e.deltaY) / 100)); const from = roam.go && roam.go.y === undefined ? roam.go.p : cam.position, d = seen.d, s = k > 0 ? Math.min(d - .06, d * .22 * k) : Math.max(.08, d * .22) * k; roam.go = { p: from.clone().addScaledVector(n, s) }; seen.d = Math.max(.06, d - s); }, { passive: false });
   addEventListener('keydown', e => { if (!roam || roam.wide || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(Key[WASDQE]|Arrow|Shift)/.test(e.code)) { roam.keys.add(e.code); if (/^Arrow/.test(e.code)) e.preventDefault(); } });
   addEventListener('keyup', e => roam?.keys.delete(e.code)); addEventListener('blur', () => roam?.keys.clear());
   document.querySelectorAll('#fly button').forEach(b => { b.onpointerdown = e => { b.setPointerCapture(e.pointerId); roam?.keys.add(b.dataset.f); b.classList.add('on'); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { roam?.keys.delete(b.dataset.f); b.classList.remove('on'); }; b.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); roam?.keys.add(b.dataset.f); } }; b.onkeyup = () => roam?.keys.delete(b.dataset.f); });
