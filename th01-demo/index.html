@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TH-01 tiny house in 3D</title>
+<meta name="description" content="Look around the TH-01, a towable tiny house for two, in a mountain meadow. Turn round it, fly up close or step inside.">
+<meta name="theme-color" content="#5f7fa8">
+<meta property="og:title" content="The TH-01 tiny house in 3D">
+<meta property="og:description" content="Turn round it, fly up close or step inside.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kfost.com/th01-demo/">
+<meta property="og:image" content="https://kfost.com/assets/tiny-house-3-1280.webp">
+<link rel="canonical" href="https://kfost.com/th01-demo/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f1eee9;--cu:#e08a4c;--cu2:#f3a86f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#14181d;color:var(--ink);font:16px/1.4 Cabin,"Gill Sans","Gill Sans MT",Calibri,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}#view:active{cursor:grabbing}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:#262930;border-radius:8px;min-height:44px;padding:0 14px}
+button:hover{background:#30343c}
+:focus-visible{outline:2px solid var(--cu2);outline-offset:2px}
+header{position:fixed;left:20px;top:16px;pointer-events:none;text-shadow:0 1px 3px #000b,0 1px 14px #0009}
+h1{margin:0;font-size:30px;line-height:1.05;font-weight:600}header p{margin:2px 0 0;font-size:15px}
+#views{position:fixed;right:16px;top:16px;display:flex;gap:6px}
+#views button[aria-pressed=true]{background:var(--ink);color:#17191d}
+#tip{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
+#tip p{margin:0;max-width:430px;font-size:15px;background:#17191dcc;border-radius:8px;padding:6px 12px}
+#tip{pointer-events:none}#tip button{pointer-events:auto}#rooms,#fly{display:flex;gap:6px}#fly button{touch-action:none;user-select:none;-webkit-user-select:none}#fly button.on{background:var(--cu);color:#1b0f06}
+[hidden]{display:none!important}
+#load{position:fixed;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:#14181d;transition:opacity .6s;font-size:18px;padding:24px}#load.off{opacity:0;pointer-events:none}#load p{margin:0}
+#bar{height:4px;background:#ffffff2e;border-radius:2px;width:220px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--cu)}
+@media(max-width:620px){#views{top:auto;bottom:16px;left:16px;right:16px}#views button{flex:1;padding:0 6px}#tip{bottom:72px}}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="3D view of the tiny house in a mountain meadow. Drag to look around."></canvas>
+<header><h1>TH-01</h1><p>Towable tiny house for two</p></header>
+<div id="views"><button id="vOrbit" aria-pressed="true" title="Drag to turn round the house">Orbit</button><button id="vRoam" aria-pressed="false" title="Fly anywhere and look closely at any part">Explore</button><button id="vIn" aria-pressed="false" title="Look around the rooms">Inside</button></div>
+<div id="tip" hidden><p id="tipT"></p>
+<div id="rooms" role="group" aria-label="Rooms"></div>
+<div id="fly"><button data-f="in" aria-label="Fly forward">+</button><button data-f="out" aria-label="Fly back">−</button><button data-f="up" aria-label="Fly up">Up</button><button data-f="down" aria-label="Fly down">Down</button></div></div>
+<div id="load"><p id="loadT">Setting up the house</p><div id="bar"><i></i></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>
