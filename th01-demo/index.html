@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:#262930;bor
 button:hover{background:#30343c}
 :focus-visible{outline:2px solid var(--cu2);outline-offset:2px}
 header{position:fixed;left:20px;top:16px;pointer-events:none;text-shadow:0 1px 3px #000b,0 1px 14px #0009}
-h1{margin:0;font-size:30px;line-height:1.05;font-weight:600}header p{margin:2px 0 0;font-size:15px}
+h1{margin:0;font-size:30px;line-height:1.05;font-weight:600}header p{margin:2px 0 0;font-size:15px}header #concept{margin-top:8px;max-width:330px;font-size:14px;background:#17191dcc;border-radius:8px;padding:6px 10px;text-shadow:none}
 #views{position:fixed;right:16px;top:16px;display:flex;gap:6px}
 #views button[aria-pressed=true],#rooms button[aria-pressed=true]{background:var(--ink);color:#17191d}
 #tip{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
@@ -34,7 +34,7 @@ h1{margin:0;font-size:30px;line-height:1.05;font-weight:600}header p{margin:2px 
 @media(prefers-reduced-motion:reduce){#load{transition:none}}
 </style></head><body>
 <canvas id="view" tabindex="0" aria-label="3D view of the tiny house in a mountain meadow. Drag to look around."></canvas>
-<header><h1>TH-01</h1><p>Towable tiny house for two</p></header>
+<header><h1>TH-01</h1><p>Towable tiny house for two</p><p id="concept">Concept: a future truck rated for this load. The truck it is modeled on is rated below it.</p></header>
 <div id="views"><button id="vOrbit" aria-pressed="true" title="Drag to turn round the house">Orbit</button><button id="vWalk" aria-pressed="false" title="Walk round the house and through its doors as a person">Walk</button><button id="vRoam" aria-pressed="false" title="Fly anywhere and look closely at any part">Explore</button><button id="vIn" aria-pressed="false" title="Look around the rooms">Inside</button></div>
 <div id="tip" hidden><p id="tipT"></p>
 <div id="rooms" role="group" aria-label="Rooms"></div>

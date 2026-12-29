@@ -22,14 +22,14 @@ const OPEN = 'vec3(0.8749,0.9404,1.1415)';                      // sun and sky o
 const eye = { value: new V3() }, glsl = { frag: '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n' };
 
 /* ---------------------------------------------------------------- loading */
-let got = 0; const JOBS = 10, tick = () => { got++; $('bar').firstChild.style.width = 100 * got / JOBS + '%'; };
+let got = 0; const JOBS = 11, tick = () => { got++; $('bar').firstChild.style.width = 100 * got / JOBS + '%'; };
 const s = small ? '-s' : '', loader = new THREE.TextureLoader();
 async function tex(name, o = {}) {
   const t = await loader.loadAsync('data/' + name + '.webp'); t.colorSpace = o.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = o.an || 1; if (o.wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; if (o.wrapX) t.wrapS = THREE.RepeatWrapping;
   if (o.flat) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } tick(); return t;
 }
-async function model() {
-  const r = await fetch('data/model.bin.gz'); if (!r.ok) throw Error('model ' + r.status);
+async function model(name) {
+  const r = await fetch('data/' + name + '.bin.gz'); if (!r.ok) throw Error(name + ' ' + r.status);
   const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); await MeshoptDecoder.ready;
   const n = new DataView(b).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), at = ([o, l]) => new Uint8Array(b, 4 + n + o, l), P = {};
   for (const [k, p] of Object.entries(H.parts)) {
@@ -41,7 +41,7 @@ async function model() {
     if (k === 'plant') g.setAttribute('paint', new THREE.InterleavedBufferAttribute(u8, 3, 8, true));
     P[k] = { g, lo: p.lo, size: p.size };
   }
-  const f = q => new Float32Array(at(q).slice().buffer); tick(); return { P, walk: { ...H.walk, d: at(H.walk.d).slice() }, ground: { ...H.ground, h: f(H.ground.h) }, trees: { ...H.trees, d: f(H.trees.d) } };
+  const f = q => new Float32Array(at(q).slice().buffer); tick(); if (!H.ground) return { P }; return { P, walk: { ...H.walk, d: at(H.walk.d).slice() }, ground: { ...H.ground, h: f(H.ground.h) }, trees: { ...H.trees, d: f(H.trees.d) } };
 }
 const put = (p, m) => { const q = new THREE.Mesh(p.g, m); q.position.set(...p.lo); q.scale.setScalar(p.size); world.add(q); return q; };
 
@@ -123,18 +123,18 @@ radiance+=vCalm.rgb/PI*(.55+.45*rd.y+.25*sin(rd.x*5.+rd.z*3.))*(1.-day);`);
   };
   return m;
 }
-const paneMaterial = (full, band, part) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { full: { value: full }, band: { value: band }, has: { value: 1 }, eye, inside: IN }, vertexShader: 'varying vec3 p,n;void main(){vec4 w=vec4(position*scaleOf+moveOf,1.);p=w.xyz;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'.replace('scaleOf', part.size.toFixed(6)).replace('moveOf', `vec3(${part.lo.map(v => v.toFixed(6))})`), fragmentShader: SKY + `uniform vec3 eye;uniform float inside;varying vec3 p,n;
-void main(){vec3 v=normalize(p-eye),m=normalize(n);float c=abs(dot(v,m)),f=.045+.80*pow(1.-c,5.);vec3 r=reflect(v,m);f*=1.-.85*inside;gl_FragColor=vec4(skyAt(r),f*1.15);${glsl.frag}}` });
+const paneMaterial = (full, band, part, tint = 0) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { full: { value: full }, band: { value: band }, has: { value: 1 }, eye, inside: IN }, vertexShader: 'varying vec3 p,n;void main(){vec4 w=vec4(position*scaleOf+moveOf,1.);p=w.xyz;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'.replace('scaleOf', part.size.toFixed(6)).replace('moveOf', `vec3(${part.lo.map(v => v.toFixed(6))})`), fragmentShader: SKY + `uniform vec3 eye;uniform float inside;varying vec3 p,n;
+void main(){vec3 v=normalize(p-eye),m=normalize(n);float c=abs(dot(v,m)),f=.045+.80*pow(1.-c,5.);vec3 r=reflect(v,m);f*=1.-.85*inside;f*=1.15;float a=1.-(1.-TINT)*(1.-f);gl_FragColor=vec4(skyAt(r)*f/a,a);${glsl.frag}}`.replace('TINT', tint.toFixed(2)) });
 const IN = { value: 0 };
 
 /* ---------------------------------------------------------------- start */
-const orbit = new OrbitControls(cam, canvas); orbit.enableDamping = true; orbit.dampingFactor = .07; orbit.minDistance = 4.2; orbit.maxDistance = 22; orbit.maxPolarAngle = Math.PI * .52; orbit.enablePan = false;
-const HOME = { p: [11.9, -9.5, 4.6], t: [3.75, 0, 2.0] };
+const orbit = new OrbitControls(cam, canvas); orbit.enableDamping = true; orbit.dampingFactor = .07; orbit.minDistance = 7.5; orbit.maxDistance = 24; orbit.maxPolarAngle = Math.PI * .52; orbit.enablePan = false;
+const HOME = { p: [-7.4, -12.6, 3.7], t: [1.9, 0, 1.6] };
 let dirty = 3; const wake = (n = 3) => { dirty = Math.max(dirty, n); };
 orbit.addEventListener('change', () => wake());
 
 async function start() {
-  const [M, L, near, far, mask, grass, gravel, trees, full, band] = await Promise.all([model(), tex('light' + s, { an: 4 }), tex('ground-near' + s), tex('ground-far'), tex('mask', { data: true }), tex('grass' + s, { wrap: true, an: 8 }), tex('gravel' + s, { wrap: true, an: 8 }), tex('trees' + s), tex('sky', { flat: true, wrapX: true }), tex('view' + s, { flat: true, wrapX: true })]);
+  const [M, L, near, far, mask, grass, gravel, trees, full, band, T] = await Promise.all([model('model'), tex('light' + s, { an: 4 }), tex('ground-near' + s), tex('ground-far'), tex('mask', { data: true }), tex('grass' + s, { wrap: true, an: 8 }), tex('gravel' + s, { wrap: true, an: 8 }), tex('trees' + s), tex('sky', { flat: true, wrapX: true }), tex('view' + s, { flat: true, wrapX: true }), model('truck')]);
   LIGHT = `uniform sampler2D lnear,lfar,msk;
 float nearK(vec2 p){vec2 d=abs(p-vec2(${MID}));return 1.-smoothstep(15.5,17.5,max(d.x,d.y));}
 vec2 un(vec2 p){return (p-vec2(${MID}))/36.+.5;}vec2 uf(vec2 p){return (p-vec2(${MID}))/200.+.5;}
@@ -154,12 +154,14 @@ vec3 tint(float m){return mix(vec3(.80,.86,.78),vec3(1.24,1.12,1.0),smoothstep(.
   put(M.P.plant, new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'attribute vec3 paint;varying vec3 c;void main(){c=paint*paint*1.1;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 c;void main(){gl_FragColor=vec4(c,1.);${glsl.frag}}` }));
   const pp = M.P.pane, pm = paneMaterial(full, band, pp); const pane = put(pp, pm); pane.renderOrder = 5;
   { const p2 = M.P.glass2, g2 = put(p2, paneMaterial(full, band, p2)), d = doors[1].g; g2.position.x -= d.position.x; g2.position.y -= d.position.y; g2.renderOrder = 5; d.add(g2); }
-  parts = [house, doors[0].g, doors[1].g, pane]; window.TH = { look: (x, y, z) => { const d = toWorld(x, y, z ?? cam.position.y).sub(cam.position).normalize(); roam.yaw = Math.atan2(-d.x, -d.z); roam.pitch = Math.asin(d.y); }, cam, orbit, gl, scene, world, wake, frame, house };
+  // the concept truck: its light is baked into its points; tinted glass goes over what lies behind it
+  const truck = put(T.P.truck, hm); for (const [k, a] of [['glass', .42], ['glassdark', .8]]) { const z = paneMaterial(full, band, T.P[k], a); z.colorWrite = false; z.depthWrite = true; put(T.P[k], z).renderOrder = 3; put(T.P[k], paneMaterial(full, band, T.P[k], a)).renderOrder = 4; }        // depth first, so only the nearest pane shows
+  parts = [house, doors[0].g, doors[1].g, truck, pane]; window.TH = { look: (x, y, z) => { const d = toWorld(x, y, z ?? cam.position.y).sub(cam.position).normalize(); roam.yaw = Math.atan2(-d.x, -d.z); roam.pitch = Math.asin(d.y); }, cam, orbit, gl, scene, world, wake, frame, house };
   cam.position.copy(toWorld(...HOME.p)); orbit.target.copy(toWorld(...HOME.t)); fit(); orbit.update(); resize();
   $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 700); wake(); requestAnimationFrame(loop);
 }
 let parts = [], walk = null; const doors = [];
-const fit = () => { if (innerWidth < innerHeight) { const t = orbit.target, d = cam.position.clone().sub(t); cam.position.copy(t).addScaledVector(d, Math.min(1.42, 22 / d.length())); } };
+const fit = () => { if (innerWidth < innerHeight) { const t = orbit.target, d = cam.position.clone().sub(t); cam.position.copy(t).addScaledVector(d, Math.min(1.5, 23 / d.length())); } };
 function resize() { const w = innerWidth, h = innerHeight; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = (roam ? roam.wide ? 68 : roam.walk ? 62 : 50 : 42) * (w < h ? 1.3 : 1); cam.updateProjectionMatrix(); wake(); }
 addEventListener('resize', resize);
 
@@ -181,7 +183,7 @@ let fly = null, roam = null; const ease = x => { x = Math.max(0, Math.min(1, x))
 function flyStep() { const u = ease((performance.now() - fly.t0) / fly.ms); cam.position.lerpVectors(fly.p0, fly.p1, u); orbit.target.lerpVectors(fly.a0, fly.a1, u); wake(); if (u >= 1) { fly = null; orbit.enabled = true; } }
 const ray = new THREE.Raycaster(), ndc = e => { const b = canvas.getBoundingClientRect(); return new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); };
 function sight(p) {                                    // the first thing along this line of sight: point and distance
-  ray.setFromCamera(p, cam); ray.near = 0; ray.far = 24; const h = ray.intersectObjects(parts.slice(0, 3), true)[0]; if (h) return { d: h.distance, p: h.point };
+  ray.setFromCamera(p, cam); ray.near = 0; ray.far = 24; const h = ray.intersectObjects(parts.slice(0, 4), true)[0]; if (h) return { d: h.distance, p: h.point };
   const r = ray.ray, t = r.direction.y < -.01 ? Math.min(24, (r.origin.y - height(r.origin.x, -r.origin.z)) / -r.direction.y) : 8; return { d: Math.max(.05, t), p: r.at(t, new V3()), far: true };
 }
 const roamDir = () => new V3(-Math.sin(roam.yaw) * Math.cos(roam.pitch), Math.sin(roam.pitch), -Math.cos(roam.yaw) * Math.cos(roam.pitch)), roamSide = () => new V3(Math.cos(roam.yaw), 0, -Math.sin(roam.yaw)), turnTo = (a, b) => ((b - a) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
@@ -203,7 +205,7 @@ $('vRoam').onclick = () => { if (roam?.wide || roam?.walk) { roam = null; cam.po
 $('vWalk').onclick = () => { if (roam?.walk) return; roam = null; feet = { x: 10.6, y: -1.7, h: 0, z: 0, e: EYE, s: EYE }; cam.position.copy(toWorld(feet.x, feet.y, EYE)); cam.lookAt(toWorld(7.3, 0, 1.7)); roamStart(false, true); };
 $('vIn').onclick = () => { if (!roam?.wide) { roamStart(true); room('Kitchen'); glow = 1; } };
 $('vOrbit').onclick = () => { const was = roam; roam = null; cam.near = .05; press('vOrbit'); $('tip').hidden = true; cam.up.set(0, 1, 0); orbit.target.copy(toWorld(...HOME.t)); const d = cam.position.clone().sub(orbit.target);
-  if (!was || was.wide || was.walk || d.length() < 5) { cam.position.copy(toWorld(...HOME.p)); fit(); } orbit.enabled = true; glow = 0; resize(); };
+  if (!was || was.wide || was.walk || d.length() < 8) { cam.position.copy(toWorld(...HOME.p)); fit(); } orbit.enabled = true; glow = 0; resize(); };
 /* ---------------------------------------------------------------- Walk: a person 1.75 m tall. The model brings a grid of 5 cm cells with the height a foot finds there and the free room above it */
 const EYE = 1.62; let feet = null;
 function ground(x, y, h) {                             // [height, free room] a step of at most 30 cm away from h, or null where a body does not fit
