@@ -118,7 +118,7 @@ if(vKind.w>.2&&vKind.w<.5){float a=n3(vAt*vec3(1.6,55.,55.)+n3(vAt*vec3(1.2,4.,4
       .replace('#include <lights_fragment_maps>', `vec3 baked=mix(texture2D(lightMap,vLightMapUv).rgb*lightMapIntensity,vCalm.rgb,vCalm.a);irradiance+=baked;
 vec3 at=vec3(vAt.x,-vAt.z,vAt.y);float room=step(.05,at.x)*step(at.x,7.42)*step(abs(at.y),1.17)*step(at.x>2.4?.86:1.86,at.z)*step(at.z,3.42);
 float day=smoothstep(.0,.55,dot(vCalm.rgb,vec3(.2126,.7152,.0722))/PI)*(1.-room);vec3 rd=inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);
-radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*day;
+radiance+=min(getIBLRadiance(geometryViewDir,geometryNormal,material.roughness),vec3(9.))*day;
 radiance+=vCalm.rgb/PI*(.55+.45*rd.y+.25*sin(rd.x*5.+rd.z*3.))*(1.-day);`);
   };
   return m;
